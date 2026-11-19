@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pickle
 import shutil
 import signal
@@ -287,6 +288,8 @@ def main():
     lat = np.array(sc.latency_ms) if sc.latency_ms else np.array([np.nan])
     print(f"[live] FINAL score {res['overall']:.1f}/10 ({res['n_harsh']} harsh, {res['n_critical']} critical); "
           f"live step latency median {np.nanmedian(lat):.0f} ms -> {path}", flush=True)
+    if os.environ.get("CONTROLLED_RIDE"):
+        (run_dir / "report.final").touch()  # the agent uploads only after the collector exits
 
 
 if __name__ == "__main__":

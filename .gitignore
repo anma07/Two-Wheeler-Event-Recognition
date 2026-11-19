@@ -17,3 +17,11 @@ ml_outputs/06_video/
 Code/ML/models/dinov2-small/
 venv_ml/
 ml_outputs/demo_video/
+
+# Local ride sessions, access tokens and generated Flutter runner
+ride_state/
+/Code/Deployment/RideControl/.env
+/Code/Deployment/mobile/android/
+/Code/Deployment/mobile/.dart_tool/
+/Code/Deployment/mobile/.flutter-plugins-dependencies
+/Code/Deployment/mobile/build/

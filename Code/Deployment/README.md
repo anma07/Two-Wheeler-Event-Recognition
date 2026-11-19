@@ -1,6 +1,8 @@
-# Headless Systemd Service Deployment
+# Deployment
 
-This guide explains how to install and manage the data collection service on the Raspberry Pi so that it can run headlessly during vehicle road tests without needing an active SSH or VNC connection.
+For app-controlled rides, start with the [RideControl guide](RideControl/README.md) to run the API, database and Pi agent. Then follow the [mobile guide](mobile/README.md) to connect the Flutter app and build the APK.
+
+To record a ride directly through systemd, use [sensor-collector.service.example](sensor-collector.service.example) and the instructions below. Run only one collector on a Pi at a time.
 
 ## 1. Configure the Service File
 
