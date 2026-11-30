@@ -1,50 +1,64 @@
 {
   "run": "run_20261018T150500",
   "scoring": "safety",
-  "overall": 10.0,
-  "base_score": 10.0,
+  "overall": 9.480149050213326,
+  "base_score": 9.480149050213326,
   "partial": true,
   "penalties": [],
   "n_harsh": 0,
   "n_critical": 0,
   "categories": {
-    "braking": 10.0,
-    "starting": 10.0
+    "braking": 9.48190552377176,
+    "starting": 9.475757866317242
   },
   "details": {
     "braking": {
       "brake_peak_g": {
-        "score": 10.0,
-        "median": 0.06719264951903532,
+        "score": 9.48190552377176,
+        "median": 0.022997544995651157,
         "worst": 0.11198003496479986,
-        "n": 4,
+        "n": 3,
         "unit": "g",
-        "name": "hardest slow-down before a stop",
+        "name": "hardest slow-down (braking peak)",
         "n_harsh": 0,
         "n_critical": 0,
-        "baseline_median": 0.04612595247533525,
+        "baseline_median": 0.050416383516689554,
+        "compared_with": "all"
+      }
+    },
+    "smoothness": {
+      "person_ttc_s": {
+        "score": 9.051656208333293,
+        "median": 5.4710832222221155,
+        "worst": 5.4710832222221155,
+        "n": 1,
+        "unit": "s",
+        "name": "time to contact with a person in the path",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": NaN,
         "compared_with": "all"
       }
     },
     "starting": {
       "start_peak_g": {
-        "score": 10.0,
-        "median": 0.015765182377012337,
+        "score": 9.475757866317242,
+        "median": 0.049783609395473556,
         "worst": 0.08380203641393477,
-        "n": 3,
+        "n": 2,
         "unit": "g",
         "name": "hardest acceleration after a stop",
         "n_harsh": 0,
         "n_critical": 0,
-        "baseline_median": 0.06363307939373963,
+        "baseline_median": 0.06825058207196388,
         "compared_with": "all"
       }
     }
   },
   "events": {
-    "stop": 4,
-    "right_turn": 1,
-    "u_turn": 1
+    "stop": 3,
+    "u_turn": 2,
+    "left_turn": 1
   },
   "distance_km": 0.6562037467956543,
   "duration_s": 202.9903846153846,

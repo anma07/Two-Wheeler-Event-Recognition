@@ -3,13 +3,16 @@
 For every sampled frame (config quality.proximity.fps, default 3 per second):
   1. YOLO11n (Code/src/object_detector.py) finds people, cars, buses, trucks, motorcycles, bicycles;
      Code/src/object_tracker.py links them across frames (track IDs).
-  2. Only boxes in the corridor ahead count (box overlaps the middle `corridor` share of the image width).
+  2. Only objects AHEAD count: sideways offset from the scooter's line <= `ahead_half_width_m` (3 m). The offset is
+     the box edge nearest the image centre, converted to metres:  offset = (pixels from centre) / f * distance.
+     (Before 19 Nov 2026 this was "middle 60 % / 30 % of the image width", which with the wide lens let parked cars
+     at the kerb count as "in the path".)
   3. DISTANCE from the box height (pinhole camera):
          focal length in pixels   f = (image height / 2) / tan(vertical FOV / 2)
          distance                 d = f * real height / box height in pixels
      typical real heights: person 1.7 m, car 1.5 m, bus/truck 3.0 m, motorcycle/bicycle with rider 1.6 m.
   4. TIME TO CONTACT (seconds until we reach the object at the current closing speed), only for objects
-     in the PATH (box overlaps the middle `path_corridor` share of the width), two estimates:
+     in the PATH (box CENTRE <= `path_half_width_m`, 0.8 m, to the side), two estimates:
        a) from the track:   closing speed = (d_previous - d_now) / dt,  TTC = d / closing speed
        b) from optical-flow divergence (the depth method in Code/src/depth_analyzer.py): an object we are
           approaching expands in the image; for an approaching surface the flow divergence is 2 / TTC, so
@@ -19,7 +22,8 @@ For every sampled frame (config quality.proximity.fps, default 3 per second):
      optical-flow mode) on the same flow field, unchanged. Stored for reference only: road texture did not
      agree with the vertical vibration measured by the IMU (rank correlation 0.06), so it is not scored.
 Per frame: closest person / vehicle (m), smallest person / vehicle TTC (s), road texture, clearance.
-Cached in ml_outputs/06_video/<run>_scene_<fps>fps.csv (sensor time). Needs ultralytics; if it or the
+Cached in ml_outputs/06_video/<run>_scene_<fps>fps_vfov<deg>_path<m>_ahead<m>.csv (sensor time). Older caches
+(<run>_scene_<fps>fps.csv: standard-lens 41 deg and image-fraction corridors) are ignored and kept. Needs ultralytics; if it or the
 video is missing, this part is skipped and the report says so.
 """
 from __future__ import annotations
@@ -39,12 +43,28 @@ COLS = ["sensor_time_s", "person_m", "vehicle_m", "person_ttc_s", "vehicle_ttc_s
 FLOW_W, FLOW_H = 480, 270          # same resolution as Code/src/visual_motion.py and depth_analyzer.py
 
 
+def focal_px(img_h, vfov_deg):
+    return (img_h / 2) / np.tan(np.radians(vfov_deg / 2))
+
+
 def distance_m(box, label, img_h, vfov_deg):
     h = box[3] - box[1]
     if h <= 2 or label not in HEIGHT_M:
         return np.nan
-    f = (img_h / 2) / np.tan(np.radians(vfov_deg / 2))
-    return f * HEIGHT_M[label] / h
+    return focal_px(img_h, vfov_deg) * HEIGHT_M[label] / h
+
+
+def lateral_m(box, img_w, f, d, edge=True):
+    """Sideways distance (m) from the scooter's line to the object: its nearest edge (edge=True, 0 if the box spans
+    the centre) or its centre (edge=False). The centre is used for 'in the path': a car parked at the kerb stretches
+    far ahead, so its nearest edge reaches the image centre although the car is beside us."""
+    c = img_w / 2
+    x1, x2 = box[0], box[2]
+    if edge:
+        px = 0.0 if x1 <= c <= x2 else min(abs(x1 - c), abs(x2 - c))
+    else:
+        px = abs((x1 + x2) / 2 - c)
+    return px / f * d
 
 
 def divergence_per_s(flow, dt):
@@ -92,21 +112,24 @@ class SceneScanner:
         small_bgr = cv2.resize(img, (FLOW_W, FLOW_H), interpolation=cv2.INTER_AREA)
         _, dm = self.depth.compute_depth(small_bgr, flow=flow)
         div = divergence_per_s(flow, flow_dt)
-        lo, hi = W * (1 - self.pc.get("corridor", 0.6)) / 2, W * (1 + self.pc.get("corridor", 0.6)) / 2
-        # time-to-contact only for objects IN the path (centre of the image = where we are heading);
-        # objects beside the road also "loom" while we pass them, but we are not on a collision course
-        plo, phi = W * (1 - self.pc.get("path_corridor", 0.3)) / 2, W * (1 + self.pc.get("path_corridor", 0.3)) / 2
+        f = focal_px(H, self.pc.get("vfov_deg", 67.0))
+        ahead_m = self.pc.get("ahead_half_width_m", 3.0)
+        # time-to-contact only for objects IN the path; objects beside the road (parked cars, people on the
+        # footpath) also "loom" while we pass them, but we are not on a collision course
+        path_m = self.pc.get("path_half_width_m", 1.5)
         out = dict(sensor_time_s=round(t, 3), person_m=np.nan, vehicle_m=np.nan, person_ttc_s=np.inf,
                    vehicle_ttc_s=np.inf, person_ttc_track_s=np.inf, person_ttc_flow_s=np.inf,
                    road_texture=dm["road_depth_std"], forward_clearance=dm["forward_clearance"])
         for o in self.trk.update(self.det.detect_frame(img, timestamp=t)):
             lab = o["label"]
             kind = "person" if lab == "person" else ("vehicle" if lab in VEHICLES else None)
-            x1, _, x2, _ = o["box"]
-            if kind is None or x2 < lo or x1 > hi:
+            if kind is None:
                 continue
-            d = distance_m(o["box"], lab, H, self.pc.get("vfov_deg", 41.0))
+            d = distance_m(o["box"], lab, H, self.pc.get("vfov_deg", 67.0))
             if not np.isfinite(d):
+                continue
+            lat = lateral_m(o["box"], W, f, d)
+            if lat > ahead_m:
                 continue
             ttc_track = np.inf
             tid = o.get("track_id")
@@ -121,7 +144,7 @@ class SceneScanner:
             ttc = float(np.median(fin)) if fin else np.inf
             if not (d >= out[f"{kind}_m"]):
                 out[f"{kind}_m"] = d
-            if x2 < plo or x1 > phi:
+            if lateral_m(o["box"], W, f, d, edge=False) > path_m:
                 continue
             out[f"{kind}_ttc_s"] = min(out[f"{kind}_ttc_s"], ttc)
             out[f"{kind}_path_m"] = min(out.get(f"{kind}_path_m", np.inf), d)
@@ -135,7 +158,9 @@ def gaps_for_ride(cfg, run, video_offset, fps=None, width=960, video_dir=None, v
     """Per sampled frame: distances, time-to-contact, road texture (cached). None if no video / ultralytics."""
     pc = cfg["quality"]["proximity"]
     fps = fps or pc.get("fps", 3.0)
-    cache = out_dir(cfg, "06_video") / f"{run}_scene_{fps:g}fps.csv"
+    vfov = pc.get("vfov_deg", 67.0)
+    tag = f"vfov{vfov:g}_pathc{pc.get('path_half_width_m', 0.8):g}_ahead{pc.get('ahead_half_width_m', 3.0):g}"
+    cache = out_dir(cfg, "06_video") / f"{run}_scene_{fps:g}fps_{tag}.csv"     # settings in the name -> no stale cache
     if cache.exists():
         return pd.read_csv(cache)
     if video_dir is not None:

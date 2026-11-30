@@ -1,0 +1,110 @@
+[
+    {
+        "label": "STOP",
+        "start_time": 0.07,
+        "end_time": 25.56,
+        "duration": 25.49,
+        "confidence": 0.98,
+        "visual_evidence": "Stationary visual scene sustained across all axes for 25.5s (avg bg flow: 0.01px)."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 25.56,
+        "end_time": 32.93,
+        "duration": 7.37,
+        "confidence": 0.95,
+        "visual_evidence": "Verified forward progression (2.2px road flow) with stable heading (avg yaw 5.1\u00b0/s) maintained for 7.4s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 32.93,
+        "end_time": 34.56,
+        "duration": 1.63,
+        "peak_time": 33.33,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +7.0\u00b0/s -> neg -32.6\u00b0/s, P2P 39.6\u00b0/s, jerk/accel 283.9\u00b0/s\u00b2, dy 13.0px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 34.56,
+        "end_time": 62.69,
+        "duration": 28.13,
+        "confidence": 0.95,
+        "visual_evidence": "Verified forward progression (2.1px road flow) with stable heading (avg yaw 3.4\u00b0/s) maintained for 28.1s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 62.69,
+        "end_time": 65.19,
+        "duration": 2.5,
+        "peak_time": 63.09,
+        "confidence": 0.92,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +13.7\u00b0/s -> neg -20.8\u00b0/s, P2P 34.5\u00b0/s, jerk/accel 189.2\u00b0/s\u00b2, dy 8.3px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 65.19,
+        "end_time": 89.21,
+        "duration": 24.02,
+        "confidence": 0.93,
+        "visual_evidence": "Verified forward progression (1.8px road flow) with stable heading (avg yaw 3.8\u00b0/s) maintained for 24.0s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 89.21,
+        "end_time": 90.84,
+        "duration": 1.63,
+        "peak_time": 89.94,
+        "confidence": 0.93,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +4.0\u00b0/s -> neg -12.0\u00b0/s, P2P 16.0\u00b0/s, jerk/accel 199.3\u00b0/s\u00b2, dy 4.8px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 90.84,
+        "end_time": 113.95,
+        "duration": 23.11,
+        "confidence": 0.96,
+        "visual_evidence": "Verified forward progression (3.4px road flow) with stable heading (avg yaw 3.2\u00b0/s) maintained for 23.1s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 113.95,
+        "end_time": 116.14,
+        "duration": 2.19,
+        "peak_time": 114.95,
+        "confidence": 0.97,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +5.6\u00b0/s -> neg -18.1\u00b0/s, P2P 23.7\u00b0/s, jerk/accel 265.3\u00b0/s\u00b2, dy 7.2px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 116.14,
+        "end_time": 172.67,
+        "duration": 56.53,
+        "confidence": 0.96,
+        "visual_evidence": "Verified forward progression (2.4px road flow) with stable heading (avg yaw 4.7\u00b0/s) maintained for 56.5s."
+    },
+    {
+        "label": "STOP",
+        "start_time": 172.67,
+        "end_time": 176.17,
+        "duration": 3.5,
+        "confidence": 0.98,
+        "visual_evidence": "Stationary visual scene sustained across all axes for 3.5s (avg bg flow: 0.02px)."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 176.17,
+        "end_time": 187.53,
+        "duration": 11.36,
+        "confidence": 0.89,
+        "visual_evidence": "Verified forward progression (1.1px road flow) with stable heading (avg yaw 2.9\u00b0/s) maintained for 11.4s."
+    },
+    {
+        "label": "STOP",
+        "start_time": 187.53,
+        "end_time": 225.18,
+        "duration": 37.65,
+        "confidence": 0.97,
+        "visual_evidence": "Stationary visual scene sustained across all axes for 37.7s (avg bg flow: 0.03px)."
+    }
+]

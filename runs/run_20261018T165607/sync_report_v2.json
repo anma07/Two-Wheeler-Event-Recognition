@@ -64,12 +64,27 @@
     ]
   },
   "camera": {
-    "frames": 17744,
+    "frames": 8700,
     "video_span_s": 605.618,
     "dropped_frames": 432,
     "frames_without_imu": 9,
     "imu_max_bracket_ms": 12.649
   },
   "sync_cue_video_time_s": 8.486,
-  "estimated_max_camera_imu_error_ms": 1.5
+  "estimated_max_camera_imu_error_ms": 1.5,
+  "split_from": {
+    "run": "run_20261018T165607",
+    "cut_frame": 8700,
+    "cut_video_time_s": 297.462,
+    "cut_ride_time_s": 298.967,
+    "cut_utc": "2026-10-18T11:31:10.230846+00:00",
+    "part_b_time_shift_s": 297.452702,
+    "h264_byte_offset": 362516007,
+    "ride_duration_s": 607.2,
+    "part_a": "run_20261018T165607",
+    "part_b": "run_20261018T170104",
+    "cut_by": "labels_verified.csv",
+    "part": "a",
+    "note": "Made by Code/ML/split_ride.py. Part b clocks shifted: elapsed -= part_b_time_shift_s, video time -= cut_video_time_s, frame index -= cut_frame. Absolute clocks unchanged."
+  }
 }

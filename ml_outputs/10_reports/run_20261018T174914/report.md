@@ -1,95 +1,87 @@
 # Ride report: run_20261018T174914
 
-## Overall riding quality: **7.1 / 10**
+## Overall riding quality: **4.2 / 10**
 
-Started 17:49:18 IST on 2026-10-18, duration 9.4 min, about 1.9 km, top speed 26 km/h, video used for event recognition: yes.
+Started 17:49:18 IST on 2026-10-18, duration 4.7 min, about 0.9 km, top speed 26 km/h, video used for event recognition: yes.
 
-Base score (weighted average of the categories): **7.8**. Penalties: 3 harsh moment(s): -0.75.
+Base score (weighted average of the categories): **5.5**. Penalties: 5 harsh moment(s): -1.25.
 
 ![timeline](timeline.png)
 
-## Critical and harsh moments: 0 critical, 3 harsh (1.6 per km)
+## Critical and harsh moments: 0 critical, 5 harsh (5.3 per km)
 
 | severity | time in ride | clock time | video time | event | measurement | score |
 |---|---|---|---|---|---|---|
-| **HARSH** | 2:27.0 | 17:51:45 | 146.2 s | straight | jerkiness while riding straight: 0.45 g/s | 1.0 |
-| **HARSH** | 3:37.2 | 17:52:55 | 216.5 s | speed breaker | speed over speed breakers: 19.03 km/h | 1.0 |
-| **HARSH** | 6:54.5 | 17:56:12 | 413.7 s | left turn | jerky steering in turns: 53.44 deg/s^2 | 1.0 |
+| **HARSH** | 0:48.7 | 17:50:06 | 47.9 s | stop | closest person ahead while speeding up: 2.65 m | 1.0 |
+| **HARSH** | 0:50.9 | 17:50:09 | 50.1 s | speed breaker | closest person ahead while speeding up: 2.74 m | 1.0 |
+| **HARSH** | 1:47.5 | 17:51:05 | 106.7 s | straight | closest person ahead while speeding up: 2.98 m | 1.0 |
+| **HARSH** | 2:27.0 | 17:51:45 | 146.2 s | straight | jerkiness while riding straight: 0.46 g/s | 1.3 |
+| **HARSH** | 3:23.3 | 17:52:41 | 202.5 s | straight | closest person ahead while speeding up: 1.61 m | 1.0 |
 
 ## Events detected
 
 | event | count |
 |---|---|
-| stop | 2 |
-| left turn | 4 |
-| right turn | 5 |
+| stop | 1 |
+| left turn | 2 |
+| right turn | 1 |
 | U-turn | 1 |
-| speed breaker | 18 |
+| speed breaker | 5 |
 
 ### When each event happened
 
 | # | event | start (ride time) | clock time (IST) | duration | video time | measurements (score, severity) |
 |---|---|---|---|---|---|---|
-| 1 | stop | 0:00.5 | 17:49:18 | 44.0 s | -0.3 s | hardest slow-down before a stop 0.00 g (10.0); hardest acceleration after a stop 0.09 g (10.0); closest person ahead while speeding up 4.69 m (6.1); time to contact with a person in the path 2.51 s (3.3) |
-| 2 | speed breaker | 0:52.0 | 17:50:10 | 1.5 s | 51.2 s | speed over speed breakers 15.58 km/h (1.6); vertical jolt over speed breakers 1.93 g (1.8); closest person ahead while speeding up 4.86 m (6.6) |
-| 3 | speed breaker | 2:00.5 | 17:51:18 | 0.5 s | 119.7 s | speed over speed breakers 11.32 km/h (4.9); vertical jolt over speed breakers 1.23 g (7.4) |
-| 4 | speed breaker | 2:03.0 | 17:51:21 | 1.5 s | 122.2 s | speed over speed breakers 11.77 km/h (4.6); vertical jolt over speed breakers 1.50 g (4.4) |
-| 5 | right turn | 2:04.5 | 17:51:22 | 22.5 s | 123.7 s | sideways g-force in turns 0.12 g (10.0); jerky steering in turns 19.10 deg/s^2 (7.6); speed going into turns 11.47 km/h; closest vehicle ahead while speeding up 23.97 m (10.0); time to contact with a person in the path 6.70 s (10.0); time to contact with a vehicle in the path 4.53 s (10.0) |
-| 6 | speed breaker | 2:32.0 | 17:51:50 | 1.5 s | 151.2 s | speed over speed breakers 8.87 km/h (7.3); vertical jolt over speed breakers 2.11 g (1.0); closest person ahead while speeding up 12.35 m (10.0); time to contact with a person in the path 3.59 s (8.2) |
-| 7 | speed breaker | 3:01.5 | 17:52:19 | 0.5 s | 180.7 s | speed over speed breakers 11.29 km/h (5.0); vertical jolt over speed breakers 1.42 g (5.2); time to contact with a person in the path 10.30 s (10.0) |
-| 8 | speed breaker | 3:37.0 | 17:52:55 | 0.5 s | 216.2 s | speed over speed breakers 19.03 km/h (1.0, **harsh**); vertical jolt over speed breakers 1.96 g (1.5) |
-| 9 | right turn | 3:46.5 | 17:53:04 | 8.0 s | 225.7 s | sideways g-force in turns 0.14 g (10.0); jerky steering in turns 15.58 deg/s^2 (8.5); speed going into turns 11.81 km/h; closest person ahead while speeding up 12.60 m (10.0); closest vehicle ahead while speeding up 4.77 m (10.0); time to contact with a person in the path 4.61 s (10.0); time to contact with a vehicle in the path 3.02 s (10.0) |
-| 10 | speed breaker | 4:15.0 | 17:53:33 | 2.0 s | 254.2 s | speed over speed breakers 12.07 km/h (4.1); vertical jolt over speed breakers 1.78 g (2.9) |
-| 11 | speed breaker | 4:49.0 | 17:54:07 | 2.0 s | 288.2 s | speed over speed breakers 8.87 km/h (7.4); vertical jolt over speed breakers 1.75 g (3.3) |
-| 12 | right turn | 4:51.0 | 17:54:09 | 3.0 s | 290.2 s | sideways g-force in turns 0.11 g (10.0); jerky steering in turns 17.76 deg/s^2 (7.9); speed going into turns 8.62 km/h |
-| 13 | right turn | 4:56.5 | 17:54:14 | 1.5 s | 295.7 s | sideways g-force in turns 0.10 g (10.0); jerky steering in turns 9.26 deg/s^2 (9.9); speed going into turns 14.65 km/h |
-| 14 | speed breaker | 5:28.5 | 17:54:46 | 2.5 s | 327.7 s | speed over speed breakers 9.02 km/h (7.2); vertical jolt over speed breakers 1.78 g (2.8) |
-| 15 | right turn | 5:31.0 | 17:54:49 | 3.5 s | 330.2 s | sideways g-force in turns 0.12 g (10.0); jerky steering in turns 23.60 deg/s^2 (5.7); speed going into turns 7.98 km/h; closest person ahead while speeding up 11.88 m (10.0); time to contact with a person in the path 3.50 s (7.8) |
-| 16 | speed breaker | 5:34.5 | 17:54:52 | 2.0 s | 333.7 s | speed over speed breakers 11.15 km/h (5.3); vertical jolt over speed breakers 2.16 g (1.0); closest person ahead while speeding up 11.88 m (10.0); time to contact with a person in the path 3.50 s (7.8) |
-| 17 | speed breaker | 6:06.0 | 17:55:24 | 2.0 s | 365.2 s | speed over speed breakers 7.22 km/h (9.2); vertical jolt over speed breakers 1.08 g (8.3) |
-| 18 | U-turn | 6:09.5 | 17:55:27 | 10.0 s | 368.7 s | sideways g-force in turns 0.09 g (10.0); jerky steering in turns 26.81 deg/s^2 (4.8); speed going into turns 7.66 km/h |
-| 19 | speed breaker | 6:19.5 | 17:55:37 | 1.5 s | 378.7 s | speed over speed breakers 7.56 km/h (8.7); vertical jolt over speed breakers 1.28 g (6.1) |
-| 20 | speed breaker | 6:46.5 | 17:56:04 | 2.0 s | 405.7 s | speed over speed breakers 7.55 km/h (8.8); vertical jolt over speed breakers 1.54 g (4.1) |
-| 21 | left turn | 6:48.5 | 17:56:06 | 4.5 s | 407.7 s | sideways g-force in turns 0.08 g (10.0); jerky steering in turns 21.44 deg/s^2 (6.9); speed going into turns 6.57 km/h |
-| 22 | speed breaker | 6:53.0 | 17:56:11 | 1.5 s | 412.2 s | speed over speed breakers 6.28 km/h (9.6); vertical jolt over speed breakers 1.33 g (5.7) |
-| 23 | left turn | 6:54.5 | 17:56:12 | 1.0 s | 413.7 s | sideways g-force in turns 0.05 g (10.0); jerky steering in turns 53.44 deg/s^2 (1.0, **harsh**); speed going into turns 6.15 km/h |
-| 24 | speed breaker | 6:56.5 | 17:56:14 | 1.5 s | 415.7 s | speed over speed breakers 7.08 km/h (9.3); vertical jolt over speed breakers 1.25 g (7.0) |
-| 25 | left turn | 7:29.0 | 17:56:47 | 8.0 s | 448.2 s | sideways g-force in turns 0.10 g (10.0); jerky steering in turns 15.06 deg/s^2 (8.7); speed going into turns 7.62 km/h; closest vehicle ahead while speeding up 33.96 m (10.0) |
-| 26 | speed breaker | 7:39.0 | 17:56:57 | 1.0 s | 458.2 s | speed over speed breakers 10.32 km/h (6.1); vertical jolt over speed breakers 1.03 g (8.7) |
-| 27 | speed breaker | 8:11.0 | 17:57:29 | 1.5 s | 490.2 s | speed over speed breakers 7.85 km/h (8.3); vertical jolt over speed breakers 1.27 g (6.2) |
-| 28 | speed breaker | 8:42.0 | 17:58:00 | 1.5 s | 521.2 s | speed over speed breakers 7.92 km/h (8.1); vertical jolt over speed breakers 1.08 g (8.4) |
-| 29 | left turn | 8:43.5 | 17:58:01 | 8.5 s | 522.7 s | sideways g-force in turns 0.13 g (10.0); jerky steering in turns 28.63 deg/s^2 (4.1); speed going into turns 7.84 km/h; closest person ahead while speeding up 12.53 m (10.0); closest vehicle ahead while speeding up 13.18 m (10.0); time to contact with a person in the path 4.45 s (10.0) |
-| 30 | stop | 8:57.5 | 17:58:15 | 25.0 s | 536.7 s | hardest slow-down before a stop 0.08 g (10.0); hardest acceleration after a stop 0.00 g (10.0) |
+| 1 | stop | 0:00.5 | 17:49:18 | 44.0 s | -0.3 s | hardest slow-down 0.00 g (10.0); hardest acceleration after a stop 0.09 g (9.1); closest person ahead while speeding up 2.65 m (1.0, **harsh**); forward clearance from depth map 0.71 depth-units |
+| 2 | left turn | 0:46.5 | 17:50:04 | 1.5 s | 45.7 s | sideways g-force in turns 0.04 g (9.7); jerky steering in turns 20.46 deg/s^2 (7.2); speed going into turns 6.19 km/h; closest person ahead while speeding up 4.22 m (4.0); forward clearance from depth map 0.78 depth-units |
+| 3 | speed breaker | 0:52.0 | 17:50:10 | 1.5 s | 51.2 s | speed over speed breakers 15.58 km/h (2.5); vertical jolt over speed breakers 1.94 g (2.7); closest person ahead while speeding up 2.74 m (1.0, **harsh**) |
+| 4 | speed breaker | 2:03.0 | 17:51:21 | 1.5 s | 122.2 s | speed over speed breakers 11.77 km/h (5.1); vertical jolt over speed breakers 1.53 g (4.1); forward clearance from depth map 0.73 depth-units |
+| 5 | U-turn | 2:04.5 | 17:51:22 | 22.5 s | 123.7 s | sideways g-force in turns 0.12 g (9.1); jerky steering in turns 19.49 deg/s^2 (7.4); speed going into turns 11.47 km/h; forward clearance from depth map 0.61 depth-units |
+| 6 | speed breaker | 2:31.5 | 17:51:49 | 2.0 s | 150.7 s | speed over speed breakers 8.75 km/h (7.6); vertical jolt over speed breakers 2.06 g (2.3); closest person ahead while speeding up 7.54 m (8.9); time to contact with a person in the path 9.64 s (10.0); forward clearance from depth map 0.77 depth-units |
+| 7 | left turn | 2:33.5 | 17:51:51 | 1.0 s | 152.7 s | sideways g-force in turns 0.09 g (9.3); jerky steering in turns 18.96 deg/s^2 (7.7); speed going into turns 9.37 km/h; closest person ahead while speeding up 4.29 m (4.2); time to contact with a person in the path 4.97 s (8.9); forward clearance from depth map 0.83 depth-units |
+| 8 | speed breaker | 3:01.5 | 17:52:19 | 0.5 s | 180.7 s | speed over speed breakers 11.29 km/h (5.6); vertical jolt over speed breakers 1.39 g (5.1); time to contact with a person in the path 10.30 s (10.0); forward clearance from depth map 0.57 depth-units |
+| 9 | right turn | 3:45.5 | 17:53:03 | 10.0 s | 224.7 s | sideways g-force in turns 0.14 g (8.9); jerky steering in turns 19.69 deg/s^2 (7.4); speed going into turns 13.27 km/h; closest person ahead while speeding up 7.12 m (8.8); closest vehicle ahead while speeding up 2.69 m (3.6); time to contact with a vehicle in the path 3.90 s (8.9); forward clearance from depth map 0.65 depth-units |
+| 10 | speed breaker | 4:15.0 | 17:53:33 | 2.0 s | 254.2 s | speed over speed breakers 12.07 km/h (4.8); vertical jolt over speed breakers 1.79 g (3.1); forward clearance from depth map 0.77 depth-units |
+
+### Hard braking without a stop, and near misses
+
+| time in ride | clock time | video time | what | measurement (score, severity) |
+|---|---|---|---|---|
+| 4:15.7 | 17:53:33 | 254.9 s | hard braking | hardest slow-down (braking peak): 0.18 g (7.0) |
 
 ## Scores per category
 
-Each measurement is scored 1-10. Braking, starting, turn g-force and gaps to people/vehicles use fixed limits; smoothness, steering jerk and speed breakers are compared with our recorded rides (same scooter where it matters). Within a measurement, bad events weigh more than good ones (badness-weighted mean).
+Each measurement is scored 1-10. Braking, starting, turn g-force, gaps to people/vehicles and forward clearance use fixed limits; smoothness, steering jerk and speed breakers are compared with our recorded rides (same scooter where it matters). Within a measurement, bad events weigh more than good ones (badness-weighted mean).
 
 | category | weight | score | measurement | this ride (median / worst) | reference | harsh / critical |
 |---|---|---|---|---|---|---|
-| smoothness | 0.30 | **6.8** | closest person ahead while speeding up (10) | 8.22 / 4.69 m | fine >= 6.0, harsh <= 3.0 m | 0 / 0 |
-|  |  |  | time to contact with a person in the path (10) | 2.41 / 1.35 s | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
-|  |  |  | jerkiness while riding straight (15) | 0.28 / 0.45 g/s | typical 0.30 g/s | 1 / 0 |
-|  |  |  | closest vehicle ahead while speeding up (8) | 10.26 / 4.21 m | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
-|  |  |  | time to contact with a vehicle in the path (8) | 3.39 / 2.65 s | fine >= 3.0, harsh <= 1.5 m | 0 / 0 |
-| braking | 0.25 | **10.0** | hardest slow-down before a stop (2) | 0.04 / 0.08 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
-| starting | 0.10 | **6.5** | closest person ahead while speeding up (1) | 4.69 / 4.69 m | fine >= 6.0, harsh <= 3.0 m | 0 / 0 |
-|  |  |  | time to contact with a person in the path (1) | 2.51 / 2.51 s | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
-|  |  |  | hardest acceleration after a stop (2) | 0.05 / 0.09 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
-| turns | 0.20 | **8.8** | closest person ahead while speeding up (3) | 12.53 / 11.88 m | fine >= 6.0, harsh <= 3.0 m | 0 / 0 |
-|  |  |  | time to contact with a person in the path (4) | 4.53 / 3.50 s | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
-|  |  |  | sideways g-force in turns (10) | 0.10 / 0.14 g | fine <= 0.20, harsh >= 0.35 g | 0 / 0 |
-|  |  |  | jerky steering in turns (10) | 20.27 / 53.44 deg/s^2 | typical 26.63 deg/s^2 | 1 / 0 |
-|  |  |  | closest vehicle ahead while speeding up (4) | 18.57 / 4.77 m | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
-|  |  |  | time to contact with a vehicle in the path (2) | 3.77 / 3.02 s | fine >= 3.0, harsh <= 1.5 m | 0 / 0 |
-| speed_breakers | 0.15 | **5.8** | vertical jolt over speed breakers (18) | 1.46 / 2.16 g | typical 1.45 g | 0 / 0 |
-|  |  |  | speed over speed breakers (18) | 8.95 / 19.03 km/h | typical 11.31 km/h | 1 / 0 |
-|  |  |  | closest person ahead while speeding up (3) | 11.88 / 4.86 m | fine >= 6.0, harsh <= 3.0 m | 0 / 0 |
-|  |  |  | time to contact with a person in the path (3) | 3.59 / 3.50 s | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
+| smoothness | 0.30 | **3.2** | closest person ahead while speeding up (5) | 3.04 / 1.61 m | fine >= 6.0, harsh <= 3.0 m | 2 / 0 |
+|  |  |  | time to contact with a person in the path (2) | 2.18 / 2.17 s | fine >= 4.00, harsh <= 2.00 s | 0 / 0 |
+|  |  |  | jerkiness while riding straight (7) | 0.29 / 0.46 g/s | typical 0.30 g/s | 1 / 0 |
+|  |  |  | closest vehicle ahead while speeding up (3) | 4.39 / 2.98 m | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
+| braking | 0.25 | **7.7** | hardest slow-down (braking peak) (2) | 0.09 / 0.18 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
+| starting | 0.10 | **5.0** | closest person ahead while speeding up (1) | 2.65 / 2.65 m | fine >= 6.0, harsh <= 3.0 m | 1 / 0 |
+|  |  |  | hardest acceleration after a stop (1) | 0.09 / 0.09 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
+| turns | 0.20 | **7.1** | closest person ahead while speeding up (3) | 4.29 / 4.22 m | fine >= 6.0, harsh <= 3.0 m | 0 / 0 |
+|  |  |  | time to contact with a person in the path (1) | 4.97 / 4.97 s | fine >= 4.00, harsh <= 2.00 s | 0 / 0 |
+|  |  |  | sideways g-force in turns (4) | 0.11 / 0.14 g | fine <= 0.20, harsh >= 0.35 g | 0 / 0 |
+|  |  |  | jerky steering in turns (4) | 19.59 / 20.46 deg/s^2 | typical 24.50 deg/s^2 | 0 / 0 |
+|  |  |  | closest vehicle ahead while speeding up (1) | 2.69 / 2.69 m | fine >= 4.0, harsh <= 2.0 m | 0 / 0 |
+|  |  |  | time to contact with a vehicle in the path (1) | 3.90 / 3.90 s | fine >= 3.00, harsh <= 1.50 s | 0 / 0 |
+| speed_breakers | 0.15 | **4.7** | vertical jolt over speed breakers (5) | 1.79 / 2.06 g | typical 1.37 g | 0 / 0 |
+|  |  |  | speed over speed breakers (5) | 11.77 / 15.58 km/h | typical 11.57 km/h | 0 / 0 |
+|  |  |  | closest person ahead while speeding up (2) | 5.14 / 2.74 m | fine >= 6.0, harsh <= 3.0 m | 1 / 0 |
+|  |  |  | time to contact with a person in the path (2) | 9.97 / 9.64 s | fine >= 4.00, harsh <= 2.00 s | 0 / 0 |
+
+## Road Surface Conditions (Context from Depth Perception)
+
+- **Measured road surface texture**: 0.027 depth-std (Smooth / flat road)
+- *Contextual information: Road roughness describes the road environment and does not penalise the rider's score.*
 
 ## Tips
 
-- No category scored below 5 and no critical moments.
+- You sped up while people were close ahead (median 3.04 m, worst 1.61 m). Ease off and give pedestrians room.
+- You sped up while people were close ahead (median 5.14 m, worst 2.74 m). Ease off and give pedestrians room.
 
 ---
 How this score is calculated: see the scoring method document. Limits and weights: config.yaml -> quality.

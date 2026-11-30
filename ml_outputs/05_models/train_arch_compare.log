@@ -1,0 +1,34 @@
+T=156  train rides=14  val rides=4  (test rides untouched)
+
+[val] lgbm:sensor        acc=0.825 macroF1=0.582 (raw acc 0.823)  1s
+      CV(4 folds by ride): acc 0.868±0.027  macroF1 0.695±0.084
+[val] lgbm:sensor+flow   acc=0.833 macroF1=0.594 (raw acc 0.832)  1s
+      CV(4 folds by ride): acc 0.873±0.027  macroF1 0.680±0.058
+[val] lgbm:sensor+video  acc=0.830 macroF1=0.580 (raw acc 0.830)  1s
+      CV(4 folds by ride): acc 0.868±0.027  macroF1 0.662±0.054
+[val] lgbm:video         acc=0.779 macroF1=0.563 (raw acc 0.777)  1s
+      CV(4 folds by ride): acc 0.751±0.154  macroF1 0.626±0.124
+[val] tst:sensor         acc=0.805 macroF1=0.585 (raw acc 0.791)  121s
+      CV(4 folds by ride): acc 0.836±0.023  macroF1 0.657±0.086
+[val] tst:sensor+video   acc=0.792 macroF1=0.564 (raw acc 0.784)  101s
+      CV(4 folds by ride): acc 0.846±0.012  macroF1 0.639±0.035
+
+            model  acc_raw  f1_raw   acc  macro_f1  recall_straight  recall_stop  recall_left_turn  recall_right_turn  recall_u_turn  recall_speed_breaker split  cv_acc_mean  cv_acc_std  cv_f1_mean  cv_f1_std
+      lgbm:sensor    0.823   0.572 0.825     0.582            0.928        0.987             0.372              0.712          0.259                 0.280   val        0.868       0.027       0.695      0.084
+ lgbm:sensor+flow    0.832   0.589 0.833     0.594            0.936        0.987             0.326              0.712          0.288                 0.312   val        0.873       0.027       0.680      0.058
+lgbm:sensor+video    0.830   0.579 0.830     0.580            0.939        0.987             0.302              0.606          0.284                 0.312   val        0.868       0.027       0.662      0.054
+       lgbm:video    0.777   0.557 0.779     0.563            0.866        0.963             0.395              0.333          0.296                 0.484   val        0.751       0.154       0.626      0.124
+       tst:sensor    0.791   0.542 0.805     0.585            0.883        0.973             0.302              0.742          0.490                 0.253   val        0.836       0.023       0.657      0.086
+ tst:sensor+video    0.784   0.557 0.792     0.564            0.867        0.967             0.419              0.189          0.494                 0.538   val        0.846       0.012       0.639      0.035
+
+Selected (best cv_f1_mean among models that use video): lgbm:sensor+flow
+Best sensor-only for comparison: lgbm:sensor (cv_f1_mean=0.695)
+U-turn ablation uses lgbm:sensor+flow
+
+U-turn ablation (CV accuracy): with u_turn 0.873, without 0.901 -> gain +0.028 (spread 0.015) -> KEEP u_turn
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/lgbm_sensor.pkl  (lgbm:sensor)
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/lgbm_sensor_flow.pkl  (lgbm:sensor+flow)
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/lgbm_sensor_video.pkl  (lgbm:sensor+video)
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/lgbm_video.pkl  (lgbm:video)
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/tst_sensor.pkl  (tst:sensor)
+saved /home/tanisha-p/College/Semester3/ESW/esw-m26-46_technomagic/Code/ML/models/arch_compare/tst_sensor_video.pkl  (tst:sensor+video)

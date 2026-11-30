@@ -1,0 +1,36 @@
+label,start_time,end_time,note
+stop,0.0,42.29,rules
+straight,42.29,43.95,gap
+stop,43.95,53.84,rules
+straight,53.84,56.67,gap
+speed_breaker,56.67,59.51,rules
+straight,59.51,66.08,gap
+left_turn,66.08,71.68,gyro +123 deg
+speed_breaker,69.66,71.3,rules
+straight,71.68,80.46,gap
+stop,80.46,82.04,rules
+straight,82.04,83.43,gap
+speed_breaker,83.43,88.99,rules
+straight,88.99,89.66,gap
+speed_breaker,89.66,96.61,rules
+straight,96.61,98.94,gap
+speed_breaker,98.94,101.13,rules
+right_turn,99.21,108.14,gyro -83 deg
+speed_breaker,101.8,102.81,rules
+speed_breaker,103.56,141.19,rules
+u_turn,139.08,145.65,gyro -162 deg
+speed_breaker,143.15,144.8,rules
+straight,145.65,147.05,gap
+speed_breaker,147.05,152.97,rules
+straight,152.97,153.44,gap
+speed_breaker,153.44,169.43,rules
+straight,169.43,172.24,gap
+speed_breaker,172.24,173.27,rules
+straight,173.27,177.21,gap
+speed_breaker,177.21,181.64,rules
+straight,181.64,182.33,gap
+speed_breaker,182.33,183.63,rules
+left_turn,182.42,185.22,gyro +59 deg
+straight,185.22,187.15,gap
+speed_breaker,187.15,188.91,rules
+straight,188.91,189.85,gap

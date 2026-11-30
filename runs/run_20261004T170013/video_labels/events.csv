@@ -1,0 +1,28 @@
+label,start_time,end_time,duration,confidence,visual_evidence
+STOP,0.2,15.92,15.72,0.92,Stationary visual scene sustained across all axes for 15.7s (avg bg flow: 0.07px).
+STRAIGHT,15.92,17.66,1.74,0.89,Verified forward progression (1.0px road flow) with stable heading (avg yaw 6.0°/s) maintained for 1.7s.
+STOP,17.66,20.32,2.66,0.6,Stationary visual scene sustained across all axes for 2.7s (avg bg flow: 0.57px).
+STRAIGHT,20.32,22.75,2.43,0.86,Verified forward progression (0.4px road flow) with stable heading (avg yaw 1.9°/s) maintained for 2.4s.
+STOP,22.75,54.4,31.65,0.9,Stationary visual scene sustained across all axes for 4.5s (avg bg flow: 0.23px).
+STRAIGHT,54.4,101.91,47.51,0.92,Verified forward progression (1.6px road flow) with stable heading (avg yaw 3.0°/s) maintained for 47.5s.
+SPEED_BUMP,101.91,104.27,2.36,0.98,"Confirmed biphasic pitch shock (pos +13.1°/s -> neg -25.1°/s, P2P 38.2°/s, jerk/accel 325.6°/s², dy 10.0px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,104.27,109.4,5.13,0.94,Verified forward progression (2.1px road flow) with stable heading (avg yaw 3.2°/s) maintained for 5.1s.
+SPEED_BUMP,109.4,111.9,2.5,0.98,"Confirmed biphasic pitch shock (pos +9.5°/s -> neg -20.8°/s, P2P 30.3°/s, jerk/accel 419.6°/s², dy 8.3px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,111.9,120.4,8.5,0.92,Verified forward progression (1.6px road flow) with stable heading (avg yaw 1.9°/s) maintained for 8.5s.
+SPEED_BUMP,120.4,122.06,1.66,0.98,"Confirmed biphasic pitch shock (pos +3.7°/s -> neg -19.8°/s, P2P 23.4°/s, jerk/accel 314.7°/s², dy 7.9px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,122.06,124.3,2.24,0.96,Verified forward progression (2.4px road flow) with stable heading (avg yaw 6.8°/s) maintained for 2.2s.
+SPEED_BUMP,124.3,125.56,1.26,0.91,"Confirmed biphasic pitch shock (pos +6.4°/s -> neg -5.1°/s, P2P 11.5°/s, jerk/accel 168.5°/s², dy 2.5px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,125.56,129.79,4.23,0.96,Verified forward progression (5.2px road flow) with stable heading (avg yaw 13.7°/s) maintained for 4.2s.
+SPEED_BUMP,129.79,131.63,1.84,0.89,"Confirmed biphasic pitch shock (pos +2.3°/s -> neg -12.9°/s, P2P 15.1°/s, jerk/accel 143.8°/s², dy 5.1px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,131.63,136.09,4.46,0.96,Verified forward progression (3.7px road flow) with stable heading (avg yaw 9.3°/s) maintained for 4.5s.
+SPEED_BUMP,136.09,137.72,1.63,0.92,"Confirmed biphasic pitch shock (pos +1.9°/s -> neg -11.0°/s, P2P 12.9°/s, jerk/accel 193.4°/s², dy 5.3px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,137.72,151.18,13.46,0.91,Verified forward progression (1.4px road flow) with stable heading (avg yaw 2.7°/s) maintained for 13.5s.
+SPEED_BUMP,151.18,153.68,2.5,0.98,"Confirmed biphasic pitch shock (pos +23.0°/s -> neg -36.3°/s, P2P 59.3°/s, jerk/accel 889.9°/s², dy 14.5px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,153.68,163.08,9.4,0.94,Verified forward progression (1.9px road flow) with stable heading (avg yaw 3.0°/s) maintained for 9.4s.
+SPEED_BUMP,163.08,164.74,1.66,0.98,"Confirmed biphasic pitch shock (pos +4.6°/s -> neg -16.9°/s, P2P 21.5°/s, jerk/accel 303.1°/s², dy 6.7px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,164.74,183.73,18.99,0.92,Verified forward progression (1.7px road flow) with stable heading (avg yaw 1.7°/s) maintained for 19.0s.
+SPEED_BUMP,183.73,186.13,2.4,0.98,"Confirmed biphasic pitch shock (pos +31.4°/s -> neg -33.8°/s, P2P 65.2°/s, jerk/accel 643.8°/s², dy 13.5px) consistent with scooter axle crossing a speed bump."
+U_TURN,186.56,203.09,16.53,0.98,Sustained visual scene rotation of -138.2° (right-handed) over 16.5s with peak yaw rate 35.1°/s indicating complete heading reversal.
+STOP,203.15,205.25,2.1,0.63,Stationary visual scene sustained across all axes for 2.1s (avg bg flow: 0.36px).
+STRAIGHT,205.25,207.99,2.74,0.88,Verified forward progression (0.7px road flow) with stable heading (avg yaw 3.3°/s) maintained for 2.7s.
+STOP,207.99,224.31,16.32,0.93,Stationary visual scene sustained across all axes for 16.3s (avg bg flow: 0.06px).

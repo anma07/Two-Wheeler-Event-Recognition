@@ -1,0 +1,231 @@
+[
+    {
+        "label": "STOP",
+        "start_time": 0.0,
+        "end_time": 7.66,
+        "duration": 7.66,
+        "confidence": 0.94,
+        "visual_evidence": "Zero forward road flow (0.18px) and stationary posture across 3.4s."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 7.66,
+        "end_time": 41.85,
+        "duration": 34.19,
+        "confidence": 0.89,
+        "visual_evidence": "Verified forward progression (0.9px road flow) with stable heading (avg yaw 2.9\u00b0/s) maintained for 34.2s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 41.85,
+        "end_time": 44.22,
+        "duration": 2.37,
+        "peak_time": 42.92,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +19.1\u00b0/s -> neg -20.3\u00b0/s, P2P 39.4\u00b0/s, jerk/accel 291.2\u00b0/s\u00b2, dy 8.1px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 44.22,
+        "end_time": 75.11,
+        "duration": 30.89,
+        "confidence": 0.92,
+        "visual_evidence": "Verified forward progression (1.6px road flow) with stable heading (avg yaw 2.8\u00b0/s) maintained for 30.9s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 75.11,
+        "end_time": 77.41,
+        "duration": 2.3,
+        "peak_time": 76.51,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +17.0\u00b0/s -> neg -40.2\u00b0/s, P2P 57.2\u00b0/s, jerk/accel 400.9\u00b0/s\u00b2, dy 16.0px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 77.41,
+        "end_time": 111.06,
+        "duration": 33.65,
+        "confidence": 0.96,
+        "visual_evidence": "Verified forward progression (3.3px road flow) with stable heading (avg yaw 7.2\u00b0/s) maintained for 33.7s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 111.06,
+        "end_time": 112.43,
+        "duration": 1.37,
+        "peak_time": 111.6,
+        "confidence": 0.84,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +4.0\u00b0/s -> neg -6.3\u00b0/s, P2P 10.2\u00b0/s, jerk/accel 73.3\u00b0/s\u00b2, dy 2.5px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 112.43,
+        "end_time": 145.12,
+        "duration": 32.69,
+        "confidence": 0.96,
+        "visual_evidence": "Verified forward progression (2.8px road flow) with stable heading (avg yaw 6.7\u00b0/s) maintained for 32.7s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 145.12,
+        "end_time": 147.29,
+        "duration": 2.17,
+        "peak_time": 145.99,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +18.8\u00b0/s -> neg -49.5\u00b0/s, P2P 68.3\u00b0/s, jerk/accel 511.0\u00b0/s\u00b2, dy 19.8px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 147.29,
+        "end_time": 154.85,
+        "duration": 7.56,
+        "confidence": 0.9,
+        "visual_evidence": "Verified forward progression (1.2px road flow) with stable heading (avg yaw 2.8\u00b0/s) maintained for 7.6s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 154.85,
+        "end_time": 156.62,
+        "duration": 1.77,
+        "peak_time": 155.38,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +8.4\u00b0/s -> neg -15.5\u00b0/s, P2P 23.8\u00b0/s, jerk/accel 292.9\u00b0/s\u00b2, dy 6.2px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 156.62,
+        "end_time": 178.37,
+        "duration": 21.75,
+        "confidence": 0.93,
+        "visual_evidence": "Verified forward progression (1.8px road flow) with stable heading (avg yaw 3.0\u00b0/s) maintained for 21.8s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 178.37,
+        "end_time": 180.81,
+        "duration": 2.44,
+        "peak_time": 179.11,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +26.7\u00b0/s -> neg -31.7\u00b0/s, P2P 58.4\u00b0/s, jerk/accel 475.8\u00b0/s\u00b2, dy 12.6px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 180.81,
+        "end_time": 200.33,
+        "duration": 19.52,
+        "confidence": 0.9,
+        "visual_evidence": "Verified forward progression (1.1px road flow) with stable heading (avg yaw 2.2\u00b0/s) maintained for 19.5s."
+    },
+    {
+        "label": "U_TURN",
+        "start_time": 200.33,
+        "end_time": 215.7,
+        "duration": 15.37,
+        "accumulated_degrees": 77.7,
+        "confidence": 0.92,
+        "visual_evidence": "Sustained visual scene rotation of +77.7\u00b0 (left-handed) over 15.4s with peak yaw rate 28.2\u00b0/s indicating complete heading reversal."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 215.7,
+        "end_time": 218.76,
+        "duration": 3.06,
+        "confidence": 0.91,
+        "visual_evidence": "Verified forward progression (1.3px road flow) with stable heading (avg yaw 1.9\u00b0/s) maintained for 3.1s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 218.76,
+        "end_time": 220.53,
+        "duration": 1.77,
+        "peak_time": 219.29,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +10.2\u00b0/s -> neg -23.8\u00b0/s, P2P 34.0\u00b0/s, jerk/accel 418.5\u00b0/s\u00b2, dy 9.5px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 220.53,
+        "end_time": 248.15,
+        "duration": 27.62,
+        "confidence": 0.93,
+        "visual_evidence": "Verified forward progression (1.7px road flow) with stable heading (avg yaw 3.9\u00b0/s) maintained for 27.6s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 248.15,
+        "end_time": 250.65,
+        "duration": 2.5,
+        "peak_time": 249.55,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +20.1\u00b0/s -> neg -22.4\u00b0/s, P2P 42.5\u00b0/s, jerk/accel 415.5\u00b0/s\u00b2, dy 8.9px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 250.65,
+        "end_time": 263.75,
+        "duration": 13.1,
+        "confidence": 0.93,
+        "visual_evidence": "Verified forward progression (1.8px road flow) with stable heading (avg yaw 3.4\u00b0/s) maintained for 13.1s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 263.75,
+        "end_time": 265.35,
+        "duration": 1.6,
+        "peak_time": 264.35,
+        "confidence": 0.96,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +2.3\u00b0/s -> neg -20.9\u00b0/s, P2P 23.1\u00b0/s, jerk/accel 253.4\u00b0/s\u00b2, dy 8.3px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 265.35,
+        "end_time": 276.08,
+        "duration": 10.73,
+        "confidence": 0.95,
+        "visual_evidence": "Verified forward progression (2.2px road flow) with stable heading (avg yaw 4.7\u00b0/s) maintained for 10.7s."
+    },
+    {
+        "label": "U_TURN",
+        "start_time": 276.08,
+        "end_time": 299.67,
+        "duration": 23.59,
+        "accumulated_degrees": -114.0,
+        "confidence": 0.98,
+        "visual_evidence": "Sustained visual scene rotation of -114.0\u00b0 (right-handed) over 23.6s with peak yaw rate 16.4\u00b0/s indicating complete heading reversal."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 299.67,
+        "end_time": 319.79,
+        "duration": 20.12,
+        "confidence": 0.92,
+        "visual_evidence": "Verified forward progression (1.6px road flow) with stable heading (avg yaw 3.7\u00b0/s) maintained for 20.1s."
+    },
+    {
+        "label": "SPEED_BUMP",
+        "start_time": 319.79,
+        "end_time": 321.89,
+        "duration": 2.1,
+        "peak_time": 320.69,
+        "confidence": 0.98,
+        "visual_evidence": "Confirmed biphasic pitch shock (pos +7.5\u00b0/s -> neg -24.5\u00b0/s, P2P 32.0\u00b0/s, jerk/accel 313.9\u00b0/s\u00b2, dy 9.8px) consistent with scooter axle crossing a speed bump."
+    },
+    {
+        "label": "U_TURN",
+        "start_time": 322.86,
+        "end_time": 345.42,
+        "duration": 22.56,
+        "accumulated_degrees": 70.4,
+        "confidence": 0.9,
+        "visual_evidence": "Sustained visual scene rotation of +70.4\u00b0 (left-handed) over 22.6s with peak yaw rate 15.6\u00b0/s indicating complete heading reversal."
+    },
+    {
+        "label": "STRAIGHT",
+        "start_time": 345.42,
+        "end_time": 350.42,
+        "duration": 5.0,
+        "confidence": 0.93,
+        "visual_evidence": "Verified forward progression (1.8px road flow) with stable heading (avg yaw 4.1\u00b0/s) maintained for 5.0s."
+    }
+]

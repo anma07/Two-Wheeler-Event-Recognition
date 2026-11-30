@@ -25,3 +25,11 @@ ride_state/
 /Code/Deployment/mobile/.dart_tool/
 /Code/Deployment/mobile/.flutter-plugins-dependencies
 /Code/Deployment/mobile/build/
+
+# No videos in git (any format)
+*.mkv
+*.mov
+
+# Local backups (not needed in the repo)
+runs_unsplit/
+ml_outputs/04_dataset_before_relabel_*/

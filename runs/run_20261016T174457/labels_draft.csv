@@ -1,0 +1,55 @@
+label,start_time,end_time,detector_confidence,note
+straight,0.0,0.27,,gap
+stop,0.27,5.86,0.93,video
+straight,5.86,9.73,,gap
+stop,9.73,11.86,0.72,video
+straight,11.86,17.9,,gap
+right_turn,17.9,27.64,,gyro -100 deg
+straight,27.64,46.05,,gap
+speed_breaker,46.05,48.15,0.98,video
+straight,48.15,72.67,,gap
+speed_breaker,72.67,75.17,0.98,video
+straight,75.17,105.86,,gap
+speed_breaker,105.86,108.36,0.98,video
+straight,108.36,108.63,,gap
+right_turn,108.63,112.53,,gyro -55 deg
+speed_breaker,112.19,113.62,0.98,video
+straight,113.62,116.72,,gap
+speed_breaker,116.72,119.22,0.98,video
+straight,119.22,132.35,,gap
+speed_breaker,132.35,134.84,0.92,video
+straight,134.84,141.37,,gap
+u_turn,141.37,147.37,,gyro +165 deg
+speed_breaker,146.47,147.37,0.83,video
+straight,147.37,149.24,,gap
+speed_breaker,149.24,150.8,0.89,video
+straight,150.8,160.4,,gap
+speed_breaker,160.4,161.8,0.88,video
+straight,161.8,164.63,,gap
+speed_breaker,164.63,166.03,0.85,video
+straight,166.03,171.2,,gap
+speed_breaker,171.2,173.63,0.98,video
+straight,173.63,186.69,,gap
+speed_breaker,186.69,189.16,0.98,video
+straight,189.16,192.42,,gap
+speed_breaker,192.42,194.75,0.98,video
+left_turn,193.59,199.14,,gyro +63 deg
+speed_breaker,196.89,199.39,0.98,video
+straight,199.39,224.49,,gap
+left_turn,224.49,230.14,,gyro +72 deg
+straight,230.14,231.31,,gap
+speed_breaker,231.31,233.81,0.98,video
+straight,233.81,258.0,,gap
+speed_breaker,258.0,260.36,0.98,video
+straight,260.36,273.99,,gap
+stop,273.99,275.86,0.96,video
+straight,275.86,285.62,,gap
+speed_breaker,285.62,288.12,0.98,video
+u_turn,288.21,295.95,,gyro -170 deg
+straight,295.95,300.45,,gap
+stop,300.45,302.85,0.78,video
+straight,302.85,307.21,,gap
+speed_breaker,307.21,308.88,0.84,video
+straight,308.88,309.78,,gap
+stop,309.78,329.64,0.96,video
+straight,329.64,330.2,,gap

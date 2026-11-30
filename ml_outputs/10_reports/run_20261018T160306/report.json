@@ -1,63 +1,39 @@
 {
   "run": "run_20261018T160306",
   "scoring": "safety",
-  "overall": 10.0,
-  "base_score": 10.0,
+  "overall": 9.644189381863182,
+  "base_score": 9.644189381863182,
   "partial": true,
   "penalties": [],
   "n_harsh": 0,
   "n_critical": 0,
   "categories": {
-    "braking": 10.0,
-    "starting": 10.0
+    "braking": 9.734288076724761,
+    "starting": 9.418942644709235
   },
   "details": {
     "braking": {
       "brake_peak_g": {
-        "score": 10.0,
+        "score": 9.734288076724761,
         "median": 0.01784707612116462,
         "worst": 0.05022183440916806,
         "n": 3,
         "unit": "g",
-        "name": "hardest slow-down before a stop",
+        "name": "hardest slow-down (braking peak)",
         "n_harsh": 0,
         "n_critical": 0,
-        "baseline_median": 0.04612595247533525,
+        "baseline_median": 0.050416383516689554,
         "compared_with": "all"
       }
     },
     "smoothness": {
       "person_gap_m": {
-        "score": 10.0,
-        "median": 6.009061506179208,
-        "worst": 6.009061506179208,
-        "n": 1,
+        "score": 2.4831768537440264,
+        "median": 5.389810087480388,
+        "worst": 3.3943874393991176,
+        "n": 2,
         "unit": "m",
         "name": "closest person ahead while speeding up",
-        "n_harsh": 0,
-        "n_critical": 0,
-        "baseline_median": NaN,
-        "compared_with": "all"
-      },
-      "person_ttc_s": {
-        "score": 10.0,
-        "median": 5.0532622211040845,
-        "worst": 5.0532622211040845,
-        "n": 1,
-        "unit": "s",
-        "name": "time to contact with a person in the path",
-        "n_harsh": 0,
-        "n_critical": 0,
-        "baseline_median": NaN,
-        "compared_with": "all"
-      },
-      "vehicle_gap_m": {
-        "score": 10.0,
-        "median": 7.687875834211237,
-        "worst": 7.687875834211237,
-        "n": 1,
-        "unit": "m",
-        "name": "closest vehicle ahead while speeding up",
         "n_harsh": 0,
         "n_critical": 0,
         "baseline_median": NaN,
@@ -66,7 +42,7 @@
     },
     "starting": {
       "start_peak_g": {
-        "score": 10.0,
+        "score": 9.418942644709235,
         "median": 0.01856224593842152,
         "worst": 0.12771254705664142,
         "n": 3,
@@ -74,14 +50,14 @@
         "name": "hardest acceleration after a stop",
         "n_harsh": 0,
         "n_critical": 0,
-        "baseline_median": 0.06363307939373963,
+        "baseline_median": 0.06825058207196388,
         "compared_with": "all"
       }
     }
   },
   "events": {
+    "right_turn": 10,
     "left_turn": 6,
-    "right_turn": 5,
     "stop": 3
   },
   "distance_km": 1.770598292350769,

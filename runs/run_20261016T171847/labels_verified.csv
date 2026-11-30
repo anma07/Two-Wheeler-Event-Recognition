@@ -1,0 +1,16 @@
+label,start_time,end_time
+stop,0.0,10.43
+straight,10.43,46.92
+speed_breaker,46.92,50.21
+straight,50.21,83.73
+speed_breaker,83.73,85.6
+u_turn,85.2,94.0
+speed_breaker,94.0,99.97
+straight,104.71,126.59
+speed_breaker,126.59,129.79
+straight,129.79,151.86
+speed_breaker,151.86,155.13
+u_turn,155.13,164.96
+speed_breaker,164.96,167.83
+straight,167.83,201.43
+stop,201.43,212.46

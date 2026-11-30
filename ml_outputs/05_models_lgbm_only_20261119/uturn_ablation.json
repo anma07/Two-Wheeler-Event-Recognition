@@ -1,0 +1,7 @@
+{
+  "acc_with_uturn": 0.8730691982055253,
+  "acc_without_uturn": 0.9009791152678744,
+  "gain": 0.027909917062349132,
+  "spread": 0.014648573826097307,
+  "recommend_remove_uturn": false
+}

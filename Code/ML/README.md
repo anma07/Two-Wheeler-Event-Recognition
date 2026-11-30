@@ -47,7 +47,7 @@ The trained models are used as they are. Nothing below retrains them.
    ```bash
    export ESW_RUNS_VIDEO=~/Downloads/esw_runs
    ```
-   Without it, the default is `~/esw-m26-46_technomagic/runs` (`paths.runs_video` in `config.yaml`).
+   Without it, the default is the repo's own `runs/` folder (`paths.runs_video` in `config.yaml`).
 4. **Create the Python environment.** It needs Python 3.12. Type each command on ONE line (a `\` line
    break works in bash but not in Windows PowerShell or cmd):
    ```
@@ -93,7 +93,7 @@ cat ml_outputs/10_reports/run_20261018T174914/report.md
 ```
 This runs the whole chain:
 1. video features (computed and cached if missing; needs `camera.h264` + `camera.pts` in
-   `$ESW_RUNS_VIDEO/<run>`, default `~/esw-m26-46_technomagic/runs/<run>`);
+   `$ESW_RUNS_VIDEO/<run>`, default `runs/<run>` in the repo);
 2. IMU+GPS signal cleaning and features;
 3. the event model (sensors + video);
 4. events → per-event measurements → score + tips + `timeline.png`.
@@ -129,8 +129,8 @@ instead, or strip those settings for one command:
 `env -u GTK_PATH -u GTK_EXE_PREFIX -u LOCPATH -u GIO_MODULE_DIR vlc <file>`.
 
 **Why this and not `Code/main.py` for bumps:** the camera alone barely sees a small bump. The IMU feels it
-as a sharp vertical jolt. On the 4 test rides the final model finds 42 of 48 bumps (F1 0.84), against
-0.67 for the tuned camera-only rules.
+as a sharp vertical jolt. On the 10 hand-labelled test rides the final model finds 80 of 106 bump
+crossings (with 49 false alarms).
 
 ### Video analysis on its own
 ```bash
@@ -157,7 +157,7 @@ venv_ml/bin/python Code/ML/p4_build_dataset.py            # windows + features
 venv_ml/bin/python Code/ML/p5_train.py                    # train + compare models (val + 4-fold CV), saves event/sensor model
 venv_ml/bin/python Code/ML/p5_train.py --no-cv --only lgbm:video --save lgbm:video=video_model.pkl   # video-only model
 venv_ml/bin/python Code/ML/p7_final_test.py               # ONE-TIME final test -> 07_test/test_report_event_model.txt
-venv_ml/bin/python Code/ML/ride_report.py --check         # score all 22 rides + experienced-rider check
+venv_ml/bin/python Code/ML/ride_report.py --check         # score all labelled rides + experienced-rider check
 venv_ml/bin/python Code/ML/ride_report.py --check --scoring relative   # same with the old relative-only scoring
 venv_ml/bin/python Code/ML/ride_report.py --rebuild-baseline          # after retraining
 venv_ml/bin/python Code/ML/p3_review_list.py              # labels worth re-checking on video
@@ -184,7 +184,10 @@ venv_ml/bin/python Code/ML/bench_pi.py                    # latency; run this on
 
 Recognises **straight, stop, left_turn, right_turn, u_turn, speed_breaker** from the
 IMU (104 Hz) + GPS (1 Hz) + camera (30 fps) of a ride. Everything lives in `Code/ML/`.
-Generated files go to `ml_outputs/` (git-ignored). Nothing in `runs/` is ever modified.
+Generated files go to `ml_outputs/`. Results and reports there are tracked in git; the large caches
+(`04_dataset/`, `06_video/`, `demo_video/`) are git-ignored. The raw recordings in `runs/` (`imu.csv`,
+`gps.csv`, `camera.pts`, video) are never modified; the pipeline only adds files next to them
+(sync files from `sync_processor.py`, and `imu_gps_labelled2.csv` with the hand-verified labels).
 
 ## 1. One-time setup
 
@@ -197,8 +200,8 @@ uv venv -p python3.12 venv_ml
 uv pip install --python venv_ml --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu -r Code/ML/requirements.txt
 ```
 
-The videos are read from `~/esw-m26-46_technomagic/runs/<run>/` (the `.h264` and `camera.pts` files).
-Change `paths.runs_video` in `config.yaml` if they live somewhere else.
+The videos are read from the repo's `runs/<run>/` (the `.h264` and `camera.pts` files).
+If they live somewhere else, set `export ESW_RUNS_VIDEO=/path/to/runs` (or change `paths.runs_video` in `config.yaml`).
 
 ## 2. Run everything
 
@@ -251,7 +254,7 @@ Every threshold and setting (window length, split, model size, U-turn degrees, �
    **U-turn rule** runs on each turn bout:
    - total heading change ≥ 140° → `u_turn`
    - an `u_turn` with < 90° → `left_turn` / `right_turn`
-7. **Test.** The 4 test rides are used once, at the end. That is the number for the presentation.
+7. **Test.** The 10 hand-labelled test rides are used once, at the end. That is the number for the presentation.
 
 ## 4. Live on the Pi
 
@@ -317,7 +320,7 @@ This follows the project spec ("Riding quality" in `Presentation/ESW_progress.pd
    - **Braking, starting and turn g-force use absolute limits:** 10 at or below the "fine" limit,
      1 at or above the "harsh" limit. The report also counts harsh events per km.
    - **Smoothness, steering jerk and speed-breaker measurements are relative:** they are compared
-     with the same measurement over all events of the 22 recorded rides (10 = smoother than all,
+     with the same measurement over all events of the 28 rides in the score baseline (10 = smoother than all,
      5 = typical, 1 = rougher than all). Vehicle-dependent measurements are compared only with
      rides on the same scooter.
 4. The overall score is a weighted mean of the categories. On the 6 vibration rides, only braking

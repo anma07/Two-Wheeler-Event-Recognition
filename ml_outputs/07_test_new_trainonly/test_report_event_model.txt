@@ -1,0 +1,23 @@
+MODEL lgbm:sensor+flow   (window 156 samples = 1.5s, trained on train rides)
+test rides: run_20261004T172847, run_20261018T164655, run_20261018T165110, run_20261018T165607, run_20261018T170104, run_20261018T174914, run_20261018T175356, run_20261116T175101, run_20261116T180118, run_20261116T181551   windows: 6819
+
+ACCURACY  (after smoothing + U-turn rule): 79.7%   <-- professor target >= 75%
+MACRO-F1  (fair average over 6 classes):   0.598
+raw window accuracy (no smoothing):          79.5%   macro-F1 0.593
+
+class           precision  recall     F1  windows   events found
+straight             0.84    0.93   0.89     4019   -
+stop                 0.88    0.85   0.87     1257   18/19 found, 3 false alarms
+left_turn            0.62    0.69   0.65      267   20/29 found, 8 false alarms
+right_turn           0.38    0.74   0.50      265   21/30 found, 23 false alarms
+u_turn               0.78    0.18   0.29      413   6/24 found, 0 false alarms
+speed_breaker        0.65    0.29   0.40      598   58/106 found, 36 false alarms
+
+confusion matrix (rows = true, cols = predicted):
+               straight  stop  left_turn  right_turn  u_turn  speed_breaker
+straight           3744   111         35          40       9             80
+stop                189  1067          1           0       0              0
+left_turn            77     0        184           0       0              6
+right_turn           67     0          0         195       0              3
+u_turn               38     9         52         239      73              2
+speed_breaker       327    20         26          43      11            171

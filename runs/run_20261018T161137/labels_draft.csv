@@ -1,0 +1,39 @@
+label,start_time,end_time,detector_confidence,note
+straight,0.0,0.33,,gap
+stop,0.33,8.26,0.93,video
+straight,8.26,19.66,,gap
+stop,19.66,32.32,0.88,video
+straight,32.32,44.47,,gap
+u_turn,44.47,47.47,,gps +151 deg
+straight,47.47,51.75,,gap
+speed_breaker,51.75,53.38,0.97,video
+straight,53.38,100.93,,gap
+speed_breaker,100.93,102.53,0.88,video
+straight,102.53,108.47,,gap
+u_turn,108.47,128.48,,gps -238 deg
+speed_breaker,127.89,129.52,0.97,video
+straight,129.52,189.47,,gap
+right_turn,189.47,197.47,,gps -86 deg
+straight,197.47,233.35,,gap
+speed_breaker,233.35,235.85,0.98,video
+straight,235.85,237.47,,gap
+right_turn,237.47,243.47,,gps -67 deg
+straight,243.47,274.47,,gap
+u_turn,274.47,284.47,,gps -174 deg
+straight,284.47,298.47,,gap
+right_turn,298.47,305.47,,gps -64 deg
+straight,305.47,318.47,,gap
+left_turn,318.47,327.47,,gps +80 deg
+speed_breaker,325.95,328.45,0.93,video
+straight,328.45,337.48,,gap
+speed_breaker,337.48,339.11,0.98,video
+straight,339.11,356.11,,gap
+speed_breaker,356.11,358.61,0.98,video
+straight,358.61,383.23,,gap
+speed_breaker,383.23,385.63,0.98,video
+straight,385.63,387.47,,gap
+left_turn,387.47,395.47,,gps +64 deg
+straight,395.47,400.86,,gap
+speed_breaker,400.86,402.06,0.92,video
+straight,402.06,403.43,,gap
+stop,403.43,416.22,0.88,video

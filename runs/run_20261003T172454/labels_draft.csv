@@ -1,0 +1,31 @@
+label,start_time,end_time,detector_confidence,note
+straight,0.0,3.47,,gap
+stop,3.47,10.43,0.89,video
+straight,10.43,12.7,,gap
+stop,12.7,15.39,0.77,video
+straight,15.39,18.76,,gap
+stop,18.76,26.69,0.81,video
+straight,26.69,28.69,,gap
+speed_breaker,28.69,29.49,0.98,video
+straight,29.49,49.48,,gap
+speed_breaker,49.48,51.98,0.98,video
+straight,51.98,54.75,,gap
+speed_breaker,54.75,56.35,0.98,video
+straight,56.35,66.04,,gap
+speed_breaker,66.04,67.68,0.98,video
+straight,67.68,76.61,,gap
+speed_breaker,76.61,78.24,0.98,video
+straight,78.24,80.64,,gap
+speed_breaker,80.64,83.14,0.98,video
+straight,83.14,88.43,,gap
+u_turn,88.43,96.66,,gyro -187 deg
+straight,96.66,109.53,,gap
+speed_breaker,109.53,112.03,0.98,video
+straight,112.03,129.29,,gap
+speed_breaker,129.29,131.79,0.98,video
+straight,131.79,138.19,,gap
+speed_breaker,138.19,139.79,0.98,video
+straight,139.79,158.42,,gap
+u_turn,158.42,167.42,,gyro -163 deg
+straight,167.42,174.47,,gap
+speed_breaker,174.47,175.84,0.87,video

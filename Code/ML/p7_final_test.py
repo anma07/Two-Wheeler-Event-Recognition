@@ -28,6 +28,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None, help="pickle in Code/ML/models (default event_model.pkl)")
     ap.add_argument("--retrain", action="store_true", help="retrain on train+val before testing")
+    ap.add_argument("--save", action="store_true", help="with --retrain: overwrite the model file with the retrained model")
     a = ap.parse_args()
     cfg = load_config()
     md = Path(cfg["paths"]["models"])
@@ -49,6 +50,9 @@ def main():
                 model.cfg = dict(cfg); model.cfg["tst"] = dict(cfg["tst"], epochs=bundle["size"])
             trm = meta.split.isin(["train", "val"]).to_numpy() & meta.train_ok.to_numpy() & (y >= 0)
             model.fit(subset(D, trm, y), None, D["feat_names"])
+            if a.save:
+                pickle.dump(dict(bundle, model=model, retrained_on="train+val"), open(md / fname, "wb"))
+                print(f"saved retrained model -> {md / fname}")
         tm = (meta.split == "test").to_numpy() & meta.eval_ok.to_numpy() & (y >= 0)
         te = subset(D, tm, y)
         P = model.predict_proba(te)

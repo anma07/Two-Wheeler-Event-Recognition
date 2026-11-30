@@ -33,14 +33,14 @@ events:
 # ---------------------------------------------------------------------------
 paths:
   runs_csv: runs                                   # labelled CSVs (git repo)
-  runs_video: ~/esw-m26-46_technomagic/runs        # .h264 + camera.pts (not in git); override per laptop: export ESW_RUNS_VIDEO=/path
+  runs_video: runs                                 # camera.h264 lives in each run folder (*.h264 is gitignored);
+                                                   # override per laptop: export ESW_RUNS_VIDEO=/path
   outputs: ml_outputs
   models: Code/ML/models
   teammate_code: Code                              # Ananya's src/ package lives here
 
 # Some run folders were renamed in the repo; map repo name -> video folder name
-video_folder_alias:
-  run_20261018T150500: Aaron
+video_folder_alias: {}      # was run_20261018T150500: Aaron (folder renamed back; video now in runs/<run>/)
 
 classes: [straight, stop, left_turn, right_turn, u_turn, speed_breaker]
 
@@ -58,9 +58,18 @@ vibration_runs:
 # Chosen so every class (incl. u_turn and speed_breaker) appears in val and test,
 # and both scooters (Oct 3/4 vs Oct 16/18) appear in every split.
 split:
-  val:  [run_20261004T170013, run_20261016T175118, run_20261018T163617, run_20261018T172449]
-  test: [run_20261003T172454, run_20261016T174457, run_20261018T164655, run_20261018T174914]
+  # 19 Nov 2026: test = rides whose labels were checked by hand on video (each half of a split ride is its own ride)
+  val:  [run_20261004T170013, run_20261016T175118, run_20261018T172449, run_20261018T173551]
+  test: [run_20261018T164655, run_20261018T165110, run_20261018T174914, run_20261018T175356,
+         run_20261018T165607, run_20261018T170104, run_20261116T175101, run_20261116T180118,
+         run_20261116T181551, run_20261004T172847]
+  # before 19 Nov: val 170013 175118 163617 172449 | test 172454 174457 164655 174914
   # everything else that is labelled -> train
+
+# Labelled rides left out of training/testing (files are kept). 19 Nov 2026: IMU+GPS rule labels (auto_label.py) on
+# these rides are unreliable - the speed-breaker rule fired on 23-74 % of windows (real rides 2-9 %) and made the
+# model see speed breakers everywhere (test accuracy 81.8 % -> 59.7 %). Check them on video before using them.
+exclude_runs: [run_20261113T143448, run_20261113T171736, run_20261116T150235, run_20261116T172900]
 
 # Unlabelled medium-length runs (G11). We predict events on them (pseudo-labels for review);
 # they are NOT used for training unless reviewed.
@@ -152,8 +161,14 @@ quality:
     bump_speed_kmh: 25      # crossing a speed breaker this fast can throw the rider
     person_ttc_s: 1.0       # less than 1 s from reaching a person in the path, not braking
     vehicle_ttc_s: 0.8      # less than 0.8 s from reaching a vehicle in the path, not braking
-    fwd_clearance: 0.10     # forward clearance from depth < 0.10 is a critical near-collision moment
+    fwd_clearance: 0.10     # forward clearance from depth < 0.10 (info only since 2026-11-19, see info_only)
+    near_miss_ttc_s: 2.0    # NEAR MISS: braked hard (>= hard_braking.min_g) while a person/vehicle in the path
+                            #   was <= 2 s away -> critical (penalty + cap: one near miss caps the ride at 4.0)
                             # (gaps to people/vehicles beside the path can be at most HARSH)
+  score_curve:              # what a 10 means: IDEAL riding, so nobody gets 10 just for staying inside the limits
+    fine_score: 8.5         # a measurement exactly at the comfortable ('fine') limit scores 8.5; only gentler /
+                            #   safer values climb towards 10 (braking 0 g -> 10; gap >= 2 x fine -> 10)
+    relative_max: 9.5       # compared with our recorded rides: better than every one of them -> 9.5, not 10
   harsh_percentile: 95      # relative measurements: worse than 95% of our recorded events = HARSH
   aggregation:
     badness_scale: 2.0      # event weight = 1 + ((10 - score) / 2)^2 : score 10 -> 1, 7 -> 3.3, 4 -> 10, 1 -> 21
@@ -166,12 +181,16 @@ quality:
       2: 2.5
   proximity:                # gaps to people/vehicles ahead from the video (common/proximity.py)
     fps: 3.0                # camera frames per second scanned (YOLO + optical flow + teammate's depth)
-    corridor: 0.6           # middle share of the image width counted as "ahead" (gaps)
-    path_corridor: 0.3      # middle share counted as "in the path" (time to contact)
+    ahead_half_width_m: 3.0 # object counts as "ahead" (gaps) if its nearest edge is <= 3 m to the side of our line
+    path_half_width_m: 0.8  # ... and as "in the path" (time to contact, near miss) if its CENTRE is <= 0.8 m to the side
+                            #   (1.5 m let cars parked at the kerb count; checked on video 19 Nov 2026)
+                            # (replaced 'corridor: 0.6' / 'path_corridor: 0.3' image fractions on 19 Nov 2026: with the
+                            #  wide lens those let parked cars at the kerb count as "in the path")
     flow_dt_s: 0.1          # optical flow / divergence between frames this far apart
     person_max_speed_ms: 2.0   # a person can close in at most at our speed + 2 m/s (physical limit on TTC)
     ttc_max_decel_g: -0.03  # time to contact is judged unless the rider is already braking harder than this
-    vfov_deg: 41.0          # Pi Camera Module 3 (standard lens) vertical field of view
+    vfov_deg: 67.0          # Pi Camera Module 3 WIDE (imx708_wide in every camera.stderr.log; was 41 = standard lens,
+                            #   which made every distance ~1.8x too large). Changed 19 Nov 2026.
     min_speed_kmh: 8        # only judged while moving at least this fast ...
     min_accel_g: 0.02       # ... and speeding up (GPS acceleration >= 0.02 g)
     limits:                 # [fine, harsh] in metres (score 10 at/above fine, 1 at/below harsh)
@@ -180,19 +199,30 @@ quality:
       person_ttc_s: [4.0, 2.0]   # [fine, harsh] in seconds to contact
       vehicle_ttc_s: [3.0, 1.5]
       fwd_clearance: [0.45, 0.20] # [fine, harsh] forward clearance depth units (fine >= 0.45, harsh <= 0.20)
+      near_miss_ttc_s: [4.0, 2.0] # [fine, harsh] seconds to the person/vehicle while braking hard
     on_pi: true             # also run in the post-ride report on the Pi
     fps_pi: 1.0             # frames per second scanned on the Pi (slower CPU)
   report_timezone_hours: 5.5
   report_timezone_name: IST
   riders:                   # rider metadata for benchmarking (fill in for every new ride)
-    male_runs: [run_20261018T150500, run_20261018T174914, run_20261018T161137, run_20261018T161940]
+    male_runs: [run_20261018T150500, run_20261018T174914, run_20261018T175356, run_20261018T161137, run_20261018T161940]
     # all other labelled rides: female riders. experienced riders: experienced_runs below.
   absolute:                 # [fine, harsh] limits in g. Measured from GPS speed (1 Hz) / speed x yaw rate.
     brake_peak_g: [0.15, 0.30]   # car telematics usually call >0.3-0.4 g "harsh"; GPS smooths short peaks,
     start_peak_g: [0.15, 0.30]   #   so the limits are set a bit lower. QUESTION FOR THE PROFESSOR.
     turn_lat_g: [0.20, 0.35]     # two-wheelers lean in turns; comfortable limit assumed lower than cars
-  info_only: [turn_entry_kmh, road_texture]  # shown in the report as context but not scored
-  experienced_runs: [run_20261018T165607, run_20261018T160306, run_20261004T171924]   # named by the team
+  info_only: [turn_entry_kmh, road_texture, fwd_clearance]  # shown in the report as context but not scored.
+                            # fwd_clearance: the depth map is rescaled 0-1 in every frame, so it is relative, never
+                            # went below 0.57 on our 21 rides (always 10/10) and did not follow the YOLO distance to
+                            # the nearest person/vehicle (rank corr. -0.17) -> it inflated scores; kept as info.
+  hard_braking:             # braking anywhere in the ride, not only in the 6 s before a stop (GPS speed, 1 Hz)
+    min_g: 0.15             # deceleration peak >= this counts (= the 'fine' braking limit)
+    min_gap_s: 3            # peaks closer than this are one braking
+    min_speed_kmh: 5
+    imu_confirm_g: 0.10     # the IMU forward deceleration must reach this within +-1.5 s (removes GPS glitches;
+                            #   13 of 17 GPS peaks on our rides were confirmed). Not used on vibration rides.
+    near_miss_lookback_s: 3.0   # look for a person/vehicle in the path up to 3 s before the braking peak
+  experienced_runs: [run_20261018T165607, run_20261018T170104, run_20261018T160306, run_20261004T171924]   # named by the team
   min_categories: 3         # fewer measurable categories -> overall score marked PARTIAL, not ranked
   tip_below: 5.0            # a category scoring below this (below typical) gets a tip
   min_moving_kmh: 10        # straight-riding smoothness only counted above this speed

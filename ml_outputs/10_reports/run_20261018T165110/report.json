@@ -1,0 +1,151 @@
+{
+  "run": "run_20261018T165110",
+  "scoring": "safety",
+  "overall": 7.5270983624272425,
+  "base_score": 7.7770983624272425,
+  "partial": false,
+  "penalties": [
+    "1 harsh moment(s): -0.25"
+  ],
+  "n_harsh": 1,
+  "n_critical": 0,
+  "categories": {
+    "braking": 8.92896553348088,
+    "smoothness": 7.889121068647398,
+    "speed_breakers": 6.126014467663147,
+    "starting": 9.19126757242524,
+    "turns": 6.700458655354035
+  },
+  "details": {
+    "braking": {
+      "brake_peak_g": {
+        "score": 8.92896553348088,
+        "median": 0.10451721244585341,
+        "worst": 0.12977463270258902,
+        "n": 2,
+        "unit": "g",
+        "name": "hardest slow-down (braking peak)",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 0.050416383516689554,
+        "compared_with": "all"
+      }
+    },
+    "smoothness": {
+      "straight_jerk": {
+        "score": 3.857149244562639,
+        "median": 0.2657135201488453,
+        "worst": 0.5474176287937131,
+        "n": 8,
+        "unit": "g/s",
+        "name": "jerkiness while riding straight",
+        "n_harsh": 1,
+        "n_critical": 0,
+        "baseline_median": 0.30144849663179885,
+        "compared_with": "scooter_oct16_18"
+      },
+      "vehicle_gap_m": {
+        "score": 9.810213961379555,
+        "median": 8.753766143262306,
+        "worst": 6.551266096510012,
+        "n": 3,
+        "unit": "m",
+        "name": "closest vehicle ahead while speeding up",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": NaN,
+        "compared_with": "all"
+      },
+      "vehicle_ttc_s": {
+        "score": 10.0,
+        "median": 12.517376308152182,
+        "worst": 12.517376308152182,
+        "n": 1,
+        "unit": "s",
+        "name": "time to contact with a vehicle in the path",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": NaN,
+        "compared_with": "all"
+      }
+    },
+    "speed_breakers": {
+      "bump_jolt_g": {
+        "score": 5.046485156639936,
+        "median": 1.1267266589816902,
+        "worst": 2.012004992657212,
+        "n": 10,
+        "unit": "g",
+        "name": "vertical jolt over speed breakers",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 1.3706591359735478,
+        "compared_with": "scooter_oct16_18"
+      },
+      "bump_speed_kmh": {
+        "score": 7.205543778686357,
+        "median": 8.832509517669678,
+        "worst": 11.023038864135742,
+        "n": 10,
+        "unit": "km/h",
+        "name": "speed over speed breakers",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 11.574943542480469,
+        "compared_with": "all"
+      }
+    },
+    "starting": {
+      "start_peak_g": {
+        "score": 9.19126757242524,
+        "median": 0.06806959118524435,
+        "worst": 0.1361391823704887,
+        "n": 2,
+        "unit": "g",
+        "name": "hardest acceleration after a stop",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 0.06825058207196388,
+        "compared_with": "all"
+      }
+    },
+    "turns": {
+      "turn_lat_g": {
+        "score": 9.106108673086286,
+        "median": 0.10931255918724556,
+        "worst": 0.19503756646768988,
+        "n": 6,
+        "unit": "g",
+        "name": "sideways g-force in turns",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 0.12361278875082907,
+        "compared_with": "scooter_oct16_18"
+      },
+      "turn_steer_jerk": {
+        "score": 4.2948086376217836,
+        "median": 26.05187335099832,
+        "worst": 32.50897736411743,
+        "n": 6,
+        "unit": "deg/s^2",
+        "name": "jerky steering in turns",
+        "n_harsh": 0,
+        "n_critical": 0,
+        "baseline_median": 24.502690625783654,
+        "compared_with": "scooter_oct16_18"
+      }
+    }
+  },
+  "events": {
+    "speed_breaker": 10,
+    "right_turn": 3,
+    "left_turn": 3,
+    "stop": 2
+  },
+  "distance_km": 0.7797260880470276,
+  "duration_s": 247.0192307692299,
+  "start_utc": "2026-10-18T11:21:14.183137+00:00",
+  "tips": [],
+  "vibration": false,
+  "live": false
+}

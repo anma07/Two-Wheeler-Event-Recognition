@@ -1,12 +1,10 @@
 # Ride report: run_20261018T150500
 
-## Overall riding quality: **10.0 / 10** (PARTIAL: only 2 of 5 categories could be measured)
+## Overall riding quality: **9.5 / 10** (PARTIAL: only 2 of 5 categories could be measured)
 
 Started 15:29:47 IST on 2026-10-18, duration 3.4 min, about 0.7 km, top speed 26 km/h, video used for event recognition: yes.
 
-Base score (weighted average of the categories): **10.0**. No harsh or critical moments, no penalty.
-
-> Gaps to people/vehicles were not measured (no video, no camera sync or no ultralytics).
+Base score (weighted average of the categories): **9.5**. No harsh or critical moments, no penalty.
 
 > The IMU on this ride was shaking/clipping (loose mount): jerk, steering jerk, turn g-force and bump jolt are left out.
 
@@ -20,34 +18,43 @@ None.
 
 | event | count |
 |---|---|
-| stop | 4 |
-| left turn | 0 |
-| right turn | 1 |
-| U-turn | 1 |
+| stop | 3 |
+| left turn | 1 |
+| right turn | 0 |
+| U-turn | 2 |
 | speed breaker | 0 |
 
 ### When each event happened
 
 | # | event | start (ride time) | clock time (IST) | duration | video time | measurements (score, severity) |
 |---|---|---|---|---|---|---|
-| 1 | stop | 0:00.5 | 15:29:47 | 23.5 s | -1.0 s | hardest slow-down before a stop 0.00 g (10.0); hardest acceleration after a stop 0.08 g (10.0) |
-| 2 | right turn | 0:30.5 | 15:30:17 | 10.5 s | 29.0 s | speed going into turns 11.39 km/h |
-| 3 | U-turn | 1:28.5 | 15:31:15 | 9.0 s | 87.0 s | speed going into turns 10.43 km/h |
-| 4 | stop | 2:48.5 | 15:32:35 | 2.0 s | 167.0 s | hardest slow-down before a stop 0.11 g (10.0); hardest acceleration after a stop 0.02 g (10.0) |
-| 5 | stop | 2:51.5 | 15:32:38 | 2.0 s | 170.0 s | hardest slow-down before a stop 0.11 g (10.0); hardest acceleration after a stop 0.02 g (10.0) |
-| 6 | stop | 2:55.0 | 15:32:42 | 27.0 s | 173.5 s | hardest slow-down before a stop 0.02 g (10.0) |
+| 1 | stop | 0:00.5 | 15:29:47 | 23.0 s | -1.0 s | hardest slow-down 0.00 g (10.0); hardest acceleration after a stop 0.08 g (9.2); forward clearance from depth map 0.62 depth-units |
+| 2 | U-turn | 0:28.0 | 15:30:15 | 9.5 s | 26.5 s | speed going into turns 11.13 km/h; forward clearance from depth map 0.67 depth-units |
+| 3 | U-turn | 1:27.5 | 15:31:14 | 10.0 s | 86.0 s | speed going into turns 12.46 km/h; forward clearance from depth map 0.88 depth-units |
+| 4 | left turn | 2:39.0 | 15:32:26 | 5.0 s | 157.5 s | speed going into turns 13.86 km/h; forward clearance from depth map 0.65 depth-units |
+| 5 | stop | 2:49.0 | 15:32:36 | 4.5 s | 167.5 s | hardest slow-down 0.11 g (8.9); hardest acceleration after a stop 0.02 g (9.8) |
+| 6 | stop | 2:55.0 | 15:32:42 | 27.0 s | 173.5 s | hardest slow-down 0.02 g (9.8) |
+
+### Hard braking without a stop, and near misses
+
+None.
 
 ## Scores per category
 
-Each measurement is scored 1-10. Braking, starting, turn g-force and gaps to people/vehicles use fixed limits; smoothness, steering jerk and speed breakers are compared with our recorded rides (same scooter where it matters). Within a measurement, bad events weigh more than good ones (badness-weighted mean).
+Each measurement is scored 1-10. Braking, starting, turn g-force, gaps to people/vehicles and forward clearance use fixed limits; smoothness, steering jerk and speed breakers are compared with our recorded rides (same scooter where it matters). Within a measurement, bad events weigh more than good ones (badness-weighted mean).
 
 | category | weight | score | measurement | this ride (median / worst) | reference | harsh / critical |
 |---|---|---|---|---|---|---|
-| smoothness | 0.30 | n/a | no such events | | | |
-| braking | 0.25 | **10.0** | hardest slow-down before a stop (4) | 0.07 / 0.11 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
-| starting | 0.10 | **10.0** | hardest acceleration after a stop (3) | 0.02 / 0.08 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
+| smoothness | 0.30 |  | time to contact with a person in the path (1) | 5.47 / 5.47 s | fine >= 4.00, harsh <= 2.00 s | 0 / 0 |
+| braking | 0.25 | **9.5** | hardest slow-down (braking peak) (3) | 0.02 / 0.11 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
+| starting | 0.10 | **9.5** | hardest acceleration after a stop (2) | 0.05 / 0.08 g | fine <= 0.15, harsh >= 0.30 g | 0 / 0 |
 | turns | 0.20 | n/a | no such events | | | |
 | speed_breakers | 0.15 | n/a | no such events | | | |
+
+## Road Surface Conditions (Context from Depth Perception)
+
+- **Measured road surface texture**: 0.033 depth-std (Smooth / flat road)
+- *Contextual information: Road roughness describes the road environment and does not penalise the rider's score.*
 
 ## Tips
 

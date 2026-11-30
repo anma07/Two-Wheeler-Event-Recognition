@@ -4,7 +4,9 @@ Used by ride_report.py (post-ride, laptop or Pi) and live_ride.py (during collec
 All settings are in config.yaml -> quality. The method is written up step by step in the
 scoring report; in short:
 
-  1. measure every recognised event (braking peak, sideways g, jerk, bump speed, gap to people ...)
+  1. measure every recognised event (braking peak, sideways g, jerk, bump speed, gap to people ...),
+     plus hard braking anywhere in the ride (not only before stops) and NEAR MISSES
+     (hard braking while a person / vehicle in the path was < 2 s away = critical)
   2. score each measurement 1-10 (absolute limits, or relative to our 22 recorded rides)
   3. give each measurement a severity: ok / harsh / critical
   4. metric score   = badness-weighted mean of its event scores (bad events count more)
@@ -25,7 +27,7 @@ from .data import _lp
 # metric -> (category, lower_is_better, unit, plain name). category None = category of the event it belongs to.
 METRICS = {
     "straight_jerk":   ("smoothness", True, "g/s", "jerkiness while riding straight"),
-    "brake_peak_g":    ("braking", True, "g", "hardest slow-down before a stop"),
+    "brake_peak_g":    ("braking", True, "g", "hardest slow-down (braking peak)"),
     "start_peak_g":    ("starting", True, "g", "hardest acceleration after a stop"),
     "turn_lat_g":      ("turns", True, "g", "sideways g-force in turns"),
     "turn_entry_kmh":  ("turns", True, "km/h", "speed going into turns"),
@@ -36,17 +38,19 @@ METRICS = {
     "vehicle_gap_m":   (None, False, "m", "closest vehicle ahead while speeding up"),
     "person_ttc_s":    (None, False, "s", "time to contact with a person in the path"),
     "vehicle_ttc_s":   (None, False, "s", "time to contact with a vehicle in the path"),
+    "near_miss_ttc_s": ("braking", False, "s", "near miss: braked hard with a person/vehicle this close in time"),
     # Depth-perception metrics
     "fwd_clearance":   (None, False, "depth-units", "forward clearance from depth map"),
     "road_texture":    ("environment", True, "depth-std", "road surface unevenness (depth texture)"),
 }
 EVENT_CATEGORY = {"straight": "smoothness", "left_turn": "turns", "right_turn": "turns", "u_turn": "turns",
-                  "speed_breaker": "speed_breakers", "stop": "starting"}   # stop -> the pull-away after it
-PROXIMITY = {"person_gap_m", "vehicle_gap_m", "person_ttc_s", "vehicle_ttc_s", "fwd_clearance"}
+                  "speed_breaker": "speed_breakers", "stop": "starting",   # stop -> the pull-away after it
+                  "hard_brake": "braking"}
+PROXIMITY = {"person_gap_m", "vehicle_gap_m", "person_ttc_s", "vehicle_ttc_s", "fwd_clearance", "near_miss_ttc_s"}
 VIBRATION_UNUSABLE = {"straight_jerk", "bump_jolt_g", "turn_steer_jerk", "turn_lat_g"}
 VEHICLE_DEPENDENT = {"straight_jerk", "bump_jolt_g", "turn_steer_jerk", "turn_lat_g"}
 NAMES = {"straight": "straight", "stop": "stop", "left_turn": "left turn", "right_turn": "right turn",
-         "u_turn": "U-turn", "speed_breaker": "speed breaker"}
+         "u_turn": "U-turn", "speed_breaker": "speed breaker", "hard_brake": "hard braking (no stop)"}
 
 TIPS = {
     "straight_jerk": "Your riding on straight roads was jerkier than most rides ({v}). Keep the throttle "
@@ -65,6 +69,8 @@ TIPS = {
     "person_ttc_s": "You were heading towards a person with little time to stop ({v}). Slow down early when "
                     "people are on your path.",
     "vehicle_ttc_s": "You closed in on a vehicle ahead with little time to stop ({v}). Brake earlier and keep distance.",
+    "near_miss_ttc_s": "You had to brake hard because a person or vehicle was right in front of you ({v}). "
+                       "Look further ahead and slow down earlier near people and traffic.",
     "fwd_clearance": "You closed in dangerously on obstacles or surfaces ahead ({v}). "
                      "Maintain a safer forward gap.",
     "road_texture":  "The road surface texture detected by the camera showed uneven/damaged asphalt ({v}).",
@@ -92,6 +98,7 @@ def event_metrics(ride, events, cfg, gaps: pd.DataFrame | None = None):
     else:
         gok = np.ones(len(t), bool)
     rows = []
+    ttc = {}
     if gaps is not None and len(gaps):
         gt = gaps.sensor_time_s.to_numpy()
         g_spd = np.interp(gt, t, X[:, 6])
@@ -102,7 +109,6 @@ def event_metrics(ride, events, cfg, gaps: pd.DataFrame | None = None):
         speeding_up = moving & (g_acc >= pc.get("min_accel_g", 0.02))
         not_braking = moving & (g_acc >= pc.get("ttc_max_decel_g", -0.03))
         # time to contact: physical limits + must stay low for 2 sampled frames in a row
-        ttc = {}
         v_ms = g_spd / 3.6
         for kind, extra in (("person", pc.get("person_max_speed_ms", 2.0)), ("vehicle", 0.0)):
             if f"{kind}_ttc_s" not in gaps:
@@ -187,6 +193,46 @@ def event_metrics(ride, events, cfg, gaps: pd.DataFrame | None = None):
                 add(e, "bump_jolt_g", np.abs(ride.acc_up_hp[w]).max(), at=c)
             proximity(e, c - 2, c + 1)
 
+    # --- hard braking anywhere in the ride (the stop events above only see braking that ends in a stop) ---
+    from scipy.signal import find_peaks
+    hb = q.get("hard_braking", {})
+    fine = q["absolute"]["brake_peak_g"][0]
+    pre_stop = np.zeros(len(t), bool)
+    for e in events:
+        if e["label"] == "stop":
+            pre_stop[sl(e["start_s"] - 6, e["start_s"] + 0.5)] = True
+    pk, _ = find_peaks(-a_long, height=hb.get("min_g", fine), distance=int(hb.get("min_gap_s", 3) * fs))
+    vo = ride.video_offset
+    imu_dec = -_lp(X[:, 0], 0.5, fs)
+    imu_dec -= np.median(imu_dec)                          # IMU forward deceleration (g), + = braking
+    win = int(1.5 * fs)
+    brakes = []                                            # (time, peak g, is it before a stop)
+    for k in pk:
+        if not gok[k] or X[k, 6] < hb.get("min_speed_kmh", 5):
+            continue
+        # GPS speed (1 Hz) can jump: the IMU must confirm the braking. Vibration rides: IMU unusable -> skip.
+        if ride.vibration or imu_dec[max(0, k - win): k + win].max() < hb.get("imu_confirm_g", 0.10):
+            continue
+        brakes.append((t[k], -a_long[k], bool(pre_stop[k])))
+        if not pre_stop[k]:
+            e = dict(label="hard_brake", start_s=float(t[k] - 1), end_s=float(t[k] + 1),
+                     video_time_s=float(t[k] - 1 - vo) if vo is not None else None)
+            add(e, "brake_peak_g", -a_long[k], at=t[k])
+    # --- near misses: hard braking while a person / vehicle in the path was close in time ---
+    if gaps is not None and len(gaps) and ttc:
+        look = hb.get("near_miss_lookback_s", 3.0)
+        for tk, g, before_stop in brakes:
+            m = (gt >= tk - look) & (gt <= tk + 0.5)
+            if not m.any():
+                continue
+            best = min(((float(np.nanmin(np.where(np.isfinite(ttc[kd][m]), ttc[kd][m], np.inf))), kd) for kd in ttc),
+                       default=(np.inf, None))
+            if best[0] < q["proximity"]["limits"]["near_miss_ttc_s"][0]:     # closer than 'fine' (4 s)
+                lab = "stop" if before_stop else "hard_brake"
+                e = dict(label=lab, start_s=float(tk - 1), end_s=float(tk + 1),
+                         video_time_s=float(tk - 1 - vo) if vo is not None else None)
+                add(e, "near_miss_ttc_s", best[0], at=tk)
+
     # --- Road surface texture context from camera depth (info-only, not scored against rider) ---
     if gaps is not None and len(gaps) and "road_texture" in gaps.columns:
         rt_vals = gaps["road_texture"].dropna().to_numpy(float)
@@ -200,6 +246,9 @@ def event_metrics(ride, events, cfg, gaps: pd.DataFrame | None = None):
                              value=median_rt, at_s=float(ride.t[0])))
 
     df = pd.DataFrame(rows, columns=["event", "start_s", "end_s", "video_time_s", "category", "metric", "value", "at_s"])
+    # a camera moment inside two overlapping events (e.g. a speed breaker within a straight) counts once
+    prox = df.metric.isin(PROXIMITY)
+    df = pd.concat([df[~prox], df[prox].drop_duplicates(subset=["metric", "at_s"])]).sort_index()
     if ride.vibration and len(df):
         df = df[~df.metric.isin(VIBRATION_UNUSABLE)]
     return df.reset_index(drop=True)
@@ -224,22 +273,41 @@ def baseline_for(base, cfg, run, m):
     return base["metrics"].get(m, []), "all"
 
 
-def score_relative(b, m, v):
-    """10 x share of baseline events that were worse; kept within 1-10."""
+SCORE_CURVE = {"fine_score": 8.5, "relative_max": 9.5}   # overwritten from config quality.score_curve
+
+
+def score_relative(b, m, v, curve=None):
+    """1 + (relative_max - 1) x share of our recorded events that were worse.
+    Better than every recorded event -> relative_max (9.5), not 10: 'best of our rides' is not perfect riding."""
+    c = curve or SCORE_CURVE
     b = np.asarray(b)
     if len(b) < 5:
         return np.nan
     worse = (b > v).mean() if METRICS[m][1] else (b < v).mean()
-    return float(np.clip(10 * worse, 1, 10))
+    return float(1 + (c["relative_max"] - 1) * worse)
 
 
-def score_absolute(v, fine, harsh):
-    """10 at/better than `fine`, 1 at/worse than `harsh`, straight line in between (works both directions)."""
-    if (v - fine) * (harsh - fine) <= 0:
-        return 10.0
+def score_absolute(v, fine, harsh, curve=None):
+    """Fixed limits -> 1-10. 10 is IDEAL riding, not just 'within the comfortable limit':
+         lower-is-better (fine < harsh, e.g. braking g):   0 -> 10,  fine -> fine_score (8.5),  harsh -> 1
+         higher-is-better (fine > harsh, e.g. gap in m):  2 x fine -> 10,  fine -> 8.5,        harsh -> 1
+       straight lines in between, 1 beyond harsh."""
+    c = curve or SCORE_CURVE
+    fs = c["fine_score"]
+    if harsh > fine:                                       # lower is better
+        if v <= 0:
+            return 10.0
+        if v <= fine:
+            return float(10 - (10 - fs) * v / fine)
+    else:                                                  # higher is better
+        ideal = 2 * fine
+        if v >= ideal:
+            return 10.0
+        if v >= fine:
+            return float(fs + (10 - fs) * (v - fine) / (ideal - fine))
     if (v - harsh) * (harsh - fine) >= 0:
         return 1.0
-    return float(10 - 9 * (v - fine) / (harsh - fine))
+    return float(fs - (fs - 1) * (v - fine) / (harsh - fine))
 
 
 def metric_mode(cfg, scoring, m):
@@ -279,6 +347,7 @@ def score_ride(cfg, base, run, em, scoring="safety"):
     """em: event_metrics() output. Returns dict with the scored rows, categories, penalties and overall score."""
     q = cfg["quality"]
     agg = q.get("aggregation", {})
+    SCORE_CURVE.update(q.get("score_curve", {}))
     em = em.copy()
     sc, sev = [], []
     for m, v in zip(em.metric, em.value):
@@ -429,6 +498,20 @@ def write_report(cfg, od, run, ride, ev, res, has_video=False, t0_utc=None, note
         vt = f"{e.video_time_s:.1f} s" if "video_time_s" in ev and pd.notna(getattr(e, "video_time_s", np.nan)) else "-"
         L.append(f"| {k} | {NAMES.get(e.label, e.label)} | {_mmss(e.start_s)} | {_clock(t0_utc, e.start_s, tz)} | "
                  f"{e.end_s - e.start_s:.1f} s | {vt} | {meas} |")
+
+    # hard braking that did not end in a stop, and near misses
+    hbr = em[(em.event == "hard_brake") | (em.metric == "near_miss_ttc_s")].sort_values("at_s")
+    L += ["", "### Hard braking without a stop, and near misses", ""]
+    if len(hbr):
+        L += ["| time in ride | clock time | video time | what | measurement (score, severity) |", "|---|---|---|---|---|"]
+        for r in hbr.itertuples():
+            vt = f"{r.video_time_s + (r.at_s - r.start_s):.1f} s" if pd.notna(r.video_time_s) else "-"
+            what = "NEAR MISS" if r.metric == "near_miss_ttc_s" else "hard braking"
+            sv = f", **{r.severity}**" if r.severity != "ok" else ""
+            L.append(f"| {_mmss(r.at_s)} | {_clock(t0_utc, r.at_s, tz)} | {vt} | {what} | "
+                     f"{METRICS[r.metric][3]}: {r.value:.2f} {METRICS[r.metric][2]} ({r.score:.1f}{sv}) |")
+    else:
+        L.append("None.")
 
     # categories
     L += ["", "## Scores per category", "",

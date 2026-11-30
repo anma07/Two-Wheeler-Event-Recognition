@@ -113,15 +113,15 @@ The system detects 6 core riding maneuvers:
 
 ## 5. Riding Quality Scoring (1–10 Scale)
 
-Beyond simply detecting maneuvers, the system evaluates how safely and smoothly each event was executed by benchmarking against physical comfort thresholds and a baseline of 22 real-world rides:
+Beyond simply detecting maneuvers, the system evaluates how safely and smoothly each event was executed by benchmarking against physical comfort thresholds and a baseline of 28 real-world rides. Braking, starting and turn g-force use fixed limits. Smoothness, steering jerk and speed-breaker measurements have no agreed physical limit, so they are scored relative to all events of our recorded rides on the same scooter (worse than 95% of them = harsh):
 
 | Metric | Measurement | Thresholds (Good vs. Harsh) | Impact on Score |
 |---|---|---|---|
-| **Smoothness** | Mean longitudinal jerk on straights | < 0.25 g/s (Smooth) vs. > 0.50 g/s (Rough) | Comfort Rating |
+| **Smoothness** | Jerk while riding straight (above 10 km/h) | Relative to our recorded rides (worse than 95% = Rough) | Comfort Rating |
 | **Braking Control** | Peak deceleration prior to stopping | Safe: ≤ 0.15 g \| Harsh: ≥ 0.30 g | Safety Penalty |
 | **Starting Control** | Acceleration transient from a stop | Smooth: ≤ 0.15 g \| Abrupt: ≥ 0.30 g | Control Rating |
-| **Turn Stability** | Peak lateral g-force & steering jerk | Safe: ≤ 0.20 g \| Aggressive: ≥ 0.35 g | Stability Rating |
-| **Speed Breakers** | Crossing speed & vertical jolt | Smooth: < 15 km/h \| Severe jolt: > 0.50 g | Road Handling |
+| **Turn Stability** | Peak lateral g-force & steering jerk | Lateral g: Safe ≤ 0.20 g \| Aggressive ≥ 0.35 g (steering jerk: relative) | Stability Rating |
+| **Speed Breakers** | Crossing speed & vertical jolt | Relative to our recorded rides; crossing at > 25 km/h is critical | Road Handling |
 
 **Scoring Output:** The post-ride analyzer compiles these metrics into an automated Markdown scorecard (`report.md`) with individual sub-scores, harsh event counts, and specific actionable rider tips.
 

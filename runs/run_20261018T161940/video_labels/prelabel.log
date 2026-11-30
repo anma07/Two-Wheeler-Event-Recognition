@@ -1,0 +1,66 @@
+=================================================================
+🚗 ROAD VIDEO EVENT DETECTION & MULTI-OBJECT PIPELINE
+=================================================================
+Video Source: /home/tanisha-p/esw-m26-46_technomagic/runs/run_20261018T161940/camera.h264
+Format:       1920x1080 @ 25.0 FPS
+Timing:       true frame times from /home/tanisha-p/esw-m26-46_technomagic/runs/run_20261018T161940/camera.pts (12791 frames)
+Depth mode:   optical-flow divergence proxy (offline)
+Detectors:    tuned thresholds from video_detector_params.json (yaw scale 1.00)
+Sampling:     Motion @ 12.5 FPS
+
+[Stage 1/3] Extracting optical flow & camera dynamics...
+✓ Analyzed 6395 temporal steps (433.1s of video) in 600.7s.
+
+[Stage 2/3] Detecting driving events across temporal timeline...
+✓ Events detected: 30
+  • STRAIGHT   [   0.0s ->    3.3s] (conf: 0.89) - Verified forward progression (1.0px road flow) with stable heading (avg yaw 2.2°/s) maintained for 3.3s.
+  • SPEED_BUMP [   3.3s ->    4.7s] (conf: 0.86) - Confirmed biphasic pitch shock (pos +4.8°/s -> neg -6.2°/s, P2P 11.0°/s, jerk/accel 92.0°/s², dy 2.5px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [   4.7s ->   15.8s] (conf: 0.87) - Verified forward progression (0.7px road flow) with stable heading (avg yaw 2.1°/s) maintained for 11.1s.
+  • STOP       [  15.8s ->   17.7s] (conf: 0.74) - Stationary visual scene sustained across all axes for 2.0s (avg bg flow: 0.24px).
+  • STRAIGHT   [  17.7s ->  106.3s] (conf: 0.91) - Verified forward progression (1.3px road flow) with stable heading (avg yaw 2.4°/s) maintained for 88.6s.
+  • SPEED_BUMP [ 106.3s ->  108.5s] (conf: 0.93) - Confirmed biphasic pitch shock (pos +4.6°/s -> neg -21.2°/s, P2P 25.8°/s, jerk/accel 208.0°/s², dy 8.5px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 108.5s ->  134.2s] (conf: 0.95) - Verified forward progression (2.2px road flow) with stable heading (avg yaw 3.8°/s) maintained for 25.7s.
+  • SPEED_BUMP [ 134.2s ->  135.9s] (conf: 0.98) - Confirmed biphasic pitch shock (pos +10.1°/s -> neg -26.1°/s, P2P 36.2°/s, jerk/accel 396.1°/s², dy 10.4px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 135.9s ->  154.6s] (conf: 0.96) - Verified forward progression (3.9px road flow) with stable heading (avg yaw 4.2°/s) maintained for 18.6s.
+  • SPEED_BUMP [ 154.6s ->  155.4s] (conf: 0.87) - Confirmed biphasic pitch shock (pos +1.9°/s -> neg -8.0°/s, P2P 9.9°/s, jerk/accel 117.2°/s², dy 3.2px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 155.4s ->  160.3s] (conf: 0.96) - Verified forward progression (3.1px road flow) with stable heading (avg yaw 5.9°/s) maintained for 4.9s.
+  • SPEED_BUMP [ 160.3s ->  161.9s] (conf: 0.97) - Confirmed biphasic pitch shock (pos +8.5°/s -> neg -21.4°/s, P2P 29.8°/s, jerk/accel 267.7°/s², dy 8.5px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 161.9s ->  209.9s] (conf: 0.96) - Verified forward progression (2.8px road flow) with stable heading (avg yaw 3.5°/s) maintained for 48.0s.
+  • SPEED_BUMP [ 209.9s ->  211.5s] (conf: 0.95) - Confirmed biphasic pitch shock (pos +1.9°/s -> neg -29.6°/s, P2P 31.4°/s, jerk/accel 237.2°/s², dy 11.8px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 211.5s ->  243.5s] (conf: 0.95) - Verified forward progression (2.3px road flow) with stable heading (avg yaw 4.3°/s) maintained for 32.0s.
+  • SPEED_BUMP [ 243.5s ->  245.8s] (conf: 0.96) - Confirmed biphasic pitch shock (pos +7.2°/s -> neg -22.0°/s, P2P 29.3°/s, jerk/accel 250.1°/s², dy 8.8px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 245.8s ->  272.2s] (conf: 0.96) - Verified forward progression (2.4px road flow) with stable heading (avg yaw 4.3°/s) maintained for 26.4s.
+  • SPEED_BUMP [ 272.2s ->  274.7s] (conf: 0.98) - Confirmed biphasic pitch shock (pos +18.2°/s -> neg -37.8°/s, P2P 56.0°/s, jerk/accel 394.5°/s², dy 15.1px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 274.7s ->  277.4s] (conf: 0.96) - Verified forward progression (6.5px road flow) with stable heading (avg yaw 15.6°/s) maintained for 2.7s.
+  • SPEED_BUMP [ 277.4s ->  278.2s] (conf: 0.91) - Confirmed biphasic pitch shock (pos +2.6°/s -> neg -10.5°/s, P2P 13.1°/s, jerk/accel 168.3°/s², dy 4.6px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 278.2s ->  310.9s] (conf: 0.96) - Verified forward progression (3.0px road flow) with stable heading (avg yaw 6.3°/s) maintained for 32.6s.
+  • SPEED_BUMP [ 310.9s ->  311.7s] (conf: 0.86) - Confirmed biphasic pitch shock (pos +2.1°/s -> neg -6.7°/s, P2P 8.8°/s, jerk/accel 90.9°/s², dy 2.7px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 311.7s ->  337.2s] (conf: 0.96) - Verified forward progression (3.0px road flow) with stable heading (avg yaw 4.6°/s) maintained for 25.4s.
+  • SPEED_BUMP [ 337.2s ->  339.7s] (conf: 0.98) - Confirmed biphasic pitch shock (pos +11.0°/s -> neg -37.0°/s, P2P 48.1°/s, jerk/accel 284.8°/s², dy 14.8px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 339.7s ->  364.8s] (conf: 0.96) - Verified forward progression (2.6px road flow) with stable heading (avg yaw 3.1°/s) maintained for 25.2s.
+  • SPEED_BUMP [ 364.8s ->  366.5s] (conf: 0.90) - Confirmed biphasic pitch shock (pos +11.6°/s -> neg -31.6°/s, P2P 43.3°/s, jerk/accel 159.5°/s², dy 12.6px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 366.5s ->  387.3s] (conf: 0.96) - Verified forward progression (2.5px road flow) with stable heading (avg yaw 2.8°/s) maintained for 20.8s.
+  • SPEED_BUMP [ 387.3s ->  389.8s] (conf: 0.98) - Confirmed biphasic pitch shock (pos +14.5°/s -> neg -26.3°/s, P2P 40.8°/s, jerk/accel 400.8°/s², dy 10.5px) consistent with scooter axle crossing a speed bump.
+  • STRAIGHT   [ 389.8s ->  411.2s] (conf: 0.93) - Verified forward progression (1.8px road flow) with stable heading (avg yaw 3.9°/s) maintained for 21.5s.
+  • STOP       [ 411.2s ->  433.1s] (conf: 0.95) - Stationary visual scene sustained across all axes for 21.9s (avg bg flow: 0.04px).
+
+[Stage 2b] Computing riding quality scores...
+✓ Riding quality: 431 windows | avg=82.3 | best=98.8 @ 430.6s | worst=57.0 @ 275.6s
+
+[Stage 3/3] Running YOLO object detection and tracking...
+✓ Tracked 404 object instances across time in 73.8s.
+
+=================================================================
+📊 EXECUTION SUMMARY & ARTIFACTS GENERATED
+=================================================================
+Saved: /tmp/tmp_jmstqn6/events.json
+Saved: /tmp/tmp_jmstqn6/events.csv
+Saved: /tmp/tmp_jmstqn6/objects.csv
+Saved: /tmp/tmp_jmstqn6/ride_quality.csv
+
+🏍️  Overall Riding Quality: 82.3/100  (GOOD)
+
+Rendering annotated video...
+✓ Saved annotated video to /tmp/tmp_jmstqn6/annotated.mp4
+
+Pipeline finished successfully! ✨

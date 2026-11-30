@@ -30,7 +30,8 @@ def load_config(path: str | os.PathLike | None = None) -> dict:
         p[k] = str((REPO / p[k]).resolve()) if not os.path.isabs(p[k]) else p[k]
     # where the camera.h264 / camera.pts folders live: differs per laptop, so it can be set without
     # editing this file:  export ESW_RUNS_VIDEO=/path/to/runs
-    p["runs_video"] = os.path.expanduser(os.environ.get("ESW_RUNS_VIDEO", p["runs_video"]))
+    rv = os.path.expanduser(os.environ.get("ESW_RUNS_VIDEO", p["runs_video"]))
+    p["runs_video"] = str((REPO / rv).resolve()) if not os.path.isabs(rv) else rv
     dm = cfg["video"]["dino_model"]
     if (REPO / dm).exists():
         cfg["video"]["dino_model"] = str(REPO / dm)
@@ -45,8 +46,21 @@ def out_dir(cfg: dict, sub: str) -> Path:
     return d
 
 
+LABEL_FILES = ("imu_gps_labelled2.csv", "imu_gps_labelled.csv")   # hand-verified labels first, else the original ones
+
+
+def label_file(cfg: dict, run: str) -> Path | None:
+    for name in LABEL_FILES:
+        f = Path(cfg["paths"]["runs_csv"]) / run / name
+        if f.exists():
+            return f
+    return None
+
+
 def labelled_runs(cfg: dict) -> list[str]:
-    return sorted(Path(f).parent.name for f in glob.glob(f"{cfg['paths']['runs_csv']}/*/imu_gps_labelled.csv"))
+    skip = set(cfg.get("exclude_runs", []) or [])
+    return sorted({Path(f).parent.name for name in LABEL_FILES
+                   for f in glob.glob(f"{cfg['paths']['runs_csv']}/*/{name}")} - skip)
 
 
 def split_of(cfg: dict, run: str) -> str:
@@ -78,8 +92,8 @@ def read_pts(pts_path: Path) -> np.ndarray:
 # --------------------------------------------------------------------------- raw load
 def _raw_frame(cfg: dict, run: str) -> tuple[pd.DataFrame, bool]:
     """Return per-IMU-sample frame with elapsed_s, ax..gz, speed, label (if any)."""
-    lab = Path(cfg["paths"]["runs_csv"]) / run / "imu_gps_labelled.csv"
-    if lab.exists():
+    lab = label_file(cfg, run)
+    if lab is not None:
         df = pd.read_csv(lab, low_memory=False)
         return df, True
     for base in (Path(cfg["paths"]["runs_csv"]) / run, video_dir(cfg, run)):

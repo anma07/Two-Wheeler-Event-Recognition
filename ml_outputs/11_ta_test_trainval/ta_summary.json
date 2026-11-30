@@ -1,29 +1,29 @@
 {
   "sensor_model": {
     "name": "lgbm:sensor",
-    "accuracy": 0.7607302118171684,
-    "macro_f1": 0.2770558127604268,
-    "raw_accuracy": 0.7607302118171684,
+    "accuracy": 0.7658862876254181,
+    "macro_f1": 0.263208041926125,
+    "raw_accuracy": 0.7658862876254181,
     "recall": {
-      "straight": 0.9811738648947951,
-      "stop": 0.31189710610932475,
+      "straight": 0.9946474713916574,
+      "stop": 0.3247588424437299,
       "left_turn": 0.0,
       "right_turn": 0.0,
-      "speed_breaker": 0.05721393034825871
+      "speed_breaker": 0.007462686567164179
     },
     "precision": {
-      "straight": 0.7705464560081171,
-      "stop": 0.6598639455782312,
+      "straight": 0.7681014823261118,
+      "stop": 0.6558441558441559,
       "left_turn": 0.0,
       "right_turn": 0.0,
-      "speed_breaker": 0.35384615384615387
+      "speed_breaker": 1.0
     },
     "segments": {
       "stop": {
         "n_true": 10,
         "found": 6,
-        "n_pred": 19,
-        "correct_pred": 9
+        "n_pred": 22,
+        "correct_pred": 11
       },
       "left_turn": {
         "n_true": 39,
@@ -39,76 +39,76 @@
       },
       "speed_breaker": {
         "n_true": 145,
-        "found": 24,
-        "n_pred": 73,
-        "correct_pred": 25
+        "found": 3,
+        "n_pred": 3,
+        "correct_pred": 3
       }
     },
     "groups": {
       "gender=female": {
         "windows": 4741,
-        "accuracy": 0.6720101244463194,
-        "macro_f1": 0.2678375964493695
+        "accuracy": 0.6791816072558532,
+        "macro_f1": 0.25117511772925044
       },
       "gender=male": {
         "windows": 2435,
-        "accuracy": 0.9334702258726899,
-        "macro_f1": 0.19771287327012227
+        "accuracy": 0.9347022587268994,
+        "macro_f1": 0.21101613627235571
       },
       "time_of_day=day": {
         "windows": 4204,
-        "accuracy": 0.7214557564224549,
-        "macro_f1": 0.2660296762608627
+        "accuracy": 0.7350142721217888,
+        "macro_f1": 0.2563118207411937
       },
       "time_of_day=night": {
         "windows": 2972,
-        "accuracy": 0.8162853297442799,
-        "macro_f1": 0.29600557219964563
+        "accuracy": 0.8095558546433378,
+        "macro_f1": 0.2678939786804956
       },
       "session=2025-09-29_day_female": {
         "windows": 4204,
-        "accuracy": 0.7214557564224549,
-        "macro_f1": 0.2660296762608627
+        "accuracy": 0.7350142721217888,
+        "macro_f1": 0.2563118207411937
       },
       "session=2025-11-27_night_female": {
         "windows": 537,
-        "accuracy": 0.2849162011173184,
-        "macro_f1": 0.23500240197127592
+        "accuracy": 0.24208566108007448,
+        "macro_f1": 0.18866100875953093
       },
       "session=2025-11-27_night_male": {
         "windows": 2435,
-        "accuracy": 0.9334702258726899,
-        "macro_f1": 0.19771287327012227
+        "accuracy": 0.9347022587268994,
+        "macro_f1": 0.21101613627235571
       }
     },
     "windows": 7176,
     "clips": 75
   },
   "event_model": {
-    "name": "lgbm:sensor+video",
-    "accuracy": 0.7357859531772575,
-    "macro_f1": 0.28403518907871644,
-    "raw_accuracy": 0.7356465997770345,
+    "name": "lgbm:sensor+flow",
+    "accuracy": 0.7656075808249722,
+    "macro_f1": 0.2621973960954547,
+    "raw_accuracy": 0.7656075808249722,
     "recall": {
-      "straight": 0.9407530454042082,
-      "stop": 0.3279742765273312,
+      "straight": 0.9946474713916574,
+      "stop": 0.3247588424437299,
       "left_turn": 0.0,
       "right_turn": 0.0,
-      "speed_breaker": 0.10074626865671642
+      "speed_breaker": 0.004975124378109453
     },
     "precision": {
-      "straight": 0.7714545179355229,
-      "stop": 0.6666666666666666,
+      "straight": 0.767882587631804,
+      "stop": 0.6558441558441559,
       "left_turn": 0.0,
       "right_turn": 0.0,
-      "speed_breaker": 0.19471153846153846
+      "speed_breaker": 1.0
     },
     "segments": {
       "stop": {
         "n_true": 10,
         "found": 6,
-        "n_pred": 20,
-        "correct_pred": 10
+        "n_pred": 22,
+        "correct_pred": 11
       },
       "left_turn": {
         "n_true": 39,
@@ -124,46 +124,46 @@
       },
       "speed_breaker": {
         "n_true": 145,
-        "found": 42,
-        "n_pred": 194,
-        "correct_pred": 47
+        "found": 3,
+        "n_pred": 3,
+        "correct_pred": 3
       }
     },
     "groups": {
       "gender=female": {
         "windows": 4741,
-        "accuracy": 0.6340434507487872,
-        "macro_f1": 0.2721546204554349
+        "accuracy": 0.6789706812908669,
+        "macro_f1": 0.25059947701452
       },
       "gender=male": {
         "windows": 2435,
-        "accuracy": 0.9338809034907598,
-        "macro_f1": 0.20224712588155733
+        "accuracy": 0.9342915811088296,
+        "macro_f1": 0.20668042497898034
       },
       "time_of_day=day": {
         "windows": 4204,
-        "accuracy": 0.6776879162702188,
-        "macro_f1": 0.27289709326353495
+        "accuracy": 0.7350142721217888,
+        "macro_f1": 0.2563118207411937
       },
       "time_of_day=night": {
         "windows": 2972,
-        "accuracy": 0.8179676985195155,
-        "macro_f1": 0.29950497786066277
+        "accuracy": 0.8088829071332436,
+        "macro_f1": 0.2656295037538645
       },
       "session=2025-09-29_day_female": {
         "windows": 4204,
-        "accuracy": 0.6776879162702188,
-        "macro_f1": 0.27289709326353495
+        "accuracy": 0.7350142721217888,
+        "macro_f1": 0.2563118207411937
       },
       "session=2025-11-27_night_female": {
         "windows": 537,
-        "accuracy": 0.29236499068901306,
-        "macro_f1": 0.2366850846679785
+        "accuracy": 0.24022346368715083,
+        "macro_f1": 0.18706692615165887
       },
       "session=2025-11-27_night_male": {
         "windows": 2435,
-        "accuracy": 0.9338809034907598,
-        "macro_f1": 0.20224712588155733
+        "accuracy": 0.9342915811088296,
+        "macro_f1": 0.20668042497898034
       }
     },
     "windows": 7176,

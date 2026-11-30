@@ -1,0 +1,69 @@
+label,start_time,end_time,note
+straight,0.0,0.77,gap
+stop,0.77,5.0,rules
+straight,5.0,6.12,gap
+stop,6.12,7.35,rules
+straight,7.35,8.22,gap
+stop,8.22,9.42,rules
+straight,9.42,9.75,gap
+stop,9.75,10.88,rules
+straight,10.88,11.77,gap
+stop,11.77,15.15,rules
+straight,15.15,16.07,gap
+stop,16.07,20.96,rules
+straight,20.96,21.38,gap
+stop,21.38,22.84,rules
+straight,22.84,23.63,gap
+stop,23.63,24.84,rules
+straight,24.84,25.4,gap
+stop,25.4,26.9,rules
+straight,26.9,28.35,gap
+stop,28.35,30.92,rules
+straight,30.92,31.89,gap
+stop,31.89,34.78,rules
+straight,34.78,36.82,gap
+speed_breaker,36.82,38.22,rules
+straight,38.22,39.73,gap
+speed_breaker,39.73,41.62,rules
+straight,41.62,42.43,gap
+speed_breaker,42.43,50.82,rules
+straight,50.82,53.29,gap
+right_turn,53.29,60.06,gyro -71 deg
+speed_breaker,54.99,56.47,rules
+speed_breaker,57.45,60.98,rules
+straight,60.98,66.63,gap
+speed_breaker,66.63,68.75,rules
+straight,68.75,71.15,gap
+speed_breaker,71.15,97.04,rules
+straight,97.04,97.52,gap
+right_turn,97.52,103.06,gyro -48 deg
+speed_breaker,97.69,99.83,rules
+speed_breaker,100.26,103.27,rules
+straight,103.27,103.68,gap
+speed_breaker,103.68,105.14,rules
+straight,105.14,108.97,gap
+speed_breaker,108.97,110.7,rules
+straight,110.7,111.05,gap
+speed_breaker,111.05,120.61,rules
+straight,120.61,120.87,gap
+speed_breaker,120.87,128.28,rules
+straight,128.28,128.62,gap
+speed_breaker,128.62,130.0,rules
+straight,130.0,131.75,gap
+speed_breaker,131.75,133.12,rules
+straight,133.12,137.05,gap
+right_turn,137.05,146.1,gyro -64 deg
+speed_breaker,142.88,147.2,rules
+straight,147.2,148.82,gap
+speed_breaker,148.82,149.82,rules
+straight,149.82,151.71,gap
+speed_breaker,151.71,153.65,rules
+straight,153.65,166.25,gap
+u_turn,166.25,174.95,gyro -172 deg
+straight,174.95,192.58,gap
+left_turn,192.58,201.02,gyro +76 deg
+straight,201.02,228.04,gap
+left_turn,228.04,234.69,gyro +70 deg
+straight,234.69,270.08,gap
+left_turn,270.08,274.02,gyro +75 deg
+straight,274.02,402.65,gap

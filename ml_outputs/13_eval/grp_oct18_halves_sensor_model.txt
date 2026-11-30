@@ -1,0 +1,24 @@
+MODEL lgbm:sensor (sensor_model.pkl)  -  grp_oct18_halves
+rides: run_20261018T164655, run_20261018T165110, run_20261018T165607, run_20261018T170104, run_20261018T174914, run_20261018T175356   windows: 3300
+
+ACCURACY  (after smoothing + U-turn rule): 83.3%
+MACRO-F1  (fair average over the classes): 0.679
+raw window accuracy (no smoothing):        82.1%   macro-F1 0.634
+always-'straight' baseline accuracy:       63.5%
+
+class           precision  recall     F1  windows   events found
+straight             0.87    0.96   0.91     2097   -
+stop                 0.92    0.99   0.95      346   7/7 found, 1 false alarms
+left_turn            0.67    0.68   0.67      171   11/20 found, 5 false alarms
+right_turn           0.45    0.60   0.51      134   10/18 found, 8 false alarms
+u_turn               0.79    0.50   0.61      181   6/12 found, 0 false alarms
+speed_breaker        0.79    0.28   0.41      371   31/63 found, 12 false alarms
+
+confusion matrix (rows = true, cols = predicted):
+               straight  stop  left_turn  right_turn  u_turn  speed_breaker
+straight           2018    17         17          16      14             15
+stop                  4   341          0           0       1              0
+left_turn            51     0        116           0       0              4
+right_turn           49     0          0          80       0              5
+u_turn                5     9         18          55      91              3
+speed_breaker       205     5         22          27       9            103

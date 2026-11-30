@@ -1,0 +1,29 @@
+label,start_time,end_time,duration,confidence,visual_evidence
+STRAIGHT,0.0,8.63,8.63,0.88,Verified forward progression (0.8px road flow) with stable heading (avg yaw 1.7°/s) maintained for 8.6s.
+STOP,8.63,24.16,15.53,0.81,Stationary visual scene sustained across all axes for 15.5s (avg bg flow: 0.18px).
+STRAIGHT,24.16,44.22,20.06,0.93,Verified forward progression (1.7px road flow) with stable heading (avg yaw 3.7°/s) maintained for 20.1s.
+STOP,44.22,47.12,2.9,0.97,Stationary visual scene sustained across all axes for 2.9s (avg bg flow: 0.03px).
+STRAIGHT,47.12,48.98,1.86,0.9,Verified forward progression (1.3px road flow) with stable heading (avg yaw 2.8°/s) maintained for 1.9s.
+SPEED_BUMP,48.98,50.62,1.64,0.96,"Confirmed biphasic pitch shock (pos +10.5°/s -> neg -19.0°/s, P2P 29.5°/s, jerk/accel 251.8°/s², dy 7.6px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,50.62,98.53,47.91,0.95,Verified forward progression (2.1px road flow) with stable heading (avg yaw 3.0°/s) maintained for 47.9s.
+U_TURN,98.53,108.16,9.63,0.96,Sustained visual scene rotation of -92.7° (right-handed) over 9.6s with peak yaw rate 27.0°/s indicating complete heading reversal.
+STRAIGHT,108.16,114.36,6.2,0.95,Verified forward progression (2.2px road flow) with stable heading (avg yaw 4.2°/s) maintained for 6.2s.
+STOP,114.36,115.96,1.6,0.98,Stationary visual scene sustained across all axes for 1.6s (avg bg flow: 0.02px).
+STRAIGHT,115.96,134.65,18.69,0.96,Verified forward progression (2.3px road flow) with stable heading (avg yaw 4.7°/s) maintained for 18.7s.
+SPEED_BUMP,134.65,137.15,2.5,0.89,"Confirmed biphasic pitch shock (pos +7.9°/s -> neg -23.5°/s, P2P 31.4°/s, jerk/accel 143.7°/s², dy 9.4px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,137.15,142.98,5.83,0.93,Verified forward progression (1.8px road flow) with stable heading (avg yaw 3.2°/s) maintained for 5.8s.
+STOP,142.98,144.52,1.54,0.95,Stationary visual scene sustained across all axes for 1.5s (avg bg flow: 0.05px).
+STRAIGHT,144.52,146.68,2.16,0.93,Verified forward progression (1.9px road flow) with stable heading (avg yaw 3.4°/s) maintained for 2.2s.
+STOP,146.68,148.72,2.04,0.95,Stationary visual scene sustained across all axes for 2.0s (avg bg flow: 0.05px).
+STRAIGHT,148.72,156.05,7.33,0.91,Verified forward progression (1.4px road flow) with stable heading (avg yaw 1.4°/s) maintained for 7.3s.
+U_TURN,156.05,178.17,22.12,0.98,Sustained visual scene rotation of +102.2° (left-handed) over 22.1s with peak yaw rate 20.7°/s indicating complete heading reversal.
+STRAIGHT,178.17,199.0,20.83,0.94,Verified forward progression (2.1px road flow) with stable heading (avg yaw 3.4°/s) maintained for 20.8s.
+SPEED_BUMP,199.0,201.5,2.5,0.93,"Confirmed biphasic pitch shock (pos +4.5°/s -> neg -28.0°/s, P2P 32.5°/s, jerk/accel 206.2°/s², dy 11.2px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,201.5,225.09,23.59,0.93,Verified forward progression (1.9px road flow) with stable heading (avg yaw 3.5°/s) maintained for 23.6s.
+SPEED_BUMP,225.09,227.59,2.5,0.95,"Confirmed biphasic pitch shock (pos +2.7°/s -> neg -20.4°/s, P2P 23.0°/s, jerk/accel 234.5°/s², dy 8.1px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,227.59,250.38,22.79,0.96,Verified forward progression (3.4px road flow) with stable heading (avg yaw 3.2°/s) maintained for 22.8s.
+SPEED_BUMP,250.38,251.98,1.6,0.9,"Confirmed biphasic pitch shock (pos +4.7°/s -> neg -18.4°/s, P2P 23.1°/s, jerk/accel 161.7°/s², dy 7.3px) consistent with scooter axle crossing a speed bump."
+STRAIGHT,251.98,310.53,58.55,0.95,Verified forward progression (2.2px road flow) with stable heading (avg yaw 4.0°/s) maintained for 58.5s.
+STOP,310.53,314.19,3.66,0.88,Stationary visual scene sustained across all axes for 3.7s (avg bg flow: 0.11px).
+STRAIGHT,314.19,320.22,6.03,0.87,Verified forward progression (0.7px road flow) with stable heading (avg yaw 1.6°/s) maintained for 6.0s.
+STOP,320.22,342.55,22.33,0.96,Stationary visual scene sustained across all axes for 22.3s (avg bg flow: 0.04px).

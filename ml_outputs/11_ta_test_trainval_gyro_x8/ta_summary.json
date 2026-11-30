@@ -1,169 +1,169 @@
 {
   "sensor_model": {
     "name": "lgbm:sensor",
-    "accuracy": 0.7734113712374582,
-    "macro_f1": 0.5858768204699019,
-    "raw_accuracy": 0.7739687848383501,
+    "accuracy": 0.7586399108138239,
+    "macro_f1": 0.5589768866892217,
+    "raw_accuracy": 0.7597547380156076,
     "recall": {
-      "straight": 0.8896271686969361,
-      "stop": 0.3215434083601286,
-      "left_turn": 0.6035502958579881,
-      "right_turn": 0.7442622950819672,
-      "speed_breaker": 0.24751243781094528
+      "straight": 0.8660022148394242,
+      "stop": 0.3247588424437299,
+      "left_turn": 0.5710059171597633,
+      "right_turn": 0.6295081967213115,
+      "speed_breaker": 0.3308457711442786
     },
     "precision": {
-      "straight": 0.8509887005649718,
-      "stop": 0.6369426751592356,
-      "left_turn": 0.7010309278350515,
-      "right_turn": 0.709375,
-      "speed_breaker": 0.2674731182795699
+      "straight": 0.8621830209481808,
+      "stop": 0.6474358974358975,
+      "left_turn": 0.6146496815286624,
+      "right_turn": 0.5714285714285714,
+      "speed_breaker": 0.28663793103448276
     },
     "segments": {
       "stop": {
         "n_true": 10,
         "found": 6,
-        "n_pred": 21,
-        "correct_pred": 10
+        "n_pred": 22,
+        "correct_pred": 11
       },
       "left_turn": {
         "n_true": 39,
-        "found": 29,
-        "n_pred": 35,
-        "correct_pred": 29
+        "found": 30,
+        "n_pred": 42,
+        "correct_pred": 34
       },
       "right_turn": {
         "n_true": 30,
-        "found": 27,
-        "n_pred": 37,
-        "correct_pred": 32
+        "found": 26,
+        "n_pred": 47,
+        "correct_pred": 35
       },
       "speed_breaker": {
         "n_true": 145,
-        "found": 77,
-        "n_pred": 242,
-        "correct_pred": 83
+        "found": 98,
+        "n_pred": 265,
+        "correct_pred": 107
       }
     },
     "groups": {
       "gender=female": {
         "windows": 4741,
-        "accuracy": 0.678337903395908,
-        "macro_f1": 0.5645664932129811
+        "accuracy": 0.6566125290023201,
+        "macro_f1": 0.5339592279457507
       },
       "gender=male": {
         "windows": 2435,
-        "accuracy": 0.9585215605749486,
-        "macro_f1": 0.5432754963065815
+        "accuracy": 0.9572895277207393,
+        "macro_f1": 0.5186774747063085
       },
       "time_of_day=day": {
         "windows": 4204,
-        "accuracy": 0.6995718363463368,
-        "macro_f1": 0.5454640345128693
+        "accuracy": 0.6700761179828735,
+        "macro_f1": 0.4991605938304137
       },
       "time_of_day=night": {
         "windows": 2972,
-        "accuracy": 0.8778600269179004,
-        "macro_f1": 0.6356059043130485
+        "accuracy": 0.8839165545087483,
+        "macro_f1": 0.6522433599425683
       },
       "session=2025-09-29_day_female": {
         "windows": 4204,
-        "accuracy": 0.6995718363463368,
-        "macro_f1": 0.5454640345128693
+        "accuracy": 0.6700761179828735,
+        "macro_f1": 0.4991605938304137
       },
       "session=2025-11-27_night_female": {
         "windows": 537,
-        "accuracy": 0.5121042830540037,
-        "macro_f1": 0.5799741444347102
+        "accuracy": 0.5512104283054003,
+        "macro_f1": 0.6040611782652441
       },
       "session=2025-11-27_night_male": {
         "windows": 2435,
-        "accuracy": 0.9585215605749486,
-        "macro_f1": 0.5432754963065815
+        "accuracy": 0.9572895277207393,
+        "macro_f1": 0.5186774747063085
       }
     },
     "windows": 7176,
     "clips": 75
   },
   "event_model": {
-    "name": "lgbm:sensor+video",
-    "accuracy": 0.7665830546265329,
-    "macro_f1": 0.5768562036846788,
-    "raw_accuracy": 0.7674191750278707,
+    "name": "lgbm:sensor+flow",
+    "accuracy": 0.7212931995540691,
+    "macro_f1": 0.5463341253951453,
+    "raw_accuracy": 0.7225473801560758,
     "recall": {
-      "straight": 0.8850129198966409,
-      "stop": 0.33440514469453375,
-      "left_turn": 0.6153846153846154,
-      "right_turn": 0.7278688524590164,
-      "speed_breaker": 0.21393034825870647
+      "straight": 0.8194905869324474,
+      "stop": 0.3247588424437299,
+      "left_turn": 0.6893491124260355,
+      "right_turn": 0.5573770491803278,
+      "speed_breaker": 0.2885572139303483
     },
     "precision": {
-      "straight": 0.84852238541851,
-      "stop": 0.6540880503144654,
-      "left_turn": 0.6775244299674267,
-      "right_turn": 0.6873065015479877,
-      "speed_breaker": 0.23369565217391305
+      "straight": 0.8581368380363356,
+      "stop": 0.6474358974358975,
+      "left_turn": 0.5825,
+      "right_turn": 0.6390977443609023,
+      "speed_breaker": 0.19661016949152543
     },
     "segments": {
       "stop": {
         "n_true": 10,
         "found": 6,
-        "n_pred": 21,
-        "correct_pred": 10
+        "n_pred": 22,
+        "correct_pred": 11
       },
       "left_turn": {
         "n_true": 39,
-        "found": 30,
-        "n_pred": 36,
-        "correct_pred": 31
+        "found": 31,
+        "n_pred": 44,
+        "correct_pred": 37
       },
       "right_turn": {
         "n_true": 30,
-        "found": 23,
-        "n_pred": 35,
-        "correct_pred": 27
+        "found": 26,
+        "n_pred": 40,
+        "correct_pred": 32
       },
       "speed_breaker": {
         "n_true": 145,
-        "found": 71,
-        "n_pred": 239,
-        "correct_pred": 82
+        "found": 82,
+        "n_pred": 278,
+        "correct_pred": 90
       }
     },
     "groups": {
       "gender=female": {
         "windows": 4741,
-        "accuracy": 0.6684243830415524,
-        "macro_f1": 0.5552324677583528
+        "accuracy": 0.6002952963509808,
+        "macro_f1": 0.5159733529315172
       },
       "gender=male": {
         "windows": 2435,
-        "accuracy": 0.9577002053388091,
-        "macro_f1": 0.5341943555460139
+        "accuracy": 0.9568788501026694,
+        "macro_f1": 0.5731325339621633
       },
       "time_of_day=day": {
         "windows": 4204,
-        "accuracy": 0.6900570884871551,
-        "macro_f1": 0.5377692957699448
+        "accuracy": 0.6096574690770694,
+        "macro_f1": 0.48328988197857514
       },
       "time_of_day=night": {
         "windows": 2972,
-        "accuracy": 0.8748317631224765,
-        "macro_f1": 0.6241935385259099
+        "accuracy": 0.8792059219380888,
+        "macro_f1": 0.6452647092952184
       },
       "session=2025-09-29_day_female": {
         "windows": 4204,
-        "accuracy": 0.6900570884871551,
-        "macro_f1": 0.5377692957699448
+        "accuracy": 0.6096574690770694,
+        "macro_f1": 0.48328988197857514
       },
       "session=2025-11-27_night_female": {
         "windows": 537,
-        "accuracy": 0.49906890130353815,
-        "macro_f1": 0.5664559779359126
+        "accuracy": 0.527001862197393,
+        "macro_f1": 0.5861034884120453
       },
       "session=2025-11-27_night_male": {
         "windows": 2435,
-        "accuracy": 0.9577002053388091,
-        "macro_f1": 0.5341943555460139
+        "accuracy": 0.9568788501026694,
+        "macro_f1": 0.5731325339621633
       }
     },
     "windows": 7176,

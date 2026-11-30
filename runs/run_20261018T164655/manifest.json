@@ -104,5 +104,20 @@
     "status": "NOW: UNDER-VOLTAGE, THROTTLED | since boot: under-voltage, throttling",
     "run_summary": "during run: UNDER-VOLTAGE, THROTTLED"
   },
-  "note": "IMU samples are periodic on monotonic clock; GPS is logged with arrival times and snapshotted per IMU row."
+  "note": "IMU samples are periodic on monotonic clock; GPS is logged with arrival times and snapshotted per IMU row.",
+  "split_from": {
+    "run": "run_20261018T164655",
+    "cut_frame": 7440,
+    "cut_video_time_s": 254.739,
+    "cut_ride_time_s": 256.242,
+    "cut_utc": "2026-10-18T11:21:15.699363+00:00",
+    "part_b_time_shift_s": 254.724544,
+    "h264_byte_offset": 310013483,
+    "ride_duration_s": 503.3,
+    "part_a": "run_20261018T164655",
+    "part_b": "run_20261018T165110",
+    "cut_by": "labels_verified.csv",
+    "part": "a",
+    "note": "Made by Code/ML/split_ride.py. Part b clocks shifted: elapsed -= part_b_time_shift_s, video time -= cut_video_time_s, frame index -= cut_frame. Absolute clocks unchanged."
+  }
 }

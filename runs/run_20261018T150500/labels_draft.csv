@@ -1,0 +1,20 @@
+label,start_time,end_time,detector_confidence,note
+stop,0.0,22.1,0.96,video
+straight,22.1,28.49,,gap
+right_turn,28.49,37.49,,gps -101 deg
+straight,37.49,51.86,,gap
+speed_breaker,51.86,54.36,0.92,video
+straight,54.36,83.45,,gap
+speed_breaker,83.45,85.95,0.98,video
+straight,85.95,87.49,,gap
+u_turn,87.49,94.49,,gps -142 deg
+speed_breaker,94.11,96.61,0.95,video
+right_turn,94.49,95.49,,gps -59 deg
+straight,96.61,127.5,,gap
+speed_breaker,127.5,130.0,0.98,video
+straight,130.0,153.12,,gap
+speed_breaker,153.12,155.49,0.98,video
+straight,155.49,163.55,,gap
+speed_breaker,163.55,164.62,0.82,video
+straight,164.62,170.72,,gap
+stop,170.72,201.34,0.95,video

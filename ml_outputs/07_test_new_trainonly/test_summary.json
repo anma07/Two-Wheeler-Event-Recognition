@@ -1,0 +1,110 @@
+{
+  "event_model": {
+    "name": "lgbm:sensor+flow",
+    "accuracy": 0.7968910397418977,
+    "macro_f1": 0.5978889717788477,
+    "raw_accuracy": 0.795277899985335,
+    "recall": {
+      "straight": 0.9315750186613585,
+      "stop": 0.8488464598249801,
+      "left_turn": 0.6891385767790262,
+      "right_turn": 0.7358490566037735,
+      "u_turn": 0.17675544794188863,
+      "speed_breaker": 0.28595317725752506
+    },
+    "precision": {
+      "straight": 0.8428635749662314,
+      "stop": 0.884009942004971,
+      "left_turn": 0.6174496644295302,
+      "right_turn": 0.3771760154738878,
+      "u_turn": 0.7849462365591398,
+      "speed_breaker": 0.6526717557251909
+    },
+    "events": {
+      "stop": {
+        "n_true": 19,
+        "n_pred": 37,
+        "found": 18,
+        "correct_pred": 34
+      },
+      "left_turn": {
+        "n_true": 29,
+        "n_pred": 30,
+        "found": 20,
+        "correct_pred": 22
+      },
+      "right_turn": {
+        "n_true": 30,
+        "n_pred": 47,
+        "found": 21,
+        "correct_pred": 24
+      },
+      "u_turn": {
+        "n_true": 24,
+        "n_pred": 5,
+        "found": 6,
+        "correct_pred": 5
+      },
+      "speed_breaker": {
+        "n_true": 106,
+        "n_pred": 94,
+        "found": 58,
+        "correct_pred": 58
+      }
+    }
+  },
+  "sensor_model": {
+    "name": "lgbm:sensor",
+    "accuracy": 0.8007039155301364,
+    "macro_f1": 0.6217554992591213,
+    "raw_accuracy": 0.7993840739111306,
+    "recall": {
+      "straight": 0.9330679273451107,
+      "stop": 0.8496420047732697,
+      "left_turn": 0.7191011235955056,
+      "right_turn": 0.6339622641509434,
+      "u_turn": 0.31234866828087166,
+      "speed_breaker": 0.25585284280936454
+    },
+    "precision": {
+      "straight": 0.8348174532502226,
+      "stop": 0.8848384424192212,
+      "left_turn": 0.6056782334384858,
+      "right_turn": 0.44562334217506633,
+      "u_turn": 0.7678571428571429,
+      "speed_breaker": 0.5930232558139535
+    },
+    "events": {
+      "stop": {
+        "n_true": 19,
+        "n_pred": 37,
+        "found": 18,
+        "correct_pred": 34
+      },
+      "left_turn": {
+        "n_true": 29,
+        "n_pred": 27,
+        "found": 20,
+        "correct_pred": 20
+      },
+      "right_turn": {
+        "n_true": 30,
+        "n_pred": 38,
+        "found": 18,
+        "correct_pred": 21
+      },
+      "u_turn": {
+        "n_true": 24,
+        "n_pred": 10,
+        "found": 10,
+        "correct_pred": 9
+      },
+      "speed_breaker": {
+        "n_true": 106,
+        "n_pred": 98,
+        "found": 58,
+        "correct_pred": 58
+      }
+    }
+  }
+}

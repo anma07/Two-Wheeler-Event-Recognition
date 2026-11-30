@@ -1,109 +1,109 @@
 {
   "event_model": {
-    "name": "lgbm:sensor+video",
-    "accuracy": 0.9481147276828875,
-    "macro_f1": 0.8893478563447776,
-    "raw_accuracy": 0.9468256525942637,
+    "name": "lgbm:sensor+flow",
+    "accuracy": 0.8209414870215574,
+    "macro_f1": 0.690640675832156,
+    "raw_accuracy": 0.8106760522070685,
     "recall": {
-      "straight": 0.9667577413479053,
-      "stop": 0.9869791666666666,
-      "left_turn": 0.8725490196078431,
-      "right_turn": 0.8764044943820225,
-      "u_turn": 0.8152173913043478,
-      "speed_breaker": 0.7947019867549668
+      "straight": 0.9126648420004977,
+      "stop": 0.8480509148766905,
+      "left_turn": 0.7602996254681648,
+      "right_turn": 0.8301886792452831,
+      "u_turn": 0.4358353510895884,
+      "speed_breaker": 0.43645484949832775
     },
     "precision": {
-      "straight": 0.9698492462311558,
-      "stop": 0.9668367346938775,
-      "left_turn": 0.8725490196078431,
-      "right_turn": 0.9017341040462428,
-      "u_turn": 0.9493670886075949,
-      "speed_breaker": 0.7142857142857143
+      "straight": 0.8687825675035529,
+      "stop": 0.8839137645107794,
+      "left_turn": 0.571830985915493,
+      "right_turn": 0.5104408352668214,
+      "u_turn": 0.8530805687203792,
+      "speed_breaker": 0.6624365482233503
     },
     "events": {
       "stop": {
-        "n_true": 24,
-        "n_pred": 17,
-        "found": 24,
-        "correct_pred": 17
+        "n_true": 19,
+        "n_pred": 37,
+        "found": 18,
+        "correct_pred": 34
       },
       "left_turn": {
-        "n_true": 11,
-        "n_pred": 10,
-        "found": 10,
-        "correct_pred": 10
+        "n_true": 29,
+        "n_pred": 29,
+        "found": 20,
+        "correct_pred": 19
       },
       "right_turn": {
-        "n_true": 14,
-        "n_pred": 17,
-        "found": 11,
-        "correct_pred": 13
+        "n_true": 30,
+        "n_pred": 40,
+        "found": 23,
+        "correct_pred": 24
       },
       "u_turn": {
-        "n_true": 10,
-        "n_pred": 5,
-        "found": 5,
-        "correct_pred": 5
+        "n_true": 24,
+        "n_pred": 11,
+        "found": 11,
+        "correct_pred": 10
       },
       "speed_breaker": {
-        "n_true": 48,
-        "n_pred": 52,
-        "found": 42,
-        "correct_pred": 42
+        "n_true": 106,
+        "n_pred": 127,
+        "found": 80,
+        "correct_pred": 78
       }
     }
   },
   "sensor_model": {
     "name": "lgbm:sensor",
-    "accuracy": 0.940380277151144,
-    "macro_f1": 0.8659167475503846,
-    "raw_accuracy": 0.9407025459233,
+    "accuracy": 0.8106760522070685,
+    "macro_f1": 0.6783735850961411,
+    "raw_accuracy": 0.8043701422495967,
     "recall": {
-      "straight": 0.9622040072859745,
-      "stop": 0.984375,
-      "left_turn": 0.8725490196078431,
-      "right_turn": 0.8595505617977528,
-      "u_turn": 0.717391304347826,
-      "speed_breaker": 0.7880794701986755
+      "straight": 0.906693207265489,
+      "stop": 0.8480509148766905,
+      "left_turn": 0.7415730337078652,
+      "right_turn": 0.5924528301886792,
+      "u_turn": 0.6029055690072639,
+      "speed_breaker": 0.35785953177257523
     },
     "precision": {
-      "straight": 0.9679340357306458,
-      "stop": 0.9642857142857143,
-      "left_turn": 0.7807017543859649,
-      "right_turn": 0.9,
-      "u_turn": 0.9705882352941176,
-      "speed_breaker": 0.6761363636363636
+      "straight": 0.8523976608187135,
+      "stop": 0.8861180382377389,
+      "left_turn": 0.591044776119403,
+      "right_turn": 0.5607142857142857,
+      "u_turn": 0.7053824362606232,
+      "speed_breaker": 0.5737265415549598
     },
     "events": {
       "stop": {
-        "n_true": 24,
-        "n_pred": 17,
-        "found": 24,
-        "correct_pred": 17
+        "n_true": 19,
+        "n_pred": 37,
+        "found": 18,
+        "correct_pred": 34
       },
       "left_turn": {
-        "n_true": 11,
-        "n_pred": 11,
-        "found": 10,
-        "correct_pred": 10
+        "n_true": 29,
+        "n_pred": 32,
+        "found": 20,
+        "correct_pred": 20
       },
       "right_turn": {
-        "n_true": 14,
-        "n_pred": 17,
-        "found": 11,
-        "correct_pred": 13
+        "n_true": 30,
+        "n_pred": 33,
+        "found": 17,
+        "correct_pred": 20
       },
       "u_turn": {
-        "n_true": 10,
-        "n_pred": 4,
-        "found": 4,
-        "correct_pred": 4
+        "n_true": 24,
+        "n_pred": 18,
+        "found": 16,
+        "correct_pred": 16
       },
       "speed_breaker": {
-        "n_true": 48,
-        "n_pred": 56,
-        "found": 42,
-        "correct_pred": 42
+        "n_true": 106,
+        "n_pred": 125,
+        "found": 66,
+        "correct_pred": 67
       }
     }
   }
