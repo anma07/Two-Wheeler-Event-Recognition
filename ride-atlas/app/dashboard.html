@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b1a"><meta name="description" content="A clear view of your ride analysis.">
+  <title>Ride Atlas — Ride intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="story.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Ride Atlas home"><span class="brand-icon">◈</span><span>ride<span class="brand-light">atlas</span><small>RIDE INTELLIGENCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav><a class="nav-link active" href="#overview"><span>▦</span> Overview</a><a class="nav-link" href="#events"><span>◷</span> Event timeline</a><a class="nav-link" href="#quality"><span>◫</span> Ride quality</a><a class="nav-link" href="#telemetry"><span>⌁</span> Ride story</a></nav>
+    <div class="sidebar-bottom"><div class="side-note"><div class="side-note-icon">✦</div><strong>A clearer picture<br>of every ride.</strong><p>Sensor intelligence, made simple.</p></div><div class="project"><span class="project-mark">T</span><span><strong>Technomagic</strong><small>Two-wheeler intelligence</small></span><span class="project-more">···</span></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="crumb">Workspace</span><span class="crumb-divider">/</span><strong>Ride overview</strong></div><div class="top-actions"><span class="sample-badge" id="data-badge">PRIVATE ACCOUNT</span><button class="icon-button" id="print" title="Print report" aria-label="Print report">⎙</button><button class="import-btn" id="import-button"><span>＋</span> Import ride</button><button class="secondary-btn" id="logout">Sign out</button><input id="files" type="file" multiple accept=".json,.csv,.md" hidden></div></header>
+    <div class="content" id="overview">
+      <div class="heading"><div><div class="eyebrow"><span></span> RIDE ANALYSIS</div><h1>Every ride tells a story<span>.</span></h1><p>A complete picture of your ride, from the big picture to the smallest detail.</p></div><div class="ride-selector"><span class="selector-icon">◷</span><div><small>CURRENT RIDE</small><label><span class="sr-only">Choose a saved ride</span><select id="saved-rides"><option value="">No saved rides</option></select></label><strong id="ride-name">Loading rides…</strong></div></div></div>
+      <section class="hero-grid" aria-label="Ride summary">
+        <div class="score-card"><div class="score-top"><span>OVERALL RIDE QUALITY</span><span class="score-chip" id="score-chip">RIDE SCORE</span></div><div class="score-content"><div><div class="score-value"><span id="score">—</span><small>/ 10</small></div><p id="score-caption">Your ride, in perspective.</p></div><div class="score-ring" id="score-ring"><div><span>RIDE</span><strong id="ring-value">—</strong><small>out of 10</small></div></div></div><div class="score-bottom"><span>Based on measured riding events</span><span>✳</span></div></div>
+        <div class="summary-card"><div class="card-label">RIDE SNAPSHOT <span>↗</span></div><div class="snapshot"><div><span class="stat-icon">◷</span><small>Duration</small><strong id="duration">—</strong></div><div><span class="stat-icon">⌁</span><small>Distance</small><strong id="distance">—</strong></div><div><span class="stat-icon">◇</span><small>Events detected</small><strong id="event-count">—</strong></div></div><div class="snapshot-footer"><span class="green-dot"></span><span id="ride-date">Ride report</span><span class="footer-right">PROCESSED RIDE</span></div></div>
+      </section>
+      <section class="overview-grid">
+        <div class="panel events-panel" id="events"><div class="section-head"><div><div class="eyebrow muted">WHAT HAPPENED</div><h2>Event timeline</h2><p>Your ride, moment by moment.</p></div><label class="filter-wrap"><span class="sr-only">Filter events</span><select id="filter"><option value="all">All events</option><option value="stop">Stops</option><option value="left_turn">Left turns</option><option value="right_turn">Right turns</option><option value="u_turn">U-turns</option><option value="speed_breaker">Speed breakers</option><option value="straight">Straight</option></select></label></div><div class="timeline-strip" id="timeline-strip" aria-label="Event distribution along the ride"></div><div class="timeline-axis"><span>START</span><span id="timeline-end">END</span></div><div class="table-wrap"><table><thead><tr><th>EVENT</th><th>RIDE TIME</th><th>DURATION</th><th>CONFIDENCE</th><th></th></tr></thead><tbody id="event-rows"></tbody></table></div><div class="table-footer"><span id="event-footer">Loading events…</span><button class="text-button" id="show-all">Show all events <span>＋</span></button></div></div>
+        <div class="right-stack"><div class="panel quality-panel" id="quality"><div class="section-head compact"><div><div class="eyebrow muted">THE BREAKDOWN</div><h2>Ride quality</h2><p>How each part of your ride scored.</p></div><span class="panel-symbol">◒</span></div><div id="categories" class="categories"></div><div class="quality-footer"><span>Scored from 1 to 10</span><span>Higher is better</span></div></div>
+        <div class="insight-card"><div class="insight-icon">✦</div><div><span>RIDE INSIGHT</span><h3 id="insight-title">A closer look</h3><p id="insight-text">Your measurements will appear here.</p></div></div></div>
+      </section>
+      <section class="bottom-grid"><div class="panel moments-panel"><div class="section-head compact"><div><div class="eyebrow muted">WORTH A CLOSER LOOK</div><h2>Notable moments</h2><p>Measurements flagged by the scoring system.</p></div><span class="count-pill" id="moment-count">—</span></div><div id="moments"></div></div><div class="panel data-panel"><div class="section-head compact"><div><div class="eyebrow muted">BEHIND THE SCORE</div><h2>Measurement details</h2><p>Explore the signals behind each category.</p></div></div><div id="details"></div></div></section>
+      <section class="panel telemetry-panel" id="telemetry">
+        <div class="section-head"><div><div class="eyebrow muted">YOUR RIDE, EXPLAINED</div><h2>The story of your ride</h2><p>A simple way to understand what the sensors noticed along the way.</p></div><span class="panel-symbol">⌁</span></div>
+        <div class="ride-story-intro"><div class="story-icon">✦</div><div><strong>Your ride at a glance</strong><p id="story-summary">Your ride summary will appear here.</p></div></div>
+        <div class="story-grid">
+          <article class="story-card"><span class="story-card-icon">◷</span><h3>How fast you went</h3><p>Speed readings help the system recognise changes in pace and stops.</p><span class="story-tag">SPEED</span></article>
+          <article class="story-card"><span class="story-card-icon">⌁</span><h3>How the bike moved</h3><p>The bike’s sensor records turning and up-and-down jolts during the ride.</p><span class="story-tag">BIKE MOVEMENT</span></article>
+          <article class="story-card"><span class="story-card-icon">◇</span><h3>What happened</h3><p>The event timeline shows stops, turns, and speed breakers the model found.</p><span class="story-tag">DETECTED EVENTS</span></article>
+        </div>
+        <div class="story-events"><div><strong>Moments the model identified</strong><p>Counts from the ride report</p></div><div id="story-event-counts" class="story-event-counts"></div></div>
+        <div class="report-actions"><button class="secondary-btn" id="open-report">View the full report</button><span>The full report includes the original measurements and scoring details.</span></div>
+      </section>
+      <footer><span>◈ &nbsp; rideatlas <span> / &nbsp; Ride intelligence, thoughtfully presented.</span></span><span>BUILT FOR TECHNOMAGIC</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="dialog"><div class="dialog-head"><div><div class="eyebrow muted" id="dialog-eyebrow">EVENT DETAIL</div><h2 id="dialog-title">Event</h2></div><button class="icon-button" id="close-dialog" aria-label="Close">✕</button></div><div id="dialog-content"></div></dialog>
+<script src="app.js"></script>
+</body></html>
