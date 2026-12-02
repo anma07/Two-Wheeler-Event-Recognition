@@ -1,153 +1,95 @@
-# Multimodal Data-Driven Two-Wheeler Driving Event Recognition and Quality Determination
+# Two-wheeler driving event recognition and riding quality
 
-## Team Details
-**Course:** Embedded Systems Workshop (ESW)
+Embedded Systems Workshop (ESW), Team TechNoMagic. Faculty advisor: Dr. Deepak Gangadharan. Teaching assistant: Geethika Palla.
 
-**Faculty Advisor:** Dr. Deepak Gangadharan
+| Member | Roll number |
+|---|---|
+| Ambika S | 2025111033 |
+| Ananya B | 2025101061 |
+| Avani Mandlik | 2025111028 |
+| Tanisha P | 2025111024 |
 
-**Teaching Assistant:** Geethika Palla
+## What the system does
 
-**Team Members:**
-- Ambika S (2025111033)
-- Ananya B (2025101061)
-- Avani Mandlik (2025111028)
-- Tanisha P (2025111024)
-
-## 1. Problem Statement & Motivation
-
-Two-wheeler riders encounter unpredictable road hazards, abrupt traffic maneuvers, and uneven surfaces daily. Relying on a single sensor modality (camera-only or IMU-only) provides an incomplete picture:
-
-Cameras struggle with vertical vibrations, sudden bumps, and night/glare conditions.
-IMUs lack spatial and visual traffic context (e.g., proximity to obstacles, traffic lights).
-
-We solve this by building an end-to-end embedded system that:
-
-Captures Synchronized Multimodal Telemetry: Collects high-rate IMU (104 Hz), GPS coordinates/speed (1 Hz), and hardware-encoded 1080p video (30 FPS) unified to a single microsecond-accurate monotonic timebase.
-Classifies Key Driving Events: Uses machine learning to detect 6 core riding maneuvers (`Straight`, `Stop`, `Left Turn`, `Right Turn`, `U-Turn`, and `Speed Breaker`).
-Determines Objective Riding Quality: Analyzes every detected event window to rate driving performance on an objective 1–10 safety & comfort score, generating automated post-ride diagnostic reports.
-
-## 2. System Architecture
-```text
-
-            +----------------------------------------------+
-              |           TWO-WHEELER EMBEDDED SYSTEM        |
-              +----------------------------------------------+
-                     |                 |               |
-             [Camera Module 3]    [MPU-6500 IMU]   [u-blox NEO-6M GPS]
-               (CSI-2 / 30 FPS)    (I2C / 104 Hz)    (UART / 1 Hz)
-                     |                 |               |
-                     +--------+--------+---------------+
-                              |
-                              v
-              +----------------------------------------------+
-              |         Raspberry Pi 4 / Pi 5 (Linux)        |
-              |  Shared Timebase: CLOCK_MONOTONIC (ns error) |
-              +----------------------------------------------+
-                              |
-               +--------------+---------------+
-               |                              |
-               v                              v
-    [sensor_logger.py]            [sync_processor.py]
-  High-rate atomic logging       Multi-stream interpolation
-               |                              |
-               +--------------+---------------+
-                              |
-                              v
-              +----------------------------------------------+
-              |             ML & QUALITY PIPELINE            |
-              |----------------------------------------------|
-              | 1. Feature Extraction: Yaw/Pitch dynamics,  |
-              |    speed transients, peak jerk, opt. flow.   |
-              | 2. Classifier: LightGBM (sensor_model.pkl).  |
-              | 3. Scoring Engine: Jerk, g-force, bump jolt. |
-              +----------------------------------------------+
-                              |
-                              v
-              +----------------------------------------------+
-              |             POST-RIDE ARTIFACTS              |
-              |  - report.md (1-10 Score, harsh maneuvers)   |
-              |  - timeline.png (telemetry & detected events)|
-              |  - review_720p.mkv & annotated demo videos   |
-              +----------------------------------------------+
-```
-
-## 3. Repository Structure
+A Raspberry Pi records an MPU-6500 IMU (target 104 Hz), NEO-6M GPS (approximately 1 Hz), and Camera Module 3 video (target 1920×1080 at 30 FPS). The software recognises `straight`, `stop`, `left_turn`, `right_turn`, `u_turn`, and `speed_breaker`, then measures riding dynamics and generates an explained 1–10 quality score.
 
 ```text
-├── Code/
-│   ├── DataCollector/        # Embedded collection drivers (IMU, GPS, Camera, System Health)
-│   ├── Deployment/           # Systemd service unit for headless Pi collection
-│   ├── ML/                   # Event classification models, feature extractors, ride report generator
-│   │   ├── common/           # Streaming buffers, scoring rules, event post-processing
-│   │   ├── models/           # Pre-trained models (sensor_model.pkl, quality_baseline.json)
-│   │   └── ride_report.py    # 1-10 Riding score & markdown report generator
-│   ├── Testing/              # Diagnostics (IMU 6-pos calibration, GPS satellites, sync audit)
-│   ├── config.py             # Global threshold parameters
-│   └── main.py               # Video motion & object detection pipeline
-├── Demos/                    # Demo video links and visual output snapshots
-├── Presentation/             # Final presentation slides (ESW_progress.pdf) & diagrams
-├── Resources/                # Literature papers (MOTOR, TST), 3D CAD models, citations
-└── runs/                     # Synchronized dataset runs (IMU, GPS, PTS, video)
+IMU + GPS + camera → timestamped recording → synchronisation
+    → cleaned signals + windowed sensor/video features
+    → LightGBM → smoothing and event intervals
+    → physical measurements + optional camera proximity analysis
+    → report.md / report.json / event_metrics.csv / timeline.png
 ```
 
-## 4. Machine Learning & Event Detection
+There are three distinct execution paths:
 
-The system detects 6 core riding maneuvers:
+| Path | Implementation | Behaviour |
+|---|---|---|
+| Main post-ride classifier | `Code/ML/predict_ride.py`, `ride_report.py` | Saved `event_model.pkl`: LightGBM with IMU, GPS and optical-flow features |
+| Live Pi monitoring | `Code/ML/live_ride.py` | Defaults to `sensor_model.pkl`; 30 s initial calibration and approximately 6.5 s classification lag; final batch report after recording |
+| Standalone camera analysis | `Code/main.py` | Optical-flow event rules, pretrained YOLO boxes, IoU tracking and a separate camera-only 0–100 quality score |
 
-**Straight Riding:** Consistent heading with forward velocity > 5km/h
+DINOv2 embeddings and time-series Transformers were evaluated as alternatives. DINOv2 and YOLO are not inputs to the selected six-class event classifier. YOLO supports visualisation and optional proximity-based quality measurements.
 
-**Stops:** Velocity below 2 km/h for ≥ 1.0 s.
+## Recorded evaluation
 
-**Left & Right Turns:** Integrated yaw rate indicating heading changes between 45∘ and 140∘.
+The checked-in [final test report](ml_outputs/07_test/test_report_event_model.txt) evaluates 6,819 overlapping windows from ten test rides. These are saved experiment results, not a claim that every checkout has rerun the experiment.
 
-**U-Turns:** Continuous maneuvers with cumulative heading change ≥140∘.
+| Metric | Sensors + optical flow | Sensors only |
+|---|---:|---:|
+| Raw window accuracy | 81.1% | 80.4% |
+| Postprocessed accuracy | 82.1% | 81.1% |
+| Postprocessed macro-F1 | 0.691 | 0.678 |
+| Bump events found | 80/106 | 66/106 |
+| Bump false alarms | 49 | 58 |
 
-**Speed Breakers (Bumps):** High-frequency vertical acceleration transients detected via adaptive road-noise bandpass filtering (>0.35 g jolt).
+Selection used validation and grouped cross-validation; the chosen video-using configuration was then retrained on train + validation rides for the saved final test. Fusion does not improve every class or every split. See the [ML guide](Code/ML/README.md) for class metrics, methodology and limitations.
 
-### Model Architecture
-**Input Window:** 1.5-second sliding windows (156 IMU samples at 104 Hz), sampled every 0.5 s.
+## Repository map
 
-**Features:** Forward/lateral/upward accelerations, roll/pitch/yaw angular rates, jerk derivatives, and fused GPS ground speed.
+| Directory | Contents |
+|---|---|
+| [Code](Code/README.md) | Collection, camera analysis, ML, testing and deployment |
+| [runs](runs/) | Telemetry, timestamps, labels and run metadata |
+| [ml_outputs](ml_outputs/) | Saved evaluation results and generated reports |
+| [ride-atlas](ride-atlas/README.md) | Account-based report dashboard and Pi bridge |
+| [CAD](CAD/README.md) | Enclosure designs and STL generator |
+| [Resources](Resources/README.md) | Reference manuscripts and hardware design sources |
+| [Demos](Demos/README.md) | How to generate and explain demonstration videos |
+| [Presentation](Presentation/README.md) | Available presentation artifacts and evaluation outline |
 
-**Classifier:** LightGBM gradient boosted decision forest with majority-vote temporal smoothing.
+## Record and analyse
 
-## 5. Riding Quality Scoring (1–10 Scale)
+Run commands from the repository root. First follow [setup.md](setup.md) and the [hardware guide](Code/DataCollector/setup.md) for wiring, OS interfaces, calibration and collector dependencies. For model dependencies use the separate [ML environment instructions](Code/ML/README.md#environment).
 
-Beyond simply detecting maneuvers, the system evaluates how safely and smoothly each event was executed by benchmarking against physical comfort thresholds and a baseline of 28 real-world rides. Braking, starting and turn g-force use fixed limits. Smoothness, steering jerk and speed-breaker measurements have no agreed physical limit, so they are scored relative to all events of our recorded rides on the same scooter (worse than 95% of them = harsh):
-
-| Metric | Measurement | Thresholds (Good vs. Harsh) | Impact on Score |
-|---|---|---|---|
-| **Smoothness** | Jerk while riding straight (above 10 km/h) | Relative to our recorded rides (worse than 95% = Rough) | Comfort Rating |
-| **Braking Control** | Peak deceleration prior to stopping | Safe: ≤ 0.15 g \| Harsh: ≥ 0.30 g | Safety Penalty |
-| **Starting Control** | Acceleration transient from a stop | Smooth: ≤ 0.15 g \| Abrupt: ≥ 0.30 g | Control Rating |
-| **Turn Stability** | Peak lateral g-force & steering jerk | Lateral g: Safe ≤ 0.20 g \| Aggressive ≥ 0.35 g (steering jerk: relative) | Stability Rating |
-| **Speed Breakers** | Crossing speed & vertical jolt | Relative to our recorded rides; crossing at > 25 km/h is critical | Road Handling |
-
-**Scoring Output:** The post-ride analyzer compiles these metrics into an automated Markdown scorecard (`report.md`) with individual sub-scores, harsh event counts, and specific actionable rider tips.
-
-## Quickstart & Execution
-For complete step-by-step hardware wiring, serial port setup, and calibration details, please refer to our [📄 Setup Guide](setup.md)
-
-### Quick Execution Summary:
 ```bash
-# 1. Activate Environment
-source venv/bin/activate
+# On the configured Pi, using its collector/ML environment:
+python3 Code/DataCollector/sensor_logger.py --preflight
+python3 Code/DataCollector/sensor_logger.py --duration 300 --gps-lock-timeout 180 --live-model
 
-# 2. Record a Ride (On the vehicle)
-python3 Code/DataCollector/sensor_logger.py --duration 300 --gps-lock-timeout 90
-
-# 3. Generate Driving Score Report (After the ride)
-python3 Code/ML/ride_report.py runs/run_<timestamp> --model sensor_model.pkl --no-proximity
-
-# 4. View Scorecard
-cat ml_outputs/10_reports/run_<timestamp>/report.md
+# After copying a ride to this machine, in the ML environment:
+venv_ml/bin/python Code/DataCollector/sync_processor.py runs/run_<timestamp>
+venv_ml/bin/python Code/ML/ride_report.py run_<timestamp>
+# Skip optional YOLO proximity scanning:
+venv_ml/bin/python Code/ML/ride_report.py run_<timestamp> --no-proximity
 ```
 
-## 6. Demos and Deliverables
-**Final Presentation:** Available in `Presentation/ESW_final.pdf`.
+Replace `<timestamp>` with an actual folder suffix. Reports are written to `ml_outputs/10_reports/<run>/`. The collector's live workflow writes its reports inside the run directory. Do not run training scripts merely to analyse a new ride.
 
-**Demonstration Videos & Visual Artifacts:** Documented in Demos/README.md with links to annotated ride videos showing real-time event banners, telemetry gauges, and bump alerts.
+## Data and timing
 
-**Telemetry Visualizations:** Timeline plots (timeline.png) illustrating speed, yaw rate, and vertical acceleration profiles for all test rides.
+Raw camera videos and large regenerated feature caches are git-ignored; obtain matching videos separately. Set `ESW_RUNS_VIDEO` to their parent directory if they are outside `runs/`. Keep each video's matching `camera.pts` and sensor data together. No raw camera videos are included in this checkout.
 
-## 7. AI Usage and Trasperancy
+Camera PTS preserves gaps caused by dropped frames. Newer runs use camera sensor metadata; older runs use estimated anchors with recorded uncertainty. Nanosecond clock representation does not imply nanosecond or microsecond synchronisation accuracy. See each run's `sync_report_v2.json`.
+
+## Riding quality and limits
+
+The default `safety` score combines fixed acceleration/proximity limits with comparisons against the saved 28-ride baseline, gives bad measurements extra weight, and applies harsh/critical penalties and caps. Road texture, turn entry speed and normalised forward clearance are informational in the current configuration. Missing measurements can produce a partial score.
+
+The score is a configurable engineering heuristic, not a safety certification or a model validated against independent expert rider ratings. GPS is approximately 1 Hz; interpolation does not recover short speed transients. Camera distances are monocular estimates using assumed object heights. Weather, night-time and unseen-rider generalisation require additional evaluation.
+
+## Deployment and AI assistance
+
+Use the [deployment guide](Code/Deployment/README.md) for standalone systemd recording, the Flutter/RideControl stack, or Ride Atlas. Run one recording/control agent per Pi.
+
+Repository resources disclose Codex, Claude and Gemini assistance with the collection workflow. Documentation was also reviewed with Codex against checked-in source and experiment artifacts. No public conversation archive is included. See [Resources](Resources/README.md) for attribution; model training and physical validation remain separate from AI-assisted implementation.

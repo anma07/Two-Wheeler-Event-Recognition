@@ -62,3 +62,27 @@ sudo systemctl stop sensor-collector.service
 ```
 > [!CAUTION]
 > Always allow `sensor_logger.py` to stop cleanly via `systemctl stop` or wait for the duration timeout so file buffers and video containers are flushed to disk before disconnecting the power bank.
+
+## Choose one control path
+
+| Mode | Guide | Control and storage |
+|---|---|---|
+| Standalone service | This page | Fixed-duration logger on the Pi |
+| Flutter + RideControl | [RideControl](RideControl/README.md), [mobile](mobile/README.md) | Shared-team FastAPI/PostgreSQL service, app token and Pi token |
+| Ride Atlas | [dashboard](../../ride-atlas/README.md), [Pi bridge](../../ride-atlas/pi/README.md) | Account-based dashboard and paired device key |
+
+The two app stacks are alternative control paths. They reuse the collector and ML implementation; do not run both agents or the standalone collector simultaneously on one Pi.
+
+## Interpreter, finalisation and artifacts
+
+Set `ExecStart` to the absolute path of the Pi Python interpreter containing the collector and ML dependencies. The example uses `/usr/bin/python3`; this will not see packages installed only in a virtual environment. Also update `--status-file` to the selected repository location. Enabling the service records automatically on boot; omit enable if rides should start only on request.
+
+The supplied service passes `--live-model`. Live inference defaults to the sensor-only model, needs approximately 30 s for initial calibration, and classifies with approximately 6.5 s lag. Video records concurrently; optional scene/proximity scanning runs after recording. Finalisation can be slow, so the example allows 960 s for shutdown. Wait for collection and report generation before powering down.
+
+```bash
+sudo journalctl -u sensor-collector.service -f
+```
+
+Runs are saved under `runs/run_<timestamp>/` for standalone collection. Controlled agents use `ride_state/<ride-id>/run_<timestamp>/`. Live/final reports are in the run directory, unlike standalone `ride_report.py`, which writes to `ml_outputs/10_reports/`. Controlled workflows use finalisation markers before uploading. Check `status.json`, `collector.log` and `live_model.log` when a ride does not finish.
+
+Hardware configuration and calibration are documented in [setup](../DataCollector/setup.md); model requirements and limitations are in [ML](../ML/README.md). A successful control simulation validates command/report transport, not real sensors or ML accuracy.

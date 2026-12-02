@@ -63,3 +63,17 @@ Follow the [mobile guide](../mobile/README.md) to connect the app to the simulat
 2. Stop the simulated agent and any standalone sensor-collector service before starting the real agent. Use the Pi environment that already runs `sensor_logger.py --live-model` successfully. Set `RIDE_API_URL` and `PI_TOKEN` on the Pi, then run `python3 Code/Deployment/RideControl/agent.py` from that environment. For headless use, adapt the user, interpreter and working directory in `ride-agent.service.example`, put the two variables in `/etc/technomagic-agent.env`, then install the unit as a systemd service.
 3. Start a ride in the app. Allow the GPS wait and calibration to finish. Once running, collect enough IMU data for the model (try at least a minute). Tap Stop. Wait for finalization before removing power. Compare the app's report with the local `report.md`. A ride stopped before usable data exists can finish as failed.
 4. If a ride stays at starting or stopping, check agent connectivity. Requests are durable and can take effect when the Pi reconnects. If an upload fails due to connectivity, the agent retries from the local ride folder. The real collector defaults to a one-hour maximum even if the phone disconnects. Set `RIDE_MAX_SECONDS` on the Pi to change it. For a failed ride inspect `ride_state/<UUID>/collector.log` and the run's `live_model.log`.
+
+## ML behaviour and generated data
+
+The agent wraps `Code/DataCollector/sensor_logger.py --live-model`; it does not train or replace the models. Its Python interpreter must contain the hardware dependencies and the compatible ML environment described in [the ML guide](../../ML/README.md). Installing this directory's `requirements.txt` installs API dependencies only.
+
+During recording the default live model is sensor-only, with approximately 30 s calibration and 6.5 s classification lag. Reports during capture are provisional. After a graceful stop the model performs a final batch pass and, where available, optional camera proximity scanning. Finalisation can take substantially longer than stopping the camera. Keep the Pi powered until completion.
+
+Raw camera/sensor data remains in `ride_state/<UUID>/run_<timestamp>/`. This backend's upload flow stores the final Markdown report; it does not make the raw camera footage a cloud video archive. Inspect the actual final files for a physical ride before claiming an end-to-end hardware test.
+
+## Reproducibility and alternative dashboard
+
+The smoke test is a control/storage acceptance test using synthetic reports. It is not the ten-ride ML evaluation and does not establish sensor timing or detection performance. The saved classifier evaluation is in [the final test report](../../../ml_outputs/07_test/test_report_event_model.txt).
+
+[Ride Atlas](../../../ride-atlas/README.md) provides an alternative account-based dashboard and [Pi bridge](../../../ride-atlas/pi/README.md). Its paired-key protocol is separate from this API's APP_TOKEN/PI_TOKEN protocol. Run one agent per Pi; use the matching client/server pair.

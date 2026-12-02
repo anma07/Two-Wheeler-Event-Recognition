@@ -1,337 +1,197 @@
-# ML pipeline scripts
+# Riding-event ML and quality pipeline
 
-Run commands from the project root (containing `Code/` and `runs/`).
+Commands below run from the repository root. This guide describes the checked-in implementation and names the saved experiment artifacts; it does not imply a fresh training or hardware run.
 
-## Phase 1
-```bash
-python3 Code/ML/p1_inspect_data.py --runs runs
-```
-Outputs: `ml_outputs/01_inspect/data_quality_report.txt`, `data_quality_report.json`,
-`run_inventory.csv`, `usable_recordings.csv`, and `data_quality_summary.md`.
+## Selected model and results
 
-## Phase 2
-```bash
-python3 Code/ML/p2_rule_labels.py --runs runs
-```
-One run: `python3 Code/ML/p2_rule_labels.py --runs runs --run run_YYYYMMDDTHHMMSS`
-Regenerate synchronized files first: add `--force-sync`.
+`models/event_model.pkl` is **LightGBM with sensors + optical flow** (`lgbm:sensor+flow`), with a 156-sample window. `sensor_model.pkl` is the sensor-only reference and live default. `video_model.pkl` is a separate learned video-only alternative. DINOv2 and Transformers were explored but are not part of the selected classifier. YOLO is used for scene/proximity analysis, not as an input to that classifier. There is no LLM in the inference pipeline.
 
-The combined `ml_outputs/02_prelabels/rule_labels.csv` uses exactly
-`ride_id,label,start_s,end_s`. Thresholds are read from `config.yaml`.
-`class_counts.txt` is plain text. These are candidate labels, not ground truth.
+The [final test report](../../ml_outputs/07_test/test_report_event_model.txt) records ten test rides, 6,819 windows and retraining on train + validation data:
 
-## Phase 2d (video cross-check + tuning of the video detectors)
-Now implemented, see "Full pipeline" below (`p2_video_features.py`, then `p2_video_crosscheck.py`).
+| Metric | Sensors + flow | Sensors only |
+|---|---:|---:|
+| Raw accuracy | 81.1% | 80.4% |
+| Postprocessed accuracy | 82.1% | 81.1% |
+| Postprocessed macro-F1 | 0.691 | 0.678 |
+| Bumps found | 80/106 | 66/106 |
+| Bump false alarms | 49 | 58 |
 
----
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| straight | 0.87 | 0.91 | 0.89 |
+| stop | 0.88 | 0.85 | 0.87 |
+| left_turn | 0.57 | 0.76 | 0.65 |
+| right_turn | 0.51 | 0.83 | 0.63 |
+| u_turn | 0.85 | 0.44 | 0.58 |
+| speed_breaker | 0.66 | 0.44 | 0.53 |
 
-# All commands (quick reference)
+Accuracy is over windows, not the percentage of complete manoeuvres found. Macro-F1 weights classes equally. Event matching uses overlap checks and bump-centre tolerance; it is not strict one-to-one assignment. Historical reports under other output folders and old script comments are different experiments and should not be mixed with these numbers.
 
-Run everything from the repository root:
-`cd ~/College/Semester3/ESW/esw-m26-46_technomagic`. Use `venv_ml/bin/python`; the old `venv/` is broken.
+## Environment
 
-There is **no LLM** in this pipeline. "Video analysis" means optical flow (Ananya's
-`Code/src/visual_motion.py`) plus frozen DINOv2 image features. One LightGBM model combines them with the
-IMU+GPS features.
-
-### Setting up on another laptop (once)
-
-The trained models are used as they are. Nothing below retrains them.
-
-1. **Get the code:** `git pull`. This brings the code, the 3 trained models (`Code/ML/models/*.pkl`), the
-   tuned video settings and the score baseline.
-2. **Copy the videos.** They are not in git, so copy the ride folders (`camera.h264`, `camera.pts`,
-   `imu.csv`, `gps.csv`, …) anywhere, e.g. `~/Downloads/esw_runs/run_…/`.
-3. **Tell the code where the videos are** (instead of editing `config.yaml`, which would cause git conflicts).
-   Run this in the terminal first, or put it in `~/.bashrc` / `~/.zshrc`:
-   ```bash
-   export ESW_RUNS_VIDEO=~/Downloads/esw_runs
-   ```
-   Without it, the default is the repo's own `runs/` folder (`paths.runs_video` in `config.yaml`).
-4. **Create the Python environment.** It needs Python 3.12. Type each command on ONE line (a `\` line
-   break works in bash but not in Windows PowerShell or cmd):
-   ```
-   uv venv -p python3.12 venv_ml
-   uv pip install --python venv_ml --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu -r Code/ML/requirements.txt
-   ```
-   - **macOS:** first change `torch==2.15.0+cpu` to `torch==2.15.0` in `requirements.txt` (the `+cpu` builds
-     exist only for Linux and Windows).
-   - **Plain pip instead of uv:** remove `--index-strategy unsafe-best-match` (it is a uv-only option):
-     `python3.12 -m venv venv_ml`, then
-     `venv_ml/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r Code/ML/requirements.txt`
-   - **Windows:** use `venv_ml\Scripts\python` instead of `venv_ml/bin/python` everywhere.
-   - **Keep the pinned versions.** The models are pickles and may not load with another
-     scikit-learn or LightGBM version.
-5. **Use internet for the first run.** The DINOv2 image model (88 MB) is not in git and downloads automatically.
-
-### Running on a new ride (every time)
+Use Python 3.12 and a dedicated environment. [requirements.txt](requirements.txt) records the versions associated with the saved pickles. Installation availability is platform-dependent; the commands below are not an assertion that package installation has been freshly verified.
 
 ```bash
-# 1. sync camera <-> sensors (once per ride; writes synchronized_dataset_v2.csv into the ride folder)
-venv_ml/bin/python Code/DataCollector/sync_processor.py $ESW_RUNS_VIDEO/run_20261120T153000
-# 2. events + 1-10 score report
-venv_ml/bin/python Code/ML/ride_report.py run_20261120T153000
-# optional: events only / live-style replay
-venv_ml/bin/python Code/ML/predict_ride.py run_20261120T153000
-venv_ml/bin/python Code/ML/stream_infer.py --replay run_20261120T153000
+python3.12 -m venv venv_ml
+venv_ml/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r Code/ML/requirements.txt
 ```
 
-- **Where rides are found:** by folder name, in the repo's `runs/` or in `$ESW_RUNS_VIDEO`.
-- **Results:** `ml_outputs/10_reports/<run>/` (`report.md`, `timeline.png`) and `ml_outputs/09_predictions/<run>/`.
-- **First run on a ride:** takes a few minutes for the video features. They are cached in
-  `ml_outputs/06_video/`, which is not in git, so each laptop computes its own.
-- **No video, or no sync file:** it still runs on IMU+GPS only, and the report says "video used: no".
-- **New ride date:** add it to `quality.vehicles` in `config.yaml`, so the vibration-type measurements are
-  compared with the right scooter.
-- **Don't run `run_all.sh` or `p5_train.py` to analyse new rides.** They retrain and overwrite the models.
-- **Ananya's own video pipeline** (`Code/main.py`) also needs `pip install ultralytics` (YOLO).
+On Windows use `venv_ml\Scripts\python`. The pinned `torch` build has a `+cpu` suffix for Linux/Windows. On macOS, make a local requirements copy with `torch==2.15.0` in place of `torch==2.15.0+cpu` and install that copy. If a recorded version is unavailable, preserve the working training environment or resolve compatibility explicitly rather than silently upgrading dependencies.
 
-### Driving report with the 1–10 score for a ride (the main command)
+YOLO annotation and proximity scanning additionally require `ultralytics` and its dependencies; it is not in the ML requirements file. Resolve those against the pinned ML environment. The standalone video dependencies are listed in `Code/requirements.txt`.
+
+DINOv2 weights are not included. The configured local path falls back to `facebook/dinov2-small`; extraction may need network access for the first download. Some prediction paths compute DINO caches even when the selected sensor+flow model does not use them.
+
+## Inputs and paths
+
+Settings are in [config.yaml](config.yaml). `paths.runs_csv` defaults to `runs/`. Raw camera video is git-ignored. If matching video folders live elsewhere:
+
 ```bash
-venv_ml/bin/python Code/ML/ride_report.py runs/run_20261018T174914       # one or more ride folders
-cat ml_outputs/10_reports/run_20261018T174914/report.md
+export ESW_RUNS_VIDEO=/absolute/path/to/runs
 ```
-This runs the whole chain:
-1. video features (computed and cached if missing; needs `camera.h264` + `camera.pts` in
-   `$ESW_RUNS_VIDEO/<run>`, default `runs/<run>` in the repo);
-2. IMU+GPS signal cleaning and features;
-3. the event model (sensors + video);
-4. events → per-event measurements → score + tips + `timeline.png`.
 
-The ride must have an `imu_gps_labelled.csv` or an `imu.csv`.
+A ride folder contains `imu.csv`, GPS data, `manifest.json`, `camera.pts`, optional camera metadata, and separately supplied `camera.h264`. For labelled rides, `imu_gps_labelled2.csv` takes precedence over `imu_gps_labelled.csv`. Unlabelled prediction can load `imu.csv`.
 
-### Event list only (no score)
 ```bash
-venv_ml/bin/python Code/ML/predict_ride.py run_20261018T174914                            # sensors + video (final model)
-venv_ml/bin/python Code/ML/predict_ride.py run_20261018T174914 --model sensor_model.pkl   # IMU+GPS only
-venv_ml/bin/python Code/ML/predict_ride.py run_20261018T174914 --model video_model.pkl    # video only
+venv_ml/bin/python Code/DataCollector/sync_processor.py runs/run_<timestamp>
+venv_ml/bin/python Code/ML/predict_ride.py run_<timestamp>
+venv_ml/bin/python Code/ML/ride_report.py run_<timestamp>
 ```
-Outputs go to `ml_outputs/09_predictions/`, `09_predictions_sensor/` and `09_predictions_video/`.
 
-### Annotated video (best for demos and for checking events by eye)
+Synchronise the actual folder containing the ride data. The ML loader discovers a camera offset from labelled sync columns or `synchronized_dataset_v2.csv`. Camera PTS plus this offset aligns video features with sensor elapsed time. Missing video/sync yields unavailable video features; LightGBM can process missing feature values. This is not an automatic switch to the separately trained sensor model.
+
+## Pipeline stages
+
+### 1. Inspect, synchronise and review labels
+
+`p1_inspect_data.py` inventories data quality. `p2_rule_labels.py` proposes sensor-rule labels; these are not ground truth. `video_prelabel.py` proposes video intervals. A human corrects intervals into `runs/<run>/labels_verified.csv`, then `labels_from_video.py` maps their video times to per-sample sensor labels in `imu_gps_labelled2.csv`. Unlisted intervals become straight. `p3_review_list.py` ranks suspicious labels for review.
+
 ```bash
-venv_ml/bin/python Code/ML/annotate_video.py run_20261018T174914 --start 30 --seconds 100   # or omit both for the whole ride
-xdg-open ml_outputs/demo_video/run_20261018T174914_annotated.mp4
+venv_ml/bin/python Code/ML/p1_inspect_data.py --runs runs
+venv_ml/bin/python Code/ML/p2_rule_labels.py --runs runs --run run_<timestamp>
+venv_ml/bin/python Code/ML/labels_from_video.py run_<timestamp> --check-only
+venv_ml/bin/python Code/ML/labels_from_video.py run_<timestamp>
 ```
-The video shows, on true sensor time (about 20 s to render 100 s of video):
-- **Top banner:**
-  - `MODEL:` the event from the final model (IMU + GPS + video), with its confidence;
-  - `LABEL:` the hand label, with "match" or "differs";
-  - `VIDEO RULES:` what Ananya's camera-only detectors say.
-- **"BUMP!"** flashes at every speed bump the model finds.
-- **Bottom strip:** the last 10 s of speed, turning rate and vertical jolt. A bump is the spike in the
-  green jolt trace.
 
-The file is H.264, so it plays in VLC, a browser (drag it into a Chrome or Firefox tab) or on a phone.
-**From the VS Code terminal, players can crash** (`symbol lookup error … libpthread`), because VS Code is a
-snap and passes its library paths on. Open the video from a normal terminal (Ctrl+Alt+T) or the Files app
-instead, or strip those settings for one command:
-`env -u GTK_PATH -u GTK_EXE_PREFIX -u LOCPATH -u GIO_MODULE_DIR vlc <file>`.
+The label commands add derived files to ride folders. The configuration excludes four rides with unreliable automatic bump labels. Six vibration-affected rides are designated for training, with bump windows masked. Run inventory and quality reports are historical snapshots, not the current training-set count.
 
-**Why this and not `Code/main.py` for bumps:** the camera alone barely sees a small bump. The IMU feels it
-as a sharp vertical jolt. On the 10 hand-labelled test rides the final model finds 80 of 106 bump
-crossings (with 49 false alarms).
+### 2. Clean signals and estimate axes
 
-### Video analysis on its own
+`common/data.py` sorts/deduplicates samples, removes flagged failed reads, resamples to 104 Hz, marks gaps over 0.05 s, smooths GPS speed and applies fourth-order zero-phase low-pass filters. Normal cutoffs are 15 Hz acceleration and 10 Hz gyro; vibration runs use 3 and 2 Hz.
+
+The ML loader estimates up from low-motion gravity, gyro bias from stationary samples, and forward from correlation with GPS-derived acceleration. It projects data to forward/lateral/up acceleration and roll/pitch/yaw rate, adds speed, integrates yaw for heading, and subtracts a slow trend for bump signals. This orientation routine differs from the synchronisation processor's vehicle-axis export. Resampling GPS does not increase its approximately 1 Hz information content. Offline filtering and ride-wide calibration are not causal operations.
+
+### 3. Extract video features
+
 ```bash
-# 1. Ananya's rule-based video pipeline (optical flow + YOLO objects), with the tuned thresholds.
-#    --render-video writes an MP4 with the event banner + YOLO boxes; --max-seconds keeps it short.
-#    Afterwards undo its side effect on two tracked files: git checkout -- Code/events.csv Code/events.json
-#    (YOLO: uv pip install --python venv_ml --no-deps ultralytics ultralytics-thop && uv pip install --python venv_ml psutil polars requests)
-V=$ESW_RUNS_VIDEO/run_20261018T174914
-venv_ml/bin/python Code/main.py --video $V/camera.h264 --pts $V/camera.pts --max-seconds 120 --render-video --output-dir ml_outputs/demo_video
-#    --untuned = her original thresholds, --legacy-bumps = her original bump detector
-# 2. Learned video-only model (no IMU/GPS) - see "Event list only" above (--model video_model.pkl)
-# 3. Extract/cache video features (optical flow 10 fps + DINOv2 5 fps) for rides
-venv_ml/bin/python Code/ML/p2_video_features.py --runs run_20261018T174914
-# 4. Re-tune her detectors against the hand labels and print before/after per event type
-venv_ml/bin/python Code/ML/p2_video_crosscheck.py
+venv_ml/bin/python Code/ML/p2_video_features.py --runs run_<timestamp>
+# Optical flow only:
+venv_ml/bin/python Code/ML/p2_video_features.py --runs run_<timestamp> --no-dino
 ```
 
-### Rebuild / re-evaluate (only needed after new labelled rides or changed settings)
+The decoder uses each frame's PTS and sensor offset. It caches Farnebäck motion at approximately 10 FPS in `06_video/<run>_flow.csv` and frozen DINOv2-small 384-dimensional embeddings at approximately 5 FPS in `<run>_dino.npz`. Motion frames are 480×270; DINO input is configured at 280×154. Existing caches are reused unless `--force` is supplied. Regenerate caches when source timing or feature code changes.
+
+`p2_video_crosscheck.py` searches detector settings against training labels and writes comparison artifacts and detector parameter files. Running it overwrites settings. The saved `02_prelabels/video_detector_report.txt` is a historical four-test-ride experiment whose yaw settings differ from the current JSON. It does not validate the current camera rules. The current `AdaptiveSpeedBumpDetector` aliases the fixed biphasic-pitch detector; do not claim a separate local-noise adaptive implementation.
+
+### 4. Build windows
+
 ```bash
-bash Code/ML/run_all.sh                                   # everything below, in order
-venv_ml/bin/python Code/ML/p1_inspect_data.py --runs runs # data quality report
-venv_ml/bin/python Code/ML/p2_rule_labels.py --runs runs --run <run>   # IMU rule pre-labels (may write sync files into runs/)
-venv_ml/bin/python Code/ML/p4_build_dataset.py            # windows + features
-venv_ml/bin/python Code/ML/p5_train.py                    # train + compare models (val + 4-fold CV), saves event/sensor model
-venv_ml/bin/python Code/ML/p5_train.py --no-cv --only lgbm:video --save lgbm:video=video_model.pkl   # video-only model
-venv_ml/bin/python Code/ML/p7_final_test.py               # ONE-TIME final test -> 07_test/test_report_event_model.txt
-venv_ml/bin/python Code/ML/ride_report.py --check         # score all labelled rides + experienced-rider check
-venv_ml/bin/python Code/ML/ride_report.py --check --scoring relative   # same with the old relative-only scoring
-venv_ml/bin/python Code/ML/ride_report.py --rebuild-baseline          # after retraining
-venv_ml/bin/python Code/ML/p3_review_list.py              # labels worth re-checking on video
+venv_ml/bin/python Code/ML/p4_build_dataset.py
 ```
 
-### Demo / Raspberry Pi
+Windows contain 156 samples (1.5 s), spaced by 52 samples (0.5 s). Ordinary labels come from the centre, with at least 60% purity for training; a bump within ±0.4 s of the centre overrides the ordinary label. Gap windows are excluded from training/evaluation and vibration bump windows are masked.
+
+`common/features.py` computes channel mean/std/min/max/range; jerk, high-pass vertical/pitch statistics and bump-energy shape; heading/speed context at 3, 6 and 12 s; and optical-flow motion/context statistics. DINO alternatives add scene-change features and 16-component PCA of window embedding means. Dataset outputs are `04_dataset/windows_T156.npz` and its metadata CSV.
+
+### 5. Train and select
+
 ```bash
-venv_ml/bin/python Code/ML/stream_infer.py --replay run_20261018T174914 [--realtime]   # live-style printout
-venv_ml/bin/python Code/ML/bench_pi.py                    # latency; run this on the Pi too
+venv_ml/bin/python Code/ML/p5_train.py
 ```
 
-### Where to look
-| what | file |
+This overwrites model/experiment artifacts. It compares LightGBM sensor, sensor+flow, sensor+video and video variants, plus sensor and fusion Transformers. The default performs grouped four-fold CV for LightGBM; `--cv-kinds` can include Transformer runs. PCA and normalisation are fitted on training data. Class weights compensate for imbalance; validation supports early stopping.
+
+The recorded architecture log has 14 training and four validation rides. Selection requires a video-using model and ranks by CV macro-F1 where available. Sensor-only CV macro-F1 was 0.695, sensor+flow 0.680, sensor+video 0.662 and video-only 0.626. Thus sensor+flow is the selected video-using configuration, not the winner of every comparison. See `05_models/selected.json`, `comparison_T156.csv` and `train_arch_compare.log`.
+
+Ride-level grouping avoids overlap leakage from random window splits. Some folders represent halves of original rides; independence by original session/rider/route requires further auditing. The U-turn ablation retains six classes; its five-class accuracy gain did not exceed the code's removal criterion.
+
+### 6. Final test
+
+```bash
+venv_ml/bin/python Code/ML/p7_final_test.py
+```
+
+This evaluates saved models and overwrites `07_test` outputs. `--retrain` fits on train+validation; adding `--save` also overwrites model pickles. The checked-in final report records this retrained case. Treat the named test set as held out for model selection; repeated tuning against test results invalidates that interpretation. Source comments referring to four test rides predate the current ten-ride split.
+
+### 7. Postprocess predictions
+
+`common/events.py` smooths three-window predictions while preserving bumps, merges intervals and filters short events. Within a turn bout, heading change ≥140° promotes the bout only if the model already predicted a U-turn there; a U-turn below 90° is demoted to left/right. These sensor-heading thresholds differ from camera-only visual-rotation thresholds.
+
+## Inference, reports and annotation
+
+```bash
+venv_ml/bin/python Code/ML/predict_ride.py run_<timestamp>
+venv_ml/bin/python Code/ML/predict_ride.py run_<timestamp> --model sensor_model.pkl
+venv_ml/bin/python Code/ML/predict_ride.py run_<timestamp> --model video_model.pkl
+venv_ml/bin/python Code/ML/ride_report.py run_<timestamp> --no-proximity
+venv_ml/bin/python Code/ML/annotate_video.py run_<timestamp> --start 40 --seconds 40
+venv_ml/bin/python Code/ML/annotate_full_ride.py run_<timestamp> --start 40 --seconds 40
+```
+
+| Output | Location |
 |---|---|
-| final accuracy | `ml_outputs/07_test/test_report_event_model.txt` |
-| video detectors before/after | `ml_outputs/02_prelabels/video_detector_report.txt` |
-| model comparison | `ml_outputs/05_models/comparison_T156.csv` |
-| ride reports + score check | `ml_outputs/10_reports/<run>/report.md`, `ml_outputs/10_reports/score_check.md` |
-| old relative-only scores | `ml_outputs/10_reports_relative/score_check.md` |
+| Main event intervals and timeline | `ml_outputs/09_predictions/<run>/` |
+| Sensor/video alternative predictions | `09_predictions_sensor/`, `09_predictions_video/` |
+| Score report, JSON, event metrics and timeline | `ml_outputs/10_reports/<run>/` |
+| Event annotation | `ml_outputs/demo_video/<run>_annotated.mp4` |
+| Full annotation with object boxes and CSVs | `ml_outputs/demo_video/<run>/` |
 
----
+`annotate_video.py` overlays model/reference/rule events and telemetry. `annotate_full_ride.py` adds YOLO boxes and IDs (default 5 FPS detection; `--no-objects` skips them). These rendered demonstrations are postprocessed artifacts, not proof of live camera inference. See [Demos](../../Demos/README.md).
 
-# Full pipeline (Phases 2d–9)
+## Quality score
 
-Recognises **straight, stop, left_turn, right_turn, u_turn, speed_breaker** from the
-IMU (104 Hz) + GPS (1 Hz) + camera (30 fps) of a ride. Everything lives in `Code/ML/`.
-Generated files go to `ml_outputs/`. Results and reports there are tracked in git; the large caches
-(`04_dataset/`, `06_video/`, `demo_video/`) are git-ignored. The raw recordings in `runs/` (`imu.csv`,
-`gps.csv`, `camera.pts`, video) are never modified; the pipeline only adds files next to them
-(sync files from `sync_processor.py`, and `imu_gps_labelled2.csv` with the hand-verified labels).
+`ride_report.py` uses predictions from the chosen model, then `common/scoring.py` measures straight-riding jerk, GPS-derived braking/starting acceleration, speed×yaw lateral g, steering-rate derivatives, and bump speed/jolt. Optional `common/proximity.py` estimates object distances from assumed real heights and boxes, and TTC from tracks and flow divergence. Scene scanning defaults to 3 FPS on laptop and 1 FPS during Pi finalisation.
 
-## 1. One-time setup
+Default `safety` scoring uses:
 
-The old `venv/` is broken (it was created for Python 3.12 but now points at 3.14 and has no pip),
-so the ML code has its own environment, `venv_ml/` (CPU-only PyTorch, about 2 GB):
+| Category | Weight |
+|---|---:|
+| Smoothness | 0.30 |
+| Braking | 0.25 |
+| Starting | 0.10 |
+| Turns | 0.20 |
+| Speed breakers | 0.15 |
 
-```bash
-cd ~/College/Semester3/ESW/esw-m26-46_technomagic
-uv venv -p python3.12 venv_ml
-uv pip install --python venv_ml --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu -r Code/ML/requirements.txt
-```
+Braking/starting use comfortable/harsh limits of 0.15/0.30 g; lateral turn acceleration uses 0.20/0.35 g. Comfortable values score 8.5, with gentler values approaching 10. Relative metrics compare against `models/quality_baseline.json` (28 rides, predicted events), using a same-vehicle baseline when sufficient data exists; their maximum is 9.5. The loader can fall back to the pooled baseline for an unknown vehicle/date.
 
-The videos are read from the repo's `runs/<run>/` (the `.h264` and `camera.pts` files).
-If they live somewhere else, set `export ESW_RUNS_VIDEO=/path/to/runs` (or change `paths.runs_video` in `config.yaml`).
+Within a metric, event weight is `1 + ((10 - score)/2)^2`. Metric scores form category scores; category weights are renormalised when missing. Harsh measurements subtract 0.25 each (maximum 2); critical measurements subtract 1.5 each, with caps of 4 for one critical moment and 2.5 for two or more. Counts are scored measurement moments, not necessarily distinct physical incidents. Fewer than three measurable categories marks a score partial.
 
-## 2. Run everything
+Turn entry speed, road texture and normalised forward clearance are information only. Absolute limits and monocular proximity estimates need independent validation. These are heuristic quality scores, not certified safety labels or supervised quality predictions.
 
 ```bash
-bash Code/ML/run_all.sh
+venv_ml/bin/python Code/ML/ride_report.py --check
+venv_ml/bin/python Code/ML/ride_report.py --check --scoring relative
+# Replaces the baseline using all currently included labelled rides:
+venv_ml/bin/python Code/ML/ride_report.py --rebuild-baseline
 ```
 
-Or run one step at a time. Each script prints what it is doing.
+Update `quality.vehicles` for new vehicles/dates. Relative quality benchmarking uses all baseline rides and is separate from held-out event-classifier evaluation.
 
-| Step | Command | Time | What you get |
-|---|---|---|---|
-| 1 | `venv_ml/bin/python Code/ML/p1_inspect_data.py --runs runs` | 1 min | `ml_outputs/01_inspect/` (teammate's Phase 1) |
-| 2 | `venv_ml/bin/python Code/ML/p2_video_features.py` | 20–40 min the first time, then cached | `ml_outputs/06_video/`: optical flow + DINOv2 per ride, on true frame times |
-| 2c | `venv_ml/bin/python Code/ML/p2_video_crosscheck.py` | 5–10 min | `ml_outputs/02_prelabels/video_detector_report.txt`: before/after for **every** video event type; tuned thresholds in `models/video_detector_params.json` |
-| 4 | `venv_ml/bin/python Code/ML/p4_build_dataset.py` | 1 min | `ml_outputs/04_dataset/`: 1.5 s windows, features, labels, split |
-| 5/6 | `venv_ml/bin/python Code/ML/p5_train.py` | 10–30 min | `ml_outputs/05_models/`: comparison table, confusion matrices, `models/event_model.pkl` |
-| 7 | `venv_ml/bin/python Code/ML/p7_final_test.py` | 1 min | `ml_outputs/07_test/test_report_event_model.txt`: **final accuracy** |
-| 10 | `venv_ml/bin/python Code/ML/ride_report.py runs/run_20261018T174914` | 15 s per ride | `ml_outputs/10_reports/<run>/report.md`: **riding-quality score 1–10**, per-category scores, tips, worst moments |
-| 9 | `venv_ml/bin/python Code/ML/predict_ride.py run_20261018T174914` | 1 min per ride | `ml_outputs/09_predictions/<run>/events.csv` + `timeline.png` |
-| 8 | `venv_ml/bin/python Code/ML/stream_infer.py --replay run_20261018T174914` | about real time | live-style event printout (ring buffer) |
-| 8 | `venv_ml/bin/python Code/ML/bench_pi.py` | 1 min | latency numbers. **Run this on the Pi too** |
-
-Every threshold and setting (window length, split, model size, U-turn degrees, …) is in
-`Code/ML/config.yaml`.
-
-## 3. What each step does (plain English)
-
-1. **Clean the signals.** The IMU is resampled to an exact 104 Hz grid and low-pass filtered.
-   It is then rotated into the bike's frame, using gravity while standing for "up" and the GPS
-   acceleration for "forward", which gives forward/sideways/up acceleration and roll/pitch/yaw rate.
-   Turning rate = yaw rate. Heading change = integrated yaw.
-2. **Video.** Each video is decoded once. Every frame gets its true time from `camera.pts`, which fixes
-   the 6–12 s drift caused by dropped frames.
-   - Ananya's optical-flow analyser (`Code/src/visual_motion.py`, unchanged) gives camera yaw/pitch
-     rate at 10 fps. It is cheap enough for the Pi.
-   - A frozen DINOv2-small image model turns 5 frames per second into 384-number "scene descriptions".
-3. **Windows.** Each ride is cut into 1.5 s windows, one every 0.5 s.
-   - A window counts as `speed_breaker` if a bump lies within ±0.4 s of its centre. Otherwise it takes
-     the label at its centre.
-   - Windows with an IMU gap are not used.
-   - The 6 vibration rides are used for training only, and never for bumps.
-4. **Models**, compared on the validation rides and with 4-fold cross-validation by ride:
-   - LightGBM on hand-made features: sensor-only, sensor + optical flow, sensor + all video, video-only.
-   - The paper2 Transformer (TST): sensor-only, and fusion with optical flow + DINOv2 frames.
-     The fusion version uses video dropout, so it still works when the camera fails.
-5. **Selection.** Video is a requirement, so the final model is the video-using model with the best
-   cross-validated macro-F1. The sensor-only result is reported next to it, so you can see what the
-   camera adds.
-6. **Events.** Window guesses are smoothed by majority vote and merged into intervals. Then the
-   **U-turn rule** runs on each turn bout:
-   - total heading change ≥ 140° → `u_turn`
-   - an `u_turn` with < 90° → `left_turn` / `right_turn`
-7. **Test.** The 10 hand-labelled test rides are used once, at the end. That is the number for the presentation.
-
-## 4. Live on the Pi
-
-Copy these to the Pi:
-- `Code/ML/` (including `models/event_model.pkl`)
-- `Code/src/`
-
-Then install on the Pi:
+## Live Pi and replay
 
 ```bash
-pip install numpy scipy pandas pyyaml lightgbm opencv-python-headless
+python3 Code/DataCollector/sensor_logger.py --duration 300 --live-model
+venv_ml/bin/python Code/ML/stream_infer.py --replay run_<timestamp> --realtime
+venv_ml/bin/python Code/ML/live_ride.py --simulate runs/run_<timestamp> --speed 10
+venv_ml/bin/python Code/ML/bench_pi.py
 ```
 
-Add torch + transformers too, if the chosen model uses DINOv2.
+`live_ride.py` defaults to sensors only, follows the growing CSV, calibrates for approximately 30 s and classifies every 0.5 s using a nominal 20 s ring buffer. Approximately 6.5 s of deliberate lag supplies centred context. Events can take longer to finish. It writes provisional reports every 60 s by default, then a final batch report and optional video scene scan after recording. Controlled uploads require the final marker and complete artifacts.
 
-`stream_infer.py` keeps the last 20 s of IMU in a ring buffer and classifies every 0.5 s.
-It reports each event 6.5 s after the moment, because the model needs to see the whole turn.
-`--replay <run>` runs the identical code on a recorded ride, for the demo.
+`stream_infer.py --live` is an unfinished direct-driver integration stub; use the collector with `--live-model` for the implemented live workflow. Replay can use cached video features; it does not demonstrate live extraction. `bench_pi.py` measures classifier/flow/DINO stages on the machine where invoked; its streaming path uses cached video features. No end-to-end Pi throughput or zero-latency warning guarantee follows from the script alone.
 
-## 5. Video event detectors (Ananya's `Code/main.py` pipeline): all events tuned
+## Reproduction cautions
 
-Every threshold in `Code/src/*_detector.py` was hand-picked, so each event type came out
-"too many" on some roads and "too few" on others. `p2_video_crosscheck.py` fixes this with data.
-It keeps her detector logic unchanged and only chooses the numbers.
+`run_all.sh` is a historical orchestration script, not a read-only analysis command. It tunes camera settings, rebuilds datasets, retrains/overwrites models, evaluates tests, regenerates the video model and rebuilds quality baselines. Its explicit prediction ride list predates the current test split. Prefer the individual commands above with recorded configuration and input versions.
 
-- **Yaw calibration:** the camera's yaw rate is rescaled to match the IMU gyro. Her turn angles
-  assumed a 70° field of view, and leaning also distorts them.
-- **Stops / turns / U-turns:** a random search over her StopDetector and TurnDetector thresholds,
-  scored against the hand labels on the train rides.
-- **Speed bumps:** `AdaptiveSpeedBumpDetector` (added to `Code/src/speed_bump_detector.py`; her class
-  is kept). It scores each pitch "kick" against the local road-noise level of the surrounding 20 s,
-  ignores hard turns and standing still, and keeps one detection per crossing.
-  `bump_pr_curve.png` shows the too-many/too-few trade-off.
-- **Report:** `ml_outputs/02_prelabels/video_detector_report.txt` gives before vs after per event
-  type on the val/test rides.
-
-To use the tuned settings in her pipeline:
-
-```bash
-python Code/main.py --video <camera.h264> --pts <camera.pts>
-```
-
-- `--pts` makes it use the true frame times (fixes the 6–12 s drift).
-- It loads `Code/ML/models/video_detector_params.json` automatically.
-- `--untuned` brings back the original thresholds, and `--legacy-bumps` brings back her bump detector.
-
-## 6. Riding-quality score (1–10) and post-ride report
-
-```bash
-venv_ml/bin/python Code/ML/ride_report.py runs/run_20261018T174914
-```
-
-This follows the project spec ("Riding quality" in `Presentation/ESW_progress.pdf`).
-
-1. Events are recognised.
-2. Each event is measured:
-   - **smoothness:** jerk while riding straight;
-   - **braking:** peak deceleration before stops;
-   - **starting:** peak acceleration after stops;
-   - **turns:** sideways g-force, steering jerk, and entry speed (entry speed is shown, not scored);
-   - **speed breakers:** crossing speed, vertical jolt.
-3. Each measurement is scored 1–10 (`config.yaml` → `quality:`):
-   - **Braking, starting and turn g-force use absolute limits:** 10 at or below the "fine" limit,
-     1 at or above the "harsh" limit. The report also counts harsh events per km.
-   - **Smoothness, steering jerk and speed-breaker measurements are relative:** they are compared
-     with the same measurement over all events of the 28 rides in the score baseline (10 = smoother than all,
-     5 = typical, 1 = rougher than all). Vehicle-dependent measurements are compared only with
-     rides on the same scooter.
-4. The overall score is a weighted mean of the categories. On the 6 vibration rides, only braking
-   and starting can be measured, so their score is marked **PARTIAL** and not ranked.
-
-**Why hybrid and not purely relative:** with relative-only scoring, the rider the team named as
-experienced (`run_20261018T165607`) ranked 17/22. They ride faster and more decisively, yet are among
-the smoothest and the slowest over speed breakers. Relative scoring treats "different from the group"
-as "bad". With hybrid scoring they rank 7/16 among the fully measured rides.
-`ride_report.py --check` reproduces this (`--scoring relative` for the old way).
-
-The limits (0.15/0.30 g braking and starting, 0.20/0.35 g sideways) are assumptions based on car
-telematics, and GPS speed smooths short peaks. Please treat them as settings, not facts. The score is
-not validated against human ratings yet.
+The checkout omits raw video, DINO weights and large caches. Historical camera reports, score reports and script docstrings may reflect older settings. Exact reproduction needs matching data, dependencies, cache versions and training flags. Night/rain performance, unseen-rider generalisation, monocular distance accuracy and human agreement with quality scores are not established by the saved window metrics.

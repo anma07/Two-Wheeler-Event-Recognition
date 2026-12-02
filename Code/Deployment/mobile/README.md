@@ -33,4 +33,14 @@ flutter build apk --debug
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-You can also run **Build ride recorder APK** from GitHub Actions after the workflow is in your repository's default branch. Download and unzip the debug APK artifact.
+No APK-building GitHub Actions workflow is included in this checkout. Build the APK locally using the commands above.
+
+## Dependencies and report interpretation
+
+The phone talks to the RideControl API, not directly to the sensors. `API_URL` is a build/run default and the app also exposes a connection form. The emulator address `10.0.2.2` refers to the host machine; a physical phone needs a reachable LAN/HTTPS address or the documented USB reverse tunnel. The API, database and one Pi/simulated agent must remain available for a complete ride workflow.
+
+The app displays the server's report; it does not execute the event classifier. A simulated report checks the UI and transport only. A physical ride uses sensor-only live inference by default, followed by final batch analysis and optional camera proximity scanning. Wait for completed status before interpreting the score. The score is the main heuristic 1–10 scale, not the separate camera-only 0–100 score.
+
+The Android runner and build outputs are generated and git-ignored. The `.github/` directory currently contains Dependabot configuration, not an APK build workflow. No built or published APK is established by this checkout.
+
+[Ride Atlas](../../../ride-atlas/README.md) is a separate browser dashboard with its own account/device pairing. Its device key is not an APP_TOKEN for this Flutter app.
