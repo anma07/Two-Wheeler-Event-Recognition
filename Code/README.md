@@ -18,7 +18,7 @@ Run commands from the repository root, not from this directory. Begin with the [
 | `src/ride_quality_analyzer.py` | Standalone camera-only 0–100 score |
 | `main.py` | Camera-only pipeline and optional annotation |
 | `ML/` | Dataset building, learned classification, 1–10 scoring, reports and demos |
-| `Deployment/` | Pi services, API/agent and Android control app |
+| `Deployment/` | Pi recording service, and the RideControl API with its Pi agent for remote start/stop |
 
 ## Camera-only analysis
 

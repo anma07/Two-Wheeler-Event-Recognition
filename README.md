@@ -1,6 +1,6 @@
 # Two-wheeler driving event recognition and riding quality
 
-Embedded Systems Workshop (ESW), Team TechNoMagic. Faculty advisor: Dr. Deepak Gangadharan. Teaching assistant: Geethika Palla.
+Embedded Systems Workshop (ESW), Team TechNoMagic (Team 46). Faculty advisor: Dr. Deepak Gangadharan. Teaching assistant: Geethika Palla.
 
 | Member | Roll number |
 |---|---|
@@ -11,85 +11,98 @@ Embedded Systems Workshop (ESW), Team TechNoMagic. Faculty advisor: Dr. Deepak G
 
 ## What the system does
 
-A Raspberry Pi records an MPU-6500 IMU (target 104 Hz), NEO-6M GPS (approximately 1 Hz), and Camera Module 3 video (target 1920×1080 at 30 FPS). The software recognises `straight`, `stop`, `left_turn`, `right_turn`, `u_turn`, and `speed_breaker`, then measures riding dynamics and generates an explained 1–10 quality score.
+A Raspberry Pi mounted on a scooter records three sensors:
+
+| Sensor | Measures | Target rate |
+|---|---|---|
+| MPU-6500 IMU | Acceleration and rotation, 3 axes each | 104 Hz |
+| NEO-6M GPS | Position and speed | about 1 Hz |
+| Camera Module 3 Wide | Forward video, with a timestamp for every frame | 1920×1080 at 30 FPS |
+
+The software recognises six riding events: `straight`, `stop`, `left_turn`, `right_turn`, `u_turn` and `speed_breaker`. It then measures how each event was ridden and produces a 1–10 riding quality score with an explanation.
 
 ```text
-IMU + GPS + camera → timestamped recording → synchronisation
-    → cleaned signals + windowed sensor/video features
-    → LightGBM → smoothing and event intervals
-    → physical measurements + optional camera proximity analysis
+IMU + GPS + camera → timestamped recording → synchronisation onto one clock
+    → cleaned signals + 1.5 s windows with sensor and video features
+    → LightGBM classifier → smoothing into event intervals
+    → physical measurements per event (+ optional camera proximity analysis)
     → report.md / report.json / event_metrics.csv / timeline.png
 ```
 
-There are three distinct execution paths:
+The code can be run in three different ways:
 
-| Path | Implementation | Behaviour |
+| Path | Entry point | What it does |
 |---|---|---|
-| Main post-ride classifier | `Code/ML/predict_ride.py`, `ride_report.py` | Saved `event_model.pkl`: LightGBM with IMU, GPS and optical-flow features |
-| Live Pi monitoring | `Code/ML/live_ride.py` | Defaults to `sensor_model.pkl`; 30 s initial calibration and approximately 6.5 s classification lag; final batch report after recording |
-| Standalone camera analysis | `Code/main.py` | Optical-flow event rules, pretrained YOLO boxes, IoU tracking and a separate camera-only 0–100 quality score |
+| Main post-ride classifier | `Code/ML/predict_ride.py`, `Code/ML/ride_report.py` | Uses the saved `event_model.pkl`: LightGBM with IMU, GPS and camera optical-flow features. This is the main result of the project. |
+| Live monitoring on the Pi | `Code/ML/live_ride.py` | Uses `sensor_model.pkl` (IMU + GPS only) by default. Needs about 30 s of calibration at the start and reports each event about 6.5 s after it happens. Writes a full final report after the recording ends. |
+| Standalone camera analysis | `Code/main.py` | Camera only: optical-flow rules for events, pretrained YOLO object boxes with IoU tracking, and a separate camera-only 0–100 quality score. |
 
-DINOv2 embeddings and time-series Transformers were evaluated as alternatives. DINOv2 and YOLO are not inputs to the selected six-class event classifier. YOLO supports visualisation and optional proximity-based quality measurements.
+DINOv2 image embeddings and time-series Transformers were tested as alternatives but were not selected. DINOv2 and YOLO are **not** inputs to the selected six-class event classifier. YOLO is used for visualisation and for the optional proximity measurements in the quality score (distance and time to contact with people and vehicles ahead).
 
 ## Recorded evaluation
 
-The checked-in [final test report](ml_outputs/07_test/test_report_event_model.txt) evaluates 6,819 overlapping windows from ten test rides. These are saved experiment results, not a claim that every checkout has rerun the experiment.
+The checked-in [final test report](ml_outputs/07_test/test_report_event_model.txt) evaluates 6,819 overlapping windows from ten test rides that were not used for training or model selection. These numbers come from that saved run; cloning the repository does not re-run the experiment.
 
-| Metric | Sensors + optical flow | Sensors only |
-|---|---:|---:|
-| Raw window accuracy | 81.1% | 80.4% |
-| Postprocessed accuracy | 82.1% | 81.1% |
-| Postprocessed macro-F1 | 0.691 | 0.678 |
-| Bump events found | 80/106 | 66/106 |
-| Bump false alarms | 49 | 58 |
+| Metric                                   | Sensors + optical flow (final) | Sensors only |
+| ---------------------------------------- | -----------------------------: | -----------: |
+| Raw window accuracy                      |                          81.1% |        80.4% |
+| Accuracy after smoothing (postprocessed) |                          82.1% |        81.1% |
+| Macro-F1 after smoothing                 |                          0.691 |        0.678 |
 
-Selection used validation and grouped cross-validation; the chosen video-using configuration was then retrained on train + validation rides for the saved final test. Fusion does not improve every class or every split. See the [ML guide](Code/ML/README.md) for class metrics, methodology and limitations.
+
+The model was chosen using the validation rides and grouped cross-validation (grouped by ride). The chosen configuration, the best one that uses the camera, was then retrained on the train + validation rides and tested once on the ten test rides. Adding the camera does not improve every class or every split. See the [ML guide](Code/ML/README.md) for per-class results, the method and the limitations.
 
 ## Repository map
 
-| Directory | Contents |
-|---|---|
-| [Code](Code/README.md) | Collection, camera analysis, ML, testing and deployment |
-| [runs](runs/) | Telemetry, timestamps, labels and run metadata |
-| [ml_outputs](ml_outputs/) | Saved evaluation results and generated reports |
-| [ride-atlas](ride-atlas/README.md) | Account-based report dashboard and Pi bridge |
-| [CAD](CAD/README.md) | Enclosure designs and STL generator |
-| [Resources](Resources/README.md) | Reference manuscripts and hardware design sources |
-| [Demos](Demos/README.md) | How to generate and explain demonstration videos |
-| [Presentation](Presentation/README.md) | Available presentation artifacts and evaluation outline |
+| Directory                              | Contents                                                       |
+| -------------------------------------- | -------------------------------------------------------------- |
+| [Code](Code/README.md)                 | Data collection, camera analysis, ML, testing and deployment   |
+| [runs](runs/)                          | Recorded rides: telemetry, timestamps, labels and run metadata |
+| [ml_outputs](ml_outputs/)              | Saved evaluation results and generated reports                 |
+| [ride-atlas](ride-atlas/README.md)     | Web dashboard with user accounts for viewing ride reports      |
+| [Resources](Resources/README.md)       | Reference papers and third-party case designs                  |
+| [Demos](Demos/README.md)               | How to generate and explain demonstration videos               |
+| [Presentation](Presentation/README.md) | Presentation slides and evaluation outline                     |
 
-## Record and analyse
+## Record and analyse a ride
 
-Run commands from the repository root. First follow [setup.md](setup.md) and the [hardware guide](Code/DataCollector/setup.md) for wiring, OS interfaces, calibration and collector dependencies. For model dependencies use the separate [ML environment instructions](Code/ML/README.md#environment).
+Run all commands from the repository root. First follow [setup.md](setup.md) and the [hardware guide](Code/DataCollector/setup.md) for wiring, enabling the Pi's interfaces, sensor calibration and the collector's dependencies. The ML code needs its own environment: see [ML environment](Code/ML/README.md#environment).
 
 ```bash
-# On the configured Pi, using its collector/ML environment:
-python3 Code/DataCollector/sensor_logger.py --preflight
+# On the Pi, in its collector/ML environment:
+python3 Code/DataCollector/sensor_logger.py --preflight     # check the sensors
 python3 Code/DataCollector/sensor_logger.py --duration 300 --gps-lock-timeout 180 --live-model
 
-# After copying a ride to this machine, in the ML environment:
+# On a laptop, after copying the ride folder into runs/, in the ML environment:
 venv_ml/bin/python Code/DataCollector/sync_processor.py runs/run_<timestamp>
 venv_ml/bin/python Code/ML/ride_report.py run_<timestamp>
-# Skip optional YOLO proximity scanning:
+# To skip the optional YOLO proximity scan (faster):
 venv_ml/bin/python Code/ML/ride_report.py run_<timestamp> --no-proximity
 ```
 
-Replace `<timestamp>` with an actual folder suffix. Reports are written to `ml_outputs/10_reports/<run>/`. The collector's live workflow writes its reports inside the run directory. Do not run training scripts merely to analyse a new ride.
+Replace `<timestamp>` with the actual folder name. `ride_report.py` writes to `ml_outputs/10_reports/<run>/`. When recording with `--live-model` on the Pi, the live and final reports are written inside the ride's own folder instead. You do not need to run any training script to analyse a new ride.
 
 ## Data and timing
 
-Raw camera videos and large regenerated feature caches are git-ignored; obtain matching videos separately. Set `ESW_RUNS_VIDEO` to their parent directory if they are outside `runs/`. Keep each video's matching `camera.pts` and sensor data together. No raw camera videos are included in this checkout.
+Raw camera videos and large regenerated feature caches are not in git (they are too large). Get the matching videos separately. If they are not inside `runs/`, set `ESW_RUNS_VIDEO` to the folder that contains them. Always keep each video with its matching `camera.pts` file and sensor data. No raw camera videos are included in this repository.
 
-Camera PTS preserves gaps caused by dropped frames. Newer runs use camera sensor metadata; older runs use estimated anchors with recorded uncertainty. Nanosecond clock representation does not imply nanosecond or microsecond synchronisation accuracy. See each run's `sync_report_v2.json`.
+`camera.pts` stores the real timestamp of every frame, so frames dropped by the camera show up as gaps instead of shifting the video against the sensors. Newer rides use the camera's own sensor timestamps; older rides use estimated start times, and their uncertainty is recorded. Timestamps are stored in nanoseconds, but this does not mean the sensors are aligned to nanosecond or microsecond accuracy. The measured accuracy for each ride is in its `sync_report_v2.json`.
 
-## Riding quality and limits
+## Riding quality score and limitations
 
-The default `safety` score combines fixed acceleration/proximity limits with comparisons against the saved 28-ride baseline, gives bad measurements extra weight, and applies harsh/critical penalties and caps. Road texture, turn entry speed and normalised forward clearance are informational in the current configuration. Missing measurements can produce a partial score.
+The default safety score:
 
-The score is a configurable engineering heuristic, not a safety certification or a model validated against independent expert rider ratings. GPS is approximately 1 Hz; interpolation does not recover short speed transients. Camera distances are monocular estimates using assumed object heights. Weather, night-time and unseen-rider generalisation require additional evaluation.
+- compares braking, acceleration, turning and proximity against fixed limits,
+- compares jerk and speed-breaker measurements against a saved baseline of all 28 recorded rides,
+- gives badly ridden events extra weight in the average,
+- subtracts points for harsh and critical moments, and caps the score after a critical moment.
 
-## Deployment and AI assistance
+Road texture, turn entry speed and forward clearance are shown in the report for information but do not affect the score. If some categories cannot be measured, the score is marked as partial.
 
-Use the [deployment guide](Code/Deployment/README.md) for standalone systemd recording, the Flutter/RideControl stack, or Ride Atlas. Run one recording/control agent per Pi.
+The score is a configurable engineering heuristic. It is not a safety certification, and it has not been validated against ratings from expert riders. GPS updates only about once per second, and interpolation cannot recover short changes in speed. Camera distances are estimates from a single camera using assumed object heights. Performance at night, in rain and with new riders has not been evaluated.
 
-Repository resources disclose Codex, Claude and Gemini assistance with the collection workflow. Documentation was also reviewed with Codex against checked-in source and experiment artifacts. No public conversation archive is included. See [Resources](Resources/README.md) for attribution; model training and physical validation remain separate from AI-assisted implementation.
+## Deployment and Use of AI tools
+
+See the [deployment guide](Code/Deployment/README.md) for running the recorder as a systemd service on the Pi, and [Ride Atlas](ride-atlas/README.md) for the report dashboard. Run only one recording or control agent on a Pi at a time.
+
+We used AI assistants (Claude, Codex and Gemini) for help writing and debugging code, including the data-collection workflow, running comparison experiments, and drafting and reviewing documentation against the source code and saved results. No conversation logs are included in this repository. The hardware was built, every ride was recorded, and every test label was checked against video by the team. Model training results and physical measurements come from our own runs, not from AI-generated text. See [Resources](Resources/README.md) for attribution of reference papers and third-party designs.

@@ -1,8 +1,6 @@
 # Deployment
 
-For app-controlled rides, start with the [RideControl guide](RideControl/README.md) to run the API, database and Pi agent. Then follow the [mobile guide](mobile/README.md) to connect the Flutter app and build the APK.
-
-To record a ride directly through systemd, use [sensor-collector.service.example](sensor-collector.service.example) and the instructions below. Run only one collector on a Pi at a time.
+To record a ride directly on the Pi through systemd, use [sensor-collector.service.example](sensor-collector.service.example) and the instructions below. To start and stop rides from the [Ride Atlas](../../ride-atlas/README.md) dashboard, follow its [Pi bridge guide](../../ride-atlas/pi/README.md). The [RideControl guide](RideControl/README.md) covers the team API that the bridge's agent is based on. Run only one collector on a Pi at a time.
 
 ## 1. Configure the Service File
 
@@ -67,11 +65,11 @@ sudo systemctl stop sensor-collector.service
 
 | Mode | Guide | Control and storage |
 |---|---|---|
-| Standalone service | This page | Fixed-duration logger on the Pi |
-| Flutter + RideControl | [RideControl](RideControl/README.md), [mobile](mobile/README.md) | Shared-team FastAPI/PostgreSQL service, app token and Pi token |
-| Ride Atlas | [dashboard](../../ride-atlas/README.md), [Pi bridge](../../ride-atlas/pi/README.md) | Account-based dashboard and paired device key |
+| Standalone service | This page | Fixed-duration logger on the Pi; recordings and reports stay on the Pi |
+| Ride Atlas | [dashboard](../../ride-atlas/README.md), [Pi bridge](../../ride-atlas/pi/README.md) | Start/stop from the browser with your account; the Pi uses a paired device key and uploads the final report to your account |
+| RideControl | [RideControl](RideControl/README.md) | Rides started and stopped through a FastAPI + PostgreSQL service (team API token and a separate Pi token); the final report is uploaded to the service |
 
-The two app stacks are alternative control paths. They reuse the collector and ML implementation; do not run both agents or the standalone collector simultaneously on one Pi.
+All paths use the same collector and ML code. Run only one of them on a Pi at a time (one agent, or the standalone service). Ride Atlas can also display a report recorded any other way: import its `report.json` (and optionally `events.csv`, `event_metrics.csv`, `report.md`) from the ride folder.
 
 ## Interpreter, finalisation and artifacts
 

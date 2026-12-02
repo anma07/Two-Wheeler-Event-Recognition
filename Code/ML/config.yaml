@@ -28,7 +28,8 @@ events:
     interval_padding_s: 0.5
 
 # ---------------------------------------------------------------------------
-# ML pipeline settings (Phases 2d-9). The rule thresholds above (events:) are used by p2_rule_labels.py.
+# ML pipeline settings (Phases 2d-9). The event definitions above (events:) document the label rules; the same
+# turn / U-turn limits are used by common/sensor_turns.py for the turn drafts.
 # Paths are relative to the repository root unless absolute.
 # ---------------------------------------------------------------------------
 paths:
@@ -66,10 +67,9 @@ split:
   # before 19 Nov: val 170013 175118 163617 172449 | test 172454 174457 164655 174914
   # everything else that is labelled -> train
 
-# Labelled rides left out of training/testing (files are kept). 19 Nov 2026: IMU+GPS rule labels (auto_label.py) on
-# these rides are unreliable - the speed-breaker rule fired on 23-74 % of windows (real rides 2-9 %) and made the
-# model see speed breakers everywhere (test accuracy 81.8 % -> 59.7 %). Check them on video before using them.
-exclude_runs: [run_20261113T143448, run_20261113T171736, run_20261116T150235, run_20261116T172900]
+# Labelled rides left out of training/testing. (2 Dec 2026: the four rides with unreliable automatic labels were
+# removed from runs/, so the list is empty.)
+exclude_runs: []
 
 # Unlabelled medium-length runs (G11). We predict events on them (pseudo-labels for review);
 # they are NOT used for training unless reviewed.

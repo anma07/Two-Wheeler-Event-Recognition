@@ -15,8 +15,8 @@ Bibliographic entries above reproduce repository attribution; they are not an in
 
 The project retains IMU samples, GPS sentence timing, camera PTS and run metadata for later synchronisation. The selected classifier is LightGBM with sensor and optical-flow features. Transformer and DINOv2 experiments are alternatives, so paper motivation should not be presented as evidence that the selected model implements an entire published architecture or reproduces paper results.
 
-See [ML documentation](../Code/ML/README.md), [hardware setup](../Code/DataCollector/setup.md) and [CAD](../CAD/README.md). Saved project metrics are in `ml_outputs/07_test/`, separately from the reference papers.
+See [ML documentation](../Code/ML/README.md) and [hardware setup](../Code/DataCollector/setup.md). Saved project metrics are in `ml_outputs/07_test/`, separately from the reference papers.
 
-## AI assistance disclosure
+## Use of AI tools
 
-The repository records Codex, Claude and Gemini assistance with the collection workflow. Codex also assisted with reviewing repository documentation against source and saved artifacts. No public prompt/conversation archive is included; do not invent conversation URLs. Hardware measurements, model evaluation and attribution checks must be assessed through their own evidence rather than inferred from AI-generated prose.
+We used AI assistants (Claude, Codex and Gemini) for help writing and debugging code, including the data-collection workflow, running comparison experiments, and drafting and reviewing documentation against the source code and saved results. No conversation logs are included in this repository. The hardware was built, every ride was recorded, and every test label was checked against video by the team. Model training results and physical measurements come from our own runs, not from AI-generated text.

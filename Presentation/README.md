@@ -32,6 +32,5 @@ Source: [final test report](../ml_outputs/07_test/test_report_event_model.txt). 
 - Main score: heuristic 1–10 safety/comfort score; separate camera-only score is 0–100.
 - Camera timing: timestamp precision is not synchronisation accuracy; use run-specific uncertainty.
 - Camera bump rules: detect crossing response, not a speed breaker's position ahead.
-- CAD performance: isolation/EMI reduction are design goals unless measurements establish their effect.
 
 See [Demos](../Demos/README.md) for a two-minute camera script and rendering commands, and [ML](../Code/ML/README.md) for implementation detail. No public presentation or demo-video URL has been supplied in the repository.

@@ -64,16 +64,17 @@ Synchronise the actual folder containing the ride data. The ML loader discovers 
 
 ### 1. Inspect, synchronise and review labels
 
-`p1_inspect_data.py` inventories data quality. `p2_rule_labels.py` proposes sensor-rule labels; these are not ground truth. `video_prelabel.py` proposes video intervals. A human corrects intervals into `runs/<run>/labels_verified.csv`, then `labels_from_video.py` maps their video times to per-sample sensor labels in `imu_gps_labelled2.csv`. Unlisted intervals become straight. `p3_review_list.py` ranks suspicious labels for review.
+`p1_inspect_data.py` inventories data quality. `video_prelabel.py` drafts events (camera detectors for stops and speed breakers, gyro for turns) into `labels_draft.csv`, and `make_verify_video.py` renders a verify video with the true ride time burned in. A human corrects intervals into `runs/<run>/labels_verified.csv`, then `labels_from_video.py` maps their video times to per-sample sensor labels in `imu_gps_labelled2.csv`. Unlisted intervals become straight.
 
 ```bash
 venv_ml/bin/python Code/ML/p1_inspect_data.py --runs runs
-venv_ml/bin/python Code/ML/p2_rule_labels.py --runs runs --run run_<timestamp>
+venv_ml/bin/python Code/ML/video_prelabel.py --drafts-only
+venv_ml/bin/python Code/ML/make_verify_video.py run_<timestamp>
 venv_ml/bin/python Code/ML/labels_from_video.py run_<timestamp> --check-only
 venv_ml/bin/python Code/ML/labels_from_video.py run_<timestamp>
 ```
 
-The label commands add derived files to ride folders. The configuration excludes four rides with unreliable automatic bump labels. Six vibration-affected rides are designated for training, with bump windows masked. Run inventory and quality reports are historical snapshots, not the current training-set count.
+The label commands add derived files to ride folders. Only rides whose labels were checked (or the original labelled set) are kept in `runs/`; four rides with unreliable automatic labels were removed. Six vibration-affected rides are designated for training, with bump windows masked. Run inventory and quality reports are historical snapshots, not the current training-set count.
 
 ### 2. Clean signals and estimate axes
 
