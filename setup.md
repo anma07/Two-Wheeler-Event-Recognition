@@ -2,7 +2,7 @@
 
 Run shell commands from the repository root. For a first ride, wire the sensors, configure the Pi, run the diagnostics, then record and review the ride. The systemd section covers unattended recording. The ML section includes the environment for the saved models, report generation, replay and optional retraining.
 
-## Hardware Pinout & Wiring
+## Hardware pinout and wiring
 
 | Sensor / Module | Sensor Pin | Raspberry Pi Pin | Interface / Bus | Details |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ hostname -I
 
 If the team specifically needs **RealVNC** rather than the built-in WayVNC server, select `Advanced Options -> Wayland -> X11` in `raspi-config`, reboot, then install `realvnc-vnc-server` as documented by RealVNC. Do not expose VNC port 5900 directly to the public internet; use only the hotspot/LAN or a VPN.
 
-The collector now writes `status.json` inside each run directory once per second. It shows `waiting_for_gps`, `recording`, `stopping`, `complete`, or `failed`, plus GPS and camera health. This makes the state visible from VNC or over SSH without interrupting capture. A VNC window is for setup, preflight, and starting/stopping runs; do not operate a laptop or phone while riding.
+The collector now writes `status.json` inside each run directory once per second. It shows the current phase (`initializing`, `stationary_capture`, `calibration_checked`, `waiting_for_gps`, `recording`, `stopping`, `finalizing`, then `complete`, `stopped` or `failed`), plus GPS and camera health. This makes the state visible from VNC or over SSH without interrupting capture. A VNC window is for setup, preflight, and starting/stopping runs; do not operate a laptop or phone while riding.
 
 ---
 
@@ -84,7 +84,7 @@ python3 Code/Testing/imu_calibrate.py
 python3 Code/Testing/imu_calibrated.py
 ```
 
-### GPS Hardware Diagnostics & Satellite Signal Monitor
+### GPS diagnostics and satellite signal monitor
 Run the interactive diagnostic dashboard:
 ```bash
 python3 Code/Testing/gps_diagnostic.py
@@ -96,7 +96,7 @@ This displays:
 - Latitude, Longitude, Altitude, Speed (km/h & knots), Heading, and HDOP precision
 - System warnings if `serial-getty` is still intercepting the port.
 
-### Standalone GPS Logger
+### Standalone GPS logger
 ```bash
 python3 Code/Testing/gps_logger.py
 ```
@@ -112,20 +112,17 @@ bash Code/Testing/camera_test.sh
 
 `sensor_logger.py` logs the Camera, GPS, and MPU-6500 IMU simultaneously mapped to a single monotonic timebase (`time.monotonic_ns()`).
 
-### Preflight Check
+### Preflight check
 ```bash
 python3 Code/DataCollector/sensor_logger.py --preflight
 ```
 
-### Record a Synchronized Run
+### Record a synchronized run
 ```bash
 # Record for 60 seconds (default):
 python3 Code/DataCollector/sensor_logger.py --duration 60
 
-# Record for 5 minutes with specific GPS timeout:
-python3 Code/DataCollector/sensor_logger.py --duration 300 --gps-lock-timeout 90
-
-# Allow up to three minutes for an outdoor GPS fix:
+# Record for 5 minutes, allowing up to three minutes for an outdoor GPS fix:
 python3 Code/DataCollector/sensor_logger.py --duration 300 --gps-lock-timeout 180
 
 # Record without waiting for GPS fix (e.g. testing indoors):
@@ -143,16 +140,7 @@ python3 Code/DataCollector/sensor_logger.py --duration 60 --gps-lock-timeout 0
 
 The current processor writes `synchronized_dataset_v2.csv` (one row per frame), `imu_camera_synced_v2.csv` (one row per IMU sample with the nearest camera frame and interpolated GPS), and `sync_report_v2.json` (timing method, error bound and stream statistics). Read the report for the measured run before interpreting alignment error.
 
-Earlier datasets use these filenames and fields:
-
-1. **`synchronized_dataset.csv`**: **Master AI-Ready Dataset**. Rows are frame-synchronized at 30 FPS, containing:
-   - Video frame index (`frame_index`) and presentation timestamp (`frame_pts_ms`).
-   - Monotonic nanoseconds (`timestamp_mono_ns`), elapsed seconds (`elapsed_s`), and UTC time.
-   - Calibrated 3-axis accelerometer and gyroscope instantaneous readings (`ax_g`, `ay_g`, `az_g`, `gx_deg_s`, `gy_deg_s`, `gz_deg_s`) and magnitude vectors.
-   - Inter-frame window statistical aggregations (`ax_window_mean`, `accel_window_p2p_g` for road bump/vibration detection).
-   - Fused GPS telemetry (`gps_latitude`, `gps_longitude`, `gps_speed_kmh`, `gps_course_deg`, `gps_status`, `gps_sats_tracked`).
-   - Synchronization error field (`sync_error_ms`); 4.8 ms is roughly half an IMU sample period at 104 Hz.
-2. `imu_camera_synced.csv` associates the 104 Hz IMU samples with a matching camera frame (`camera_frame_idx`).
+Rides processed with the earlier version have `synchronized_dataset.csv` and `imu_camera_synced.csv` instead, with the same idea: one row per camera frame, and one row per IMU sample with its matching camera frame.
 
 The collector also saves these files in the run directory:
 
@@ -188,12 +176,12 @@ To replace only an existing review output, add `--overwrite`.
 
 ### Synchronization and audits
 
-#### Automated Synchronization Processing (on any run):
+#### Synchronize any run
 ```bash
 python3 Code/DataCollector/sync_processor.py "runs/$RUN"
 ```
 
-#### Run Multi-Sensor Synchronization Audit:
+#### Run the multi-sensor synchronization audit
 ```bash
 python3 Code/Testing/verify_sync.py "runs/$RUN"
 python3 Code/Testing/sync_and_camera_report.py "runs/$RUN"
@@ -262,7 +250,7 @@ Accuracy is over windows, not the percentage of complete manoeuvres found. Macro
 
 ## ML environment
 
-Use Python 3.12 and a dedicated environment. `Code/ML/requirements.txt` records the versions associated with the saved pickles. Installation availability is platform-dependent; the commands below are not an assertion that package installation has been freshly verified.
+Use Python 3.12 and a dedicated environment. `Code/ML/requirements.txt` records the versions associated with the saved pickles. Package availability depends on the platform, and these commands have not been re-tested on a fresh install.
 
 ```bash
 python3.12 -m venv venv_ml
@@ -436,6 +424,6 @@ venv_ml/bin/python Code/ML/bench_pi.py
 
 ## Reproduction cautions
 
-`run_all.sh` is a historical orchestration script, not a read-only analysis command. It tunes camera settings, rebuilds datasets, retrains/overwrites models, evaluates tests, regenerates the video model and rebuilds quality baselines. Its explicit prediction ride list predates the current test split. Prefer the individual commands above with recorded configuration and input versions.
+`Code/ML/run_all.sh` is a historical orchestration script, not a read-only analysis command. It tunes camera settings, rebuilds datasets, retrains/overwrites models, evaluates tests, regenerates the video model and rebuilds quality baselines. Its explicit prediction ride list predates the current test split. Prefer the individual commands above with recorded configuration and input versions.
 
 The checkout omits raw video, DINO weights and large caches. Historical camera reports, score reports and script docstrings may reflect older settings. Exact reproduction needs matching data, dependencies, cache versions and training flags. Night/rain performance, unseen-rider generalisation, monocular distance accuracy and human agreement with quality scores are not established by the saved window metrics.
