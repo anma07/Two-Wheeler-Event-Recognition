@@ -1,6 +1,9 @@
 # Python virtual environment
 venv/
 
+# macOS Finder metadata
+.DS_Store
+
 # Python cache files
 __pycache__/
 *.pyc
