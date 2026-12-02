@@ -56,4 +56,4 @@ Calibration and sensor diagnostics require the Pi and connected hardware. Consul
 
 ## Development and reproducibility
 
-Keep raw data unchanged, record derived outputs separately, preserve the ML dependency versions when loading pickles, and split ML evaluation by recording rather than randomly by overlapping windows. Source comments and historical outputs can describe earlier configurations; current configuration, implementation and the named final-test artifacts take precedence. No application code or physical hardware behaviour is validated merely by updating documentation.
+Keep raw data unchanged, record derived outputs separately, preserve the ML dependency versions when loading pickles, and split ML evaluation by recording rather than randomly by overlapping windows. Source comments and historical outputs can describe earlier configurations; current configuration, implementation and the named final-test artifacts take precedence.

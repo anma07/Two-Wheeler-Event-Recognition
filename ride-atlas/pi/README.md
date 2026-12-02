@@ -36,7 +36,7 @@ The live model defaults to `sensor_model.pkl`, needs approximately 30 s initial 
 
 ## Prerequisites and troubleshooting
 
-The cloud project needs the matching deployed `pi-control` function and schema; their source files are in `../supabase-functions/`. Source presence does not confirm deployment. The Pi needs the full repository because this script reuses `Code/Deployment/RideControl/agent.py`, plus the working collector/ML environment and matching saved models. See [hardware setup](../../setup.md) and [ML environment](../../Code/ML/README.md#environment).
+The cloud project needs the matching deployed `pi-control` function and schema; their source files are in `../supabase-functions/`. The Pi needs the full repository because this script reuses `Code/Deployment/RideControl/agent.py`, plus the working collector/ML environment and matching saved models. See [hardware setup](../../setup.md) and [ML environment](../../Code/ML/README.md#environment).
 
 - Pi stays offline: check outbound connectivity, the configured endpoint, agent logs and whether the key was replaced by a later pairing.
 - Recording fails: inspect hardware preflight, calibration, serial ownership and the per-ride collector log.

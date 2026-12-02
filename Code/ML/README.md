@@ -1,6 +1,6 @@
 # Riding-event ML and quality pipeline
 
-Commands below run from the repository root. This guide describes the checked-in implementation and names the saved experiment artifacts; it does not imply a fresh training or hardware run.
+Run commands from the repository root. Results quoted here come from the saved experiment files named in each section.
 
 ## Selected model and results
 
@@ -29,7 +29,7 @@ Accuracy is over windows, not the percentage of complete manoeuvres found. Macro
 
 ## Environment
 
-Use Python 3.12 and a dedicated environment. [requirements.txt](requirements.txt) records the versions associated with the saved pickles. Installation availability is platform-dependent; the commands below are not an assertion that package installation has been freshly verified.
+Use Python 3.12 and a dedicated environment. [requirements.txt](requirements.txt) records the versions associated with the saved pickles. Package availability depends on the platform.
 
 ```bash
 python3.12 -m venv venv_ml
@@ -92,7 +92,7 @@ venv_ml/bin/python Code/ML/p2_video_features.py --runs run_<timestamp> --no-dino
 
 The decoder uses each frame's PTS and sensor offset. It caches Farnebäck motion at approximately 10 FPS in `06_video/<run>_flow.csv` and frozen DINOv2-small 384-dimensional embeddings at approximately 5 FPS in `<run>_dino.npz`. Motion frames are 480×270; DINO input is configured at 280×154. Existing caches are reused unless `--force` is supplied. Regenerate caches when source timing or feature code changes.
 
-`p2_video_crosscheck.py` searches detector settings against training labels and writes comparison artifacts and detector parameter files. Running it overwrites settings. The saved `02_prelabels/video_detector_report.txt` is a historical four-test-ride experiment whose yaw settings differ from the current JSON. It does not validate the current camera rules. The current `AdaptiveSpeedBumpDetector` aliases the fixed biphasic-pitch detector; do not claim a separate local-noise adaptive implementation.
+`p2_video_crosscheck.py` searches detector settings against training labels and writes comparison artifacts and detector parameter files. Running it overwrites settings. The saved `02_prelabels/video_detector_report.txt` is a historical four-test-ride experiment whose yaw settings differ from the current JSON, so it does not describe the current camera rules. The current `AdaptiveSpeedBumpDetector` is the fixed biphasic-pitch detector under another name.
 
 ### 4. Build windows
 
@@ -114,7 +114,7 @@ This overwrites model/experiment artifacts. It compares LightGBM sensor, sensor+
 
 The recorded architecture log has 14 training and four validation rides. Selection requires a video-using model and ranks by CV macro-F1 where available. Sensor-only CV macro-F1 was 0.695, sensor+flow 0.680, sensor+video 0.662 and video-only 0.626. Thus sensor+flow is the selected video-using configuration, not the winner of every comparison. See `05_models/selected.json`, `comparison_T156.csv` and `train_arch_compare.log`.
 
-Ride-level grouping avoids overlap leakage from random window splits. Some folders represent halves of original rides; independence by original session/rider/route requires further auditing. The U-turn ablation retains six classes; its five-class accuracy gain did not exceed the code's removal criterion.
+Ride-level grouping avoids overlap leakage from random window splits. Some folders are halves of one original ride, so rides are not fully independent by session, rider or route. The U-turn ablation retains six classes; its five-class accuracy gain did not exceed the code's removal criterion.
 
 ### 6. Final test
 
@@ -122,7 +122,7 @@ Ride-level grouping avoids overlap leakage from random window splits. Some folde
 venv_ml/bin/python Code/ML/p7_final_test.py
 ```
 
-This evaluates saved models and overwrites `07_test` outputs. `--retrain` fits on train+validation; adding `--save` also overwrites model pickles. The checked-in final report records this retrained case. Treat the named test set as held out for model selection; repeated tuning against test results invalidates that interpretation. Source comments referring to four test rides predate the current ten-ride split.
+This evaluates saved models and overwrites `07_test` outputs. `--retrain` fits on train+validation; adding `--save` also overwrites model pickles. The checked-in final report records this retrained case. The test rides were not used for model selection. Source comments referring to four test rides predate the current ten-ride split.
 
 ### 7. Postprocess predictions
 
@@ -147,7 +147,7 @@ venv_ml/bin/python Code/ML/annotate_full_ride.py run_<timestamp> --start 40 --se
 | Event annotation | `ml_outputs/demo_video/<run>_annotated.mp4` |
 | Full annotation with object boxes and CSVs | `ml_outputs/demo_video/<run>/` |
 
-`annotate_video.py` overlays model/reference/rule events and telemetry. `annotate_full_ride.py` adds YOLO boxes and IDs (default 5 FPS detection; `--no-objects` skips them). These rendered demonstrations are postprocessed artifacts, not proof of live camera inference. See [Demos](../../Demos/README.md).
+`annotate_video.py` overlays model/reference/rule events and telemetry. `annotate_full_ride.py` adds YOLO boxes and IDs (default 5 FPS detection; `--no-objects` skips them). These videos are rendered after the ride; the camera is not processed live. See [Demos](../../Demos/README.md).
 
 ## Quality score
 
@@ -167,7 +167,7 @@ Braking/starting use comfortable/harsh limits of 0.15/0.30 g; lateral turn accel
 
 Within a metric, event weight is `1 + ((10 - score)/2)^2`. Metric scores form category scores; category weights are renormalised when missing. Harsh measurements subtract 0.25 each (maximum 2); critical measurements subtract 1.5 each, with caps of 4 for one critical moment and 2.5 for two or more. Counts are scored measurement moments, not necessarily distinct physical incidents. Fewer than three measurable categories marks a score partial.
 
-Turn entry speed, road texture and normalised forward clearance are information only. Absolute limits and monocular proximity estimates need independent validation. These are heuristic quality scores, not certified safety labels or supervised quality predictions.
+Turn entry speed, road texture and normalised forward clearance are information only. These are rule-based quality scores, not certified safety ratings. The fixed limits and the single-camera distance estimates have not been independently validated.
 
 ```bash
 venv_ml/bin/python Code/ML/ride_report.py --check
@@ -189,10 +189,10 @@ venv_ml/bin/python Code/ML/bench_pi.py
 
 `live_ride.py` defaults to sensors only, follows the growing CSV, calibrates for approximately 30 s and classifies every 0.5 s using a nominal 20 s ring buffer. Approximately 6.5 s of deliberate lag supplies centred context. Events can take longer to finish. It writes provisional reports every 60 s by default, then a final batch report and optional video scene scan after recording. Controlled uploads require the final marker and complete artifacts.
 
-`stream_infer.py --live` is an unfinished direct-driver integration stub; use the collector with `--live-model` for the implemented live workflow. Replay can use cached video features; it does not demonstrate live extraction. `bench_pi.py` measures classifier/flow/DINO stages on the machine where invoked; its streaming path uses cached video features. No end-to-end Pi throughput or zero-latency warning guarantee follows from the script alone.
+`stream_infer.py --live` is an unfinished direct-driver integration stub; use the collector with `--live-model` for the implemented live workflow. Replay can use cached video features; it does not demonstrate live extraction. `bench_pi.py` times the classifier, optical-flow and DINO stages on the machine it runs on. Its streaming path uses cached video features, so it times each stage rather than the full live pipeline.
 
 ## Reproduction cautions
 
 `run_all.sh` is a historical orchestration script, not a read-only analysis command. It tunes camera settings, rebuilds datasets, retrains/overwrites models, evaluates tests, regenerates the video model and rebuilds quality baselines. Its explicit prediction ride list predates the current test split. Prefer the individual commands above with recorded configuration and input versions.
 
-The checkout omits raw video, DINO weights and large caches. Historical camera reports, score reports and script docstrings may reflect older settings. Exact reproduction needs matching data, dependencies, cache versions and training flags. Night/rain performance, unseen-rider generalisation, monocular distance accuracy and human agreement with quality scores are not established by the saved window metrics.
+The checkout omits raw video, DINO weights and large caches. Historical camera reports, score reports and script docstrings may reflect older settings. Exact reproduction needs matching data, dependencies, cache versions and training flags. Performance at night or in rain, with new riders, the accuracy of camera distance estimates, and agreement between the score and human ratings have not been tested.

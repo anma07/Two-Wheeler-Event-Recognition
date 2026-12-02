@@ -29,18 +29,18 @@ node node_modules/typescript/bin/tsc --noEmit
 npm run build
 ```
 
-`npm run start` serves a built local worker and therefore requires build output first. Local rendering/build checks do not establish that hosted authentication, database policies or device control work.
+`npm run start` serves a built local worker, so run `npm run build` first.
 
-The Supabase project endpoint and permitted application origin are currently configured in `lib/ride-session.ts`; the Pi function endpoint is configured in `pi/atlas_agent.py`. They are not generic environment-driven settings. Adapting the app to another deployment requires coordinated configuration and independently deployed backend resources. The username-login and pi-control functions are not deployed merely by running `npm run build`.
+The Supabase project endpoint and permitted application origin are currently configured in `lib/ride-session.ts`; the Pi function endpoint is configured in `pi/atlas_agent.py`. They are not read from environment variables, so running the app against another Supabase project means changing them there. The username-login and pi-control functions are deployed to Supabase separately; `npm run build` does not deploy them.
 
 ## Connect a Pi
 
 Follow [pi/README.md](pi/README.md) to pair a device, run the real or simulated agent, and upload completed reports. The Pi uses the same collector and model as the rest of the repository. During recording its default classifier is sensor-only; the browser does not run inference. Simulation creates synthetic reports.
 
-`supabase-functions/pi-control.sql` and `pi-control.ts` describe additional backend resources for pairing/control. These files alone do not prove that a particular hosted project has deployed them. The Pi bridge uses the [capture worker and simulator](../Code/Deployment/RideControl/README.md) to run rides.
+`supabase-functions/pi-control.sql` and `pi-control.ts` are the backend for pairing and controlling the Pi, deployed to Supabase separately. The Pi bridge uses the [capture worker and simulator](../Code/Deployment/RideControl/README.md) to run rides.
 
 ## Report contract and limitations
 
-The main report producer is [ride_report.py](../Code/ML/ride_report.py), or the collector's final live workflow. Atlas imports or receives report artifacts; raw camera recordings remain on the recording machine unless transferred separately. Start/stop commands require agent connectivity and completed upload requires final artifacts. See the Pi guide for timeouts, retries and failure states.
+The main report producer is [ride_report.py](../Code/ML/ride_report.py), or the collector's final live workflow. Atlas imports or receives report artifacts; raw camera recordings remain on the recording machine unless transferred separately. Start and stop need the Pi agent to be online, and a ride is uploaded only once all its final report files exist. See the Pi guide for timeouts, retries and failure states.
 
-Scores are configurable 1–10 heuristics derived from event measurements. They are not independently validated safety ratings. The saved ten-ride event-classifier accuracy is a separate metric. See [ML documentation](../Code/ML/README.md) for the exact model, score calculation and missing-data behaviour.
+Scores are rule-based 1–10 ratings built from event measurements, not validated safety ratings. See [ML documentation](../Code/ML/README.md) for the exact model, score calculation and missing-data behaviour.

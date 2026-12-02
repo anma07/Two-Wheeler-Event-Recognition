@@ -1,55 +1,55 @@
 # Demonstrations
 
-Raw and generated videos are git-ignored and are not included in this checkout. This directory contains instructions rather than published demo links. Supply the matching recording and timestamps before rendering. Run commands from the repository root with the [ML environment](../Code/ML/README.md#environment).
+The video of the system deployed on a scooter is linked in [Deployment.md](Deployment.md).
 
-## Generate a demonstration
+Raw ride videos and rendered clips are too large for git, so they are not in this repository. The commands below render annotated videos from a recorded ride and need its `camera.h264` and `camera.pts`. Run them from the repository root in the [ML environment](../Code/ML/README.md#environment).
+
+## Annotated clip with object boxes
 
 ```bash
 export ESW_RUNS_VIDEO=/absolute/path/to/runs
 venv_ml/bin/python Code/ML/annotate_full_ride.py run_20261018T174914 --start 40 --seconds 40
 ```
 
-Output for the clip above: `ml_outputs/demo_video/run_20261018T174914/run_20261018T174914_40s_40.mp4`, with model-event, camera-rule and object CSVs. Omitting `--start` and `--seconds` renders the whole ride as `run_20261018T174914_full.mp4` in the same directory. Full annotation adds YOLO boxes and IDs; use `--no-objects` if object dependencies are unavailable. Its default object detection rate is 5 FPS.
+This writes `ml_outputs/demo_video/run_20261018T174914/run_20261018T174914_40s_40.mp4`, plus CSVs of the model events, camera-rule events and detected objects. Without `--start` and `--seconds` it renders the whole ride as `run_20261018T174914_full.mp4`. Objects are detected with YOLO at 5 FPS by default; `--no-objects` skips them.
 
-For event banners and sensor traces without object boxes:
+## Event banners and sensor traces only
 
 ```bash
 venv_ml/bin/python Code/ML/annotate_video.py run_20261018T174914 --start 40 --seconds 40
 ```
 
-Output: `ml_outputs/demo_video/run_20261018T174914_annotated.mp4`.
+This writes `ml_outputs/demo_video/run_20261018T174914_annotated.mp4`.
 
-For the separate camera-only rules and YOLO path:
+## Camera-only rules
 
 ```bash
 python3 Code/main.py --video "$ESW_RUNS_VIDEO/run_20261018T174914/camera.h264" --pts "$ESW_RUNS_VIDEO/run_20261018T174914/camera.pts" --max-seconds 120 --render-video --output-dir ml_outputs/camera_demo
 ```
 
-This writes `annotated.mp4` and event/object/quality files to the selected directory, plus compatibility copies in `Code/`. It does not run the learned sensor+flow classifier.
+This writes `annotated.mp4` and event, object and quality files to the output directory, with copies in `Code/`. It uses only the camera rules, not the learned classifier.
 
-## Explain the display
+## What the overlay shows
 
 | Element | Meaning |
 |---|---|
-| MODEL | Learned event prediction; default is sensors + optical flow |
-| LABEL | Reference annotation, only where available; not another prediction |
-| CAMERA RULES / VIDEO RULES | Separate optical-flow rule detector |
-| Object boxes and IDs | Pretrained YOLO detections associated by IoU tracking |
-| Speed/yaw/jolt traces | Sensor evidence aligned using camera PTS and the ride offset |
-| BUMP alert | Model-predicted crossing, not advance visual localisation of a bump |
+| MODEL | Event predicted by the classifier (sensors + optical flow by default) |
+| LABEL | Hand-made reference label, where one exists; not a prediction |
+| CAMERA RULES / VIDEO RULES | The separate optical-flow rule detector |
+| Object boxes and IDs | YOLO detections, kept as tracks by box overlap (IoU) |
+| Speed / yaw / jolt traces | Sensor readings, aligned to the video using the frame timestamps |
+| BUMP alert | A speed-breaker crossing predicted by the model; it marks the crossing, not the bump ahead of time |
 
-Show a straight segment, a turn, a bump with its vertical-acceleration spike, and a traffic segment. Follow with [the saved report](../ml_outputs/10_reports/run_20261018T174914/report.md). Candidate video times from that report are about 51 s (bump), 124–146 s (U-turn), and 225 s (right turn). Preview the actual footage to verify these choices.
+In the example ride, the [saved report](../ml_outputs/10_reports/run_20261018T174914/report.md) has a speed breaker at about 51 s, a U-turn at about 124–146 s and a right turn at about 225 s.
 
-## Two-minute camera presentation
+## How the camera is used
 
-We record forward-facing video at a target of 1080p and 30 FPS, along with actual frame timestamps. Those timestamps prevent dropped frames from shifting the sensor overlays away from the footage.
+The camera records 1080p at 30 FPS, and every frame's real timestamp is saved, so dropped frames do not shift the overlays away from the footage.
 
-For motion analysis we sample approximately ten frames per second, resize to 480×270, and calculate dense Farnebäck optical flow. We examine road and background regions separately. Forward motion expands the scene towards opposite sides; a turn shifts both sides together. Combining left/right background flow helps estimate yaw while reducing translation effects. Vertical flow provides a pitch proxy used by camera rules for bump-crossing responses.
+For motion, about ten frames per second are resized to 480×270 and compared with Farnebäck optical flow. When the scooter moves forward, the left and right sides of the scene spread apart; in a turn, both sides shift the same way. This gives an estimate of turning (yaw), and the vertical flow gives a pitch signal that the camera rules use for speed breakers. YOLO separately detects people and vehicles.
 
-A separate pretrained YOLO model detects road users and vehicles, and a simple overlap tracker maintains IDs. The main classifier combines optical-flow statistics with IMU and GPS features in 1.5-second windows. The selected LightGBM model achieved a saved postprocessed test accuracy of 82.1% and macro-F1 of 0.691 on ten rides, versus 81.1% accuracy for sensors alone.
+The classifier combines the optical-flow statistics with IMU and GPS features in 1.5 s windows. All of this video processing runs after the ride; live on the Pi, the model uses the IMU and GPS only, with about 6.5 s of delay.
 
-The annotated video exposes predictions, reference labels, camera rules and physical sensor traces together. The camera supplies scene context; the IMU supplies physical motion. These are post-ride annotations: live Pi inference defaults to the sensor-only model and has approximately 6.5 seconds of classification lag.
+## Reading the results
 
-## Result interpretation
-
-Use [the final ten-ride test](../ml_outputs/07_test/test_report_event_model.txt), not old bump counts in script comments. It records 80/106 bump events found with 49 false alarms. Detection is imperfect. A rendered video is a qualitative example, not independent validation of detection, tracking or distance accuracy. Never display a reference label as if it were a prediction.
+A rendered video is an example, not a measure of accuracy. For accuracy, see the [final ten-ride test](../ml_outputs/07_test/test_report_event_model.txt): 82.1% window accuracy, and 80 of 106 speed-breaker crossings found with 49 false alarms.

@@ -14,7 +14,7 @@ Run shell commands from the repository root. For a first ride, wire the sensors,
 | | GND | Pin 6 (GND) | Ground | Common Ground |
 | | TXD | Pin 10 | GPIO 15 (UART RXD0) | NMEA telemetry stream |
 | | RXD | Pin 8 | GPIO 14 (UART TXD0) | Dynamic UBX command tuning |
-| **Camera Module 3** | Ribbon Cable | CSI Port | MIPI CSI-2 | 1080p @ 30 FPS H.264 |
+| **Camera Module 3 Wide** | Ribbon Cable | CSI Port | MIPI CSI-2 | 1080p @ 30 FPS H.264 |
 
 > [!IMPORTANT]
 > **NEO-6M Antenna Placement & Scooter Hardening:**
@@ -101,7 +101,7 @@ This displays:
 python3 Code/Testing/gps_logger.py
 ```
 
-### Verify Camera Module 3
+### Verify Camera Module 3 Wide
 ```bash
 bash Code/Testing/camera_test.sh
 ```

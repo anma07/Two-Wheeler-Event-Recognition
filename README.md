@@ -52,6 +52,11 @@ The checked-in [final test report](ml_outputs/07_test/test_report_event_model.tx
 
 The model was chosen using the validation rides and grouped cross-validation (grouped by ride). The chosen configuration, the best one that uses the camera, was then retrained on the train + validation rides and tested once on the ten test rides. Adding the camera does not improve every class or every split. See the [ML guide](Code/ML/README.md) for per-class results, the method and the limitations.
 
+## Videos
+
+- [Deployment video](https://drive.google.com/file/d/1E_xx1NgVmjpQSoI2dl0k1xRQKCQMFx4y/view?usp=sharing): the system recording a ride on a scooter, with the Raspberry Pi running the event model live.
+- [Presentation video](https://drive.google.com/file/d/1_8yfe8Fpu4uP05nhUdO-kW14_gRnd7y3/view?usp=sharing): the final presentation with voice-over.
+
 ## Repository map
 
 | Directory                              | Contents                                                       |
@@ -61,8 +66,8 @@ The model was chosen using the validation rides and grouped cross-validation (gr
 | [ml_outputs](ml_outputs/)              | Saved evaluation results and generated reports                 |
 | [ride-atlas](ride-atlas/README.md)     | Web dashboard with user accounts for viewing ride reports      |
 | [Resources](Resources/README.md)       | Reference papers and third-party case designs                  |
-| [Demos](Demos/README.md)               | How to generate and explain demonstration videos               |
-| [Presentation](Presentation/README.md) | Presentation slides and evaluation outline                     |
+| [Demos](Demos/README.md)               | Deployment video and how to render annotated ride videos       |
+| [Presentation](Presentation/README.md) | Final presentation slides and video                            |
 
 ## Record and analyse a ride
 
