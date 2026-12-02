@@ -37,7 +37,7 @@ The Supabase project endpoint and permitted application origin are currently con
 
 Follow [pi/README.md](pi/README.md) to pair a device, run the real or simulated agent, and upload completed reports. The Pi uses the same collector and model as the rest of the repository. During recording its default classifier is sensor-only; the browser does not run inference. Simulation creates synthetic reports.
 
-`supabase-functions/pi-control.sql` and `pi-control.ts` describe additional backend resources for pairing/control. These files alone do not prove that a particular hosted project has deployed them. The earlier shared-team [RideControl/Flutter stack](../Code/Deployment/RideControl/README.md) is an alternative; its tokens and API protocol differ from Atlas pairing.
+`supabase-functions/pi-control.sql` and `pi-control.ts` describe additional backend resources for pairing/control. These files alone do not prove that a particular hosted project has deployed them. The Pi bridge uses the [capture worker and simulator](../Code/Deployment/RideControl/README.md) to run rides.
 
 ## Report contract and limitations
 

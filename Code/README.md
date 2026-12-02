@@ -1,6 +1,6 @@
 # Implementation guide
 
-Run commands from the repository root, not from this directory. Begin with the [project overview](../README.md), [hardware setup](DataCollector/setup.md) and [ML guide](ML/README.md).
+Run commands from the repository root, not from this directory. Begin with the [project overview](../README.md), [hardware setup](../setup.md) and [ML guide](ML/README.md).
 
 ## Modules and entry points
 
@@ -18,7 +18,7 @@ Run commands from the repository root, not from this directory. Begin with the [
 | `src/ride_quality_analyzer.py` | Standalone camera-only 0–100 score |
 | `main.py` | Camera-only pipeline and optional annotation |
 | `ML/` | Dataset building, learned classification, 1–10 scoring, reports and demos |
-| `Deployment/` | Pi recording service, and the RideControl API with its Pi agent for remote start/stop |
+| `Deployment/` | Pi recording service and the capture worker used by the Ride Atlas bridge |
 
 ## Camera-only analysis
 

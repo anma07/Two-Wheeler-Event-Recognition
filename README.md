@@ -66,7 +66,7 @@ The model was chosen using the validation rides and grouped cross-validation (gr
 
 ## Record and analyse a ride
 
-Run all commands from the repository root. First follow [setup.md](setup.md) and the [hardware guide](Code/DataCollector/setup.md) for wiring, enabling the Pi's interfaces, sensor calibration and the collector's dependencies. The ML code needs its own environment: see [ML environment](Code/ML/README.md#environment).
+Run all commands from the repository root. Follow [setup.md](setup.md) for wiring, Pi interfaces, sensor calibration, collector dependencies and the ML environment.
 
 ```bash
 # On the Pi, in its collector/ML environment:

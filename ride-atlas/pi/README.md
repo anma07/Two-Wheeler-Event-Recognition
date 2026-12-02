@@ -36,7 +36,7 @@ The live model defaults to `sensor_model.pkl`, needs approximately 30 s initial 
 
 ## Prerequisites and troubleshooting
 
-The cloud project needs the matching deployed `pi-control` function and schema; their source files are in `../supabase-functions/`. Source presence does not confirm deployment. The Pi needs the full repository because this script reuses `Code/Deployment/RideControl/agent.py`, plus the working collector/ML environment and matching saved models. See [hardware setup](../../Code/DataCollector/setup.md) and [ML environment](../../Code/ML/README.md#environment).
+The cloud project needs the matching deployed `pi-control` function and schema; their source files are in `../supabase-functions/`. Source presence does not confirm deployment. The Pi needs the full repository because this script reuses `Code/Deployment/RideControl/agent.py`, plus the working collector/ML environment and matching saved models. See [hardware setup](../../setup.md) and [ML environment](../../Code/ML/README.md#environment).
 
 - Pi stays offline: check outbound connectivity, the configured endpoint, agent logs and whether the key was replaced by a later pairing.
 - Recording fails: inspect hardware preflight, calibration, serial ownership and the per-ride collector log.
@@ -44,4 +44,4 @@ The cloud project needs the matching deployed `pi-control` function and schema; 
 - Report upload fails: keep the agent and local ride folder available for retries; check all required final artifacts.
 - A simulation succeeds but hardware fails: simulation checks control and report transport, not sensors or learned predictions.
 
-Run one agent/collector at a time. The separate Flutter/RideControl stack uses different API tokens; do not substitute those tokens for an Atlas device key.
+See the [capture worker guide](../../Code/Deployment/RideControl/README.md) for the worker and simulator files used by this bridge.

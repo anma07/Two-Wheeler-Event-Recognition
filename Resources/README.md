@@ -15,7 +15,7 @@ Bibliographic entries above reproduce repository attribution; they are not an in
 
 The project retains IMU samples, GPS sentence timing, camera PTS and run metadata for later synchronisation. The selected classifier is LightGBM with sensor and optical-flow features. Transformer and DINOv2 experiments are alternatives, so paper motivation should not be presented as evidence that the selected model implements an entire published architecture or reproduces paper results.
 
-See [ML documentation](../Code/ML/README.md) and [hardware setup](../Code/DataCollector/setup.md). Saved project metrics are in `ml_outputs/07_test/`, separately from the reference papers.
+See [ML documentation](../Code/ML/README.md) and [hardware setup](../setup.md). Saved project metrics are in `ml_outputs/07_test/`, separately from the reference papers.
 
 ## Use of AI tools
 

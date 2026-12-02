@@ -1,6 +1,6 @@
 # Deployment
 
-To record a ride directly on the Pi through systemd, use [sensor-collector.service.example](sensor-collector.service.example) and the instructions below. To start and stop rides from the [Ride Atlas](../../ride-atlas/README.md) dashboard, follow its [Pi bridge guide](../../ride-atlas/pi/README.md). The [RideControl guide](RideControl/README.md) covers the team API that the bridge's agent is based on. Run only one collector on a Pi at a time.
+To record a ride directly on the Pi through systemd, use [sensor-collector.service.example](sensor-collector.service.example) and the instructions below. To start and stop rides from the [Ride Atlas](../../ride-atlas/README.md) dashboard, follow its [Pi bridge guide](../../ride-atlas/pi/README.md). The [capture worker guide](RideControl/README.md) describes the worker and simulator used by the bridge. Run only one collector on a Pi at a time.
 
 ## 1. Configure the Service File
 
@@ -67,7 +67,6 @@ sudo systemctl stop sensor-collector.service
 |---|---|---|
 | Standalone service | This page | Fixed-duration logger on the Pi; recordings and reports stay on the Pi |
 | Ride Atlas | [dashboard](../../ride-atlas/README.md), [Pi bridge](../../ride-atlas/pi/README.md) | Start/stop from the browser with your account; the Pi uses a paired device key and uploads the final report to your account |
-| RideControl | [RideControl](RideControl/README.md) | Rides started and stopped through a FastAPI + PostgreSQL service (team API token and a separate Pi token); the final report is uploaded to the service |
 
 All paths use the same collector and ML code. Run only one of them on a Pi at a time (one agent, or the standalone service). Ride Atlas can also display a report recorded any other way: import its `report.json` (and optionally `events.csv`, `event_metrics.csv`, `report.md`) from the ride folder.
 
@@ -83,4 +82,4 @@ sudo journalctl -u sensor-collector.service -f
 
 Runs are saved under `runs/run_<timestamp>/` for standalone collection. Controlled agents use `ride_state/<ride-id>/run_<timestamp>/`. Live/final reports are in the run directory, unlike standalone `ride_report.py`, which writes to `ml_outputs/10_reports/`. Controlled workflows use finalisation markers before uploading. Check `status.json`, `collector.log` and `live_model.log` when a ride does not finish.
 
-Hardware configuration and calibration are documented in [setup](../DataCollector/setup.md); model requirements and limitations are in [ML](../ML/README.md). A successful control simulation validates command/report transport, not real sensors or ML accuracy.
+Hardware configuration and calibration are documented in [setup](../../setup.md); model requirements and limitations are in [ML](../ML/README.md). A successful control simulation validates command/report transport, not real sensors or ML accuracy.
