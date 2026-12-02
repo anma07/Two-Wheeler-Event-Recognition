@@ -38,3 +38,6 @@ See [ML](../Code/ML/README.md) for implementation details and [Demos](../Demos/R
 ## Video presentation
 
 https://drive.google.com/file/d/1_8yfe8Fpu4uP05nhUdO-kW14_gRnd7y3/view?usp=sharing
+
+## Canva presentation
+https://canva.link/dxri2zordddttkx
